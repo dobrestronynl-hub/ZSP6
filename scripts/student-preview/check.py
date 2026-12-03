@@ -54,6 +54,10 @@ def check(root, site):
     root,site=root.resolve(),site.resolve()
     rows=json.loads((root/"content/inventory.json").read_text(encoding="utf-8-sig"))["items"]
     items={r["key"]:r for r in rows}
+    gallery_key = "galeria-prac"
+    gallery_record = root/"content/galeria-prac.json"
+    if gallery_record.is_file():
+        items[gallery_key] = json.loads(gallery_record.read_text(encoding="utf-8"))
     pages={}
     by_key={}
     for path in site.rglob("index.html"):
@@ -71,7 +75,7 @@ def check(root, site):
         assert snapshot.read_bytes()==markup==(root/alias.removeprefix("/ZSP6/")).read_bytes(),key
         urls={a["href"] for a in doc.links}
         bulletin = "https://zsp6tomaszow.bip.wikom.pl/"
-        has_bulletin = item.get("official_navigation") is True
+        has_bulletin = key == gallery_key or item.get("official_navigation") is True
         assert doc.header_links.count(bulletin)==int(has_bulletin) and doc.footer_links.count(bulletin)==int(has_bulletin),key
         assert any("/gov-emblem-" in src for src in doc.assets) == (has_bulletin and key=="page-13211"),key
         assert item["issue_url"] in urls and alias in urls,key
@@ -106,7 +110,12 @@ def check(root, site):
             if url.fragment:
                 assert unquote(url.fragment) in pages[target].ids,(path,a["href"],url.fragment)
             reachable.add(target)
-        assert set(pages) <= reachable, f"Pages missing from the navigation or footer on {path}"
+        gallery_path = by_key.get(gallery_key)
+        school_records = set(pages) - {gallery_path}
+        assert school_records <= reachable, f"Pages missing from the navigation or footer on {path}"
+        if gallery_path and path == by_key["post-23120"]:
+            assert gallery_path in reachable and gallery_path == site/"galerie/index.html"
+            assert any("data-student-gallery-link" in a and a["href"] == "/ZSP6/szkola/galerie/" for a in doc.links)
         for asset in doc.assets:
             file=(root/asset.removeprefix("/ZSP6/")).resolve()
             assert file.is_relative_to(site) and file.is_file(),(path,asset)

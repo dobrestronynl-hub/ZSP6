@@ -124,6 +124,8 @@ def _wp_link(value, base, items, routes):
     target = None
     if parsed.path.startswith(PREFIX):
         path = parsed.path.removesuffix("index.html")
+        if path == PREFIX + "galerie/" and not parsed.query and not parsed.fragment:
+            return "/galerie/"
         lookup = {PREFIX + route.lstrip("/"): key for key, route in routes.items()}
         target = lookup.get(path if path.endswith("/") else path + "/")
         if not target:
@@ -318,6 +320,8 @@ def _build_bytes(root):
             files[key + "/assets/" + name] = blob
         archival = 'data-school-source="true"' in fragment or "data-source-link=" in fragment
         note = "Przed podmianą rozstrzygnij dostęp do pełnego archiwum wskazanego przez link do własnego starego rekordu." if archival else "Zachowaj późniejsze aktualizacje WordPressa i działające adresy dotychczasowych dokumentów."
+        if key == "post-23120" and 'href="/galerie/"' in fragment:
+            note += " Przed publikacją udostępnij osobno zaakceptowaną Galerię prac uczniów pod adresem /galerie/."
         files[key + "/README.md"] = (f'# {item["title"]}\n\n'
             f'WordPress: {item["type"]} / {item["wp_id"]}\n\n'
             f'Źródło: {_source_url(item)}\n\nPodgląd: {item["review_url"]}\n\n'

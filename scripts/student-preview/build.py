@@ -13,6 +13,7 @@ from search_topics import search_items
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
 from survey_home import CSS as SURVEY_HOME_CSS, render_home
 from survey_news import NEWS_CSS, render_news
+from student_gallery import GALLERY_CSS, render_gallery
 from survey_students import STUDENTS_CSS, render_students
 from home_tools import BIP_CSS, HOME_CSS, HOME_JS, PREFERENCE_CSS, PREFERENCE_JS, bip_link, emblem, toolbar
 
@@ -21,6 +22,7 @@ SCHOOL_HOSTS = {"zsp6tom.pl", "www.zsp6tom.pl"}
 PAGES_HOST = "dobrestronynl-hub.github.io"
 HOME = "page-13211"
 CONTACT = "page-318"
+GALLERY = "galeria-prac"
 PUBLIC = "/ZSP6/szkola/"
 VERSION_TOKEN = "__ZSP6_REVIEW_VERSION__"
 TAG_LINK = re.compile(r'<a\b[^>]*\shref=(?P<quote>["\'])(?P<href>.*?)(?P=quote)[^>]*>', re.I | re.S)
@@ -200,6 +202,10 @@ def contact_asset(name, data, url_for):
 def build(root, output, only=None, prepare_review=False):
     items = {i["key"]:i for i in json.loads((root/"content/inventory.json").read_text(encoding="utf-8-sig"))["items"]}
     routes = get_routes(root, items)
+    gallery_file = root/"content/galeria-prac.json"
+    if gallery_file.is_file():
+        routes[GALLERY] = "galerie"
+        items[GALLERY] = json.loads(gallery_file.read_text(encoding="utf-8"))
     assets = output/"assets"
     shared = {"logo.webp": pinned_asset(assets,"logo.webp",(root/"assets/logo.webp").read_bytes())}
     for name in ("navigation.css", "navigation.js"):
@@ -216,7 +222,7 @@ def build(root, output, only=None, prepare_review=False):
         if only and key not in only:
             continue
         folder = routes[key]
-        if not prepare_review and item.get("official_navigation") is not True and item.get("review_version"):
+        if key != GALLERY and not prepare_review and item.get("official_navigation") is not True and item.get("review_version"):
             # A staged rollout keeps any item awaiting editorial permission at its
             # last reviewed HTML. Validate the frozen bytes before restoring it.
             previous = root / "projekt" / "podglady" / key / item["reviewed_commit"] / "index.html"
@@ -231,14 +237,21 @@ def build(root, output, only=None, prepare_review=False):
             return PUBLIC + (routes[other]+"/" if routes[other] else "")
         def asset_url(name):
             return PUBLIC+"assets/"+shared.get(name,name)
-        sha = item.get("design_source_commit") or item["reviewed_commit"]
-        if not re.fullmatch(r"[a-f0-9]{40}",sha or ""):
-            raise ValueError(f"Missing immutable review for {key}")
-        source = root/"projekt"/"podglady"/key/sha
-        html = (source/"index.html").read_text(encoding="utf-8-sig")
+        if key == GALLERY:
+            html = ('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                    '<meta name="robots" content="noindex,nofollow"><title>Galeria prac uczniów | ZSP nr 6</title></head>'
+                    + render_gallery(url_for))
+        else:
+            sha = item.get("design_source_commit") or item["reviewed_commit"]
+            if not re.fullmatch(r"[a-f0-9]{40}",sha or ""):
+                raise ValueError(f"Missing immutable review for {key}")
+            source = root/"projekt"/"podglady"/key/sha
+            html = (source/"index.html").read_text(encoding="utf-8-sig")
         head = re.search(r'<head\b[^>]*>(.*?)</head>',html,re.S | re.I)[1]
         def asset(match):
             name = match["name"]
+            if key == GALLERY:
+                raise ValueError("Gallery assets must be registered with pinned_asset")
             path = source/"assets"/name
             data = path.read_text(encoding="utf-8").encode("utf-8") if path.suffix in (".css", ".js") else path.read_bytes()
             if key == CONTACT:
@@ -303,16 +316,22 @@ def build(root, output, only=None, prepare_review=False):
             script = publish("school-agenda.js", AGENDA_JS.encode("utf-8"))
             survey_resources = f'<link rel="stylesheet" href="{sheet}">\n<script defer src="{script}"></script>'
         elif key == "post-23120":
-            content = render_news(content, url_for)
+            content = render_news(content, url_for, gallery_url=url_for(GALLERY) if GALLERY in routes else None)
             news_sheet = pinned_asset(assets, "survey-news.css", NEWS_CSS.encode("utf-8"))
             survey_resources = f'<link rel="stylesheet" href="{asset_url(news_sheet)}">'
+        elif key == GALLERY:
+            sheet = pinned_asset(assets, "student-gallery.css", GALLERY_CSS.encode("utf-8"))
+            survey_resources = f'<link rel="stylesheet" href="{asset_url(sheet)}">'
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
-                             tools=toolbar(url_for, search_items(items)) if is_home else "",
+                             tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k != GALLERY})) if is_home else "",
                              coat_of_arms=emblem(asset_url("gov-emblem.png")) if is_home else "",
                              bulletin=bip_link(bulletin_url))
         review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"
         chrome_foot = footer(key, url_for, review_link, item["issue_url"], bulletin=bip_link(bulletin_url, placement="footer"))
+        if key in {GALLERY, "post-23120"} and GALLERY in routes:
+            chrome_head = chrome_head.replace(" — ", ", ")
+            chrome_foot = chrome_foot.replace(" — ", ", ")
         home_resources = (f'<link rel="stylesheet" href="{asset_url("home-tools.css")}">\n'
                           f'<script defer src="{asset_url("home-tools.js")}"></script>') if is_home else ""
         if survey_resources:

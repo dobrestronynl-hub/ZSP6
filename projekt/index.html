@@ -8,6 +8,18 @@
   <title>ZSP6 — projekty do akceptacji</title>
   <link rel="stylesheet" href="assets/project.css">
   <script src="assets/project.js" defer></script>
+  <style>
+    .additional-projects{padding-top:2rem;border-top:1px solid var(--line)}
+    .additional-project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem;padding:2rem;border:1px solid var(--line);border-top:4px solid var(--orange);background:#fff}
+    .additional-project-copy,.additional-project-review{min-width:0}
+    .additional-project h3{font:400 2rem/1.2 var(--serif);letter-spacing:-.025em;margin:1.2rem 0 1rem}
+    .additional-project-copy>p{max-width:65ch;margin:0;color:var(--muted)}
+    .additional-project .item-meta,.additional-project .item-links,.additional-project .item-preview,.additional-project .approval{font-size:.9375rem}
+    .additional-project .item-links a,.additional-project .preview{display:inline-flex;align-items:center;min-height:44px}
+    .additional-project .item-preview{margin-top:.75rem;padding-top:.75rem}
+    .additional-project .approval code{font-size:.875rem}
+    @media(max-width:720px){.additional-project{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1.4rem}.additional-project h3{font-size:1.65rem}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#lista">Przejdź do listy treści</a>
@@ -217,7 +229,7 @@
   <div class="item-meta"><span>Wpis · WP 23120</span><span class="status status-in_review">Do akceptacji</span></div>
   <h3>Aktualności</h3>
   <div class="item-links"><a href="https://zsp6tom.pl/?p=23120">Obecna treść w WordPressie</a><a href="https://github.com/dobrestronynl-hub/ZSP6/issues/44">Zadanie #44</a></div>
-  <div class="item-preview"><a class="preview" href="https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-23120/12eebc245da6f667ce9bb4dac6a2fee5e2441c30/index.html">Otwórz projekt</a></div><p class="approval">Wersja widoku <code>1cf0a49b684f</code></p>
+  <div class="item-preview"><a class="preview" href="https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-23120/82248b238c1ceca6f2df49dcc1834f1d1e9cea34/index.html">Otwórz projekt</a></div><p class="approval">Wersja widoku <code>21d18e87ed91</code></p>
 </article>
 <article class="item" id="post-689" data-kind="post" data-status="in_review">
   <div class="item-meta"><span>Wpis · WP 689</span><span class="status status-in_review">Do akceptacji</span></div>
@@ -292,6 +304,23 @@
   <div class="item-preview"><a class="preview" href="https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2396/61bf69b5aa91aa81a0765fa2851ad6b252c552f9/index.html">Otwórz projekt</a></div><p class="approval">Wersja widoku <code>e33f1943163d</code></p>
 </article></div>
       <p class="empty-state" hidden>Brak treści spełniających te warunki. Zmień wyszukiwanie lub filtry.</p>
+    </section>
+    <section class="catalog wrap additional-projects" id="nowe-projekty" aria-labelledby="additional-projects-title">
+      <div class="section-heading"><h2 id="additional-projects-title">Nowe projekty</h2><p>Osobna ocena i akceptacja</p></div>
+      <p class="scope-note">Dodatkowe propozycje poza rejestrem 43 treści WordPressa.</p>
+      <article class="additional-project" id="galeria-prac" data-extra-project="galeria-prac" data-status="in_review">
+        <div class="additional-project-copy">
+          <div class="item-meta"><span>Nowy projekt bez ID WordPressa</span><span class="status status-in_review">Do akceptacji</span></div>
+          <h3>Galeria prac uczniów</h3>
+          <p>Ten projekt ma własne zadanie oraz osobny podgląd do oceny. Nie zmienia statusów treści w rejestrze powyżej.</p>
+        </div>
+        <div class="additional-project-review">
+          <div class="item-links"><a href="https://github.com/dobrestronynl-hub/ZSP6/issues/89">Zadanie #89</a></div>
+          <div class="item-preview"><a class="preview" href="https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/galeria-prac/a0870507c6aeea7759ef0e94a7b24843a3905ad4/index.html">Otwórz projekt</a></div>
+          <p class="approval">Wersja widoku <code>09baa5f5f599</code></p>
+          <p class="approval">Commit podglądu <code>a0870507c6ae</code></p>
+        </div>
+      </article>
     </section>
     <section class="process"><div class="wrap process-inner"><div><p class="eyebrow">Od pomysłu do publikacji</p><h2>Akceptacja dotyczy<br>konkretnej wersji</h2></div><ol><li><strong>Projekt i podgląd</strong><span>Jedna treść, osobne zadanie i propozycja zmian.</span></li><li><strong>Uwagi i akceptacja</strong><span>Zapisujemy decyzję oraz wersję projektu. Kolejne zmiany wymagają ponownego sprawdzenia.</span></li><li><strong>Połączenie i test całości</strong><span>Sprawdzamy wspólne menu, wygląd i działanie w WordPressie.</span></li><li><strong>Finalna zgoda i wdrożenie</strong><span>Publikujemy pełną stronę po zatwierdzeniu całego wydania.</span></li></ol></div></section>
   </main>

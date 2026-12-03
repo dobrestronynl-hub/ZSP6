@@ -78,7 +78,7 @@ def _dated_article(article, url_for):
     return iso, rendered
 
 
-def render_news(markup, url_for):
+def render_news(markup, url_for, *, gallery_url=None):
     """Reorder the complete, redacted main without discarding source sections.
 
     Dates are parsed from the supplied story metadata. No publication dates,
@@ -130,6 +130,9 @@ def render_news(markup, url_for):
     introduction = re.sub(r'^<section\b[^>]*>|</section>$', '', top)
     for existing in (eyebrow, heading, original_nav):
         introduction = introduction.replace(existing, '', 1)
+    if gallery_url:
+        introduction += ('<a class="news-read-more" data-student-gallery-link href="'
+                         + escape(gallery_url, quote=True) + '">Galeria prac uczniów</a>')
     top = ('<section class="wrap archive-top news-top"><div class="news-masthead">'
            '<div>' + eyebrow + heading + '</div><div class="news-introduction">'
            + introduction + '</div></div>' + nav + '</section>')
@@ -162,6 +165,8 @@ def render_news(markup, url_for):
     reordered = "\n".join((top, dated, topics, archive, patron, community))
     result = markup[:sections[0].start()] + reordered + markup[sections[-1].end():]
     result = result[:main.end()-1] + ' data-survey-news="true">' + result[main.end():]
+    if gallery_url:
+        result = result.replace("Dzień Patrona — wspólny kadr", "Dzień Patrona. Wspólny kadr")
     return result
 
 

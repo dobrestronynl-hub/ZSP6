@@ -1,6 +1,8 @@
 """Offline review-manifest checks, including invalid approval transitions."""
 
 import copy
+from hashlib import sha256
+from html.parser import HTMLParser
 import importlib.util
 import json
 from pathlib import Path
@@ -19,6 +21,129 @@ def must_reject(data, reason):
     raise AssertionError(reason)
 
 
+def must_reject_gallery(data, reason):
+    try:
+        builder.validate_gallery(data)
+    except (ValueError, KeyError, TypeError):
+        return
+    raise AssertionError(reason)
+
+
+class GalleryDocument(HTMLParser):
+    def __init__(self, markup):
+        super().__init__(convert_charrefs=True)
+        self.meta = {}
+        self.links = []
+        self.feed(markup)
+        self.close()
+
+    def handle_starttag(self, tag, raw):
+        attrs = dict(raw)
+        if tag == "meta" and attrs.get("name") in {"zsp6-item", "zsp6-review-version"}:
+            name = attrs["name"]
+            assert name not in self.meta, "Powtórzone metadane podglądu galerii"
+            self.meta[name] = attrs.get("content")
+        if tag == "a" and "href" in attrs:
+            self.links.append(attrs["href"])
+
+
+def check_gallery_files(gallery):
+    """Check published snapshots in an assembled site, not in source-only PRs.
+
+    Individual design branches do not contain the assembled school home or
+    published snapshots. A complete main checkout does, and must prove that
+    all three gallery addresses identify exactly the same reviewed document.
+    """
+    if not (ROOT / "szkola/index.html").is_file():
+        return
+    version = gallery["review_version"]
+    alias = f"/ZSP6/projekt/wersje/{builder.GALLERY_KEY}/{version}/index.html"
+    snapshot = ROOT / builder.urlsplit(gallery["review_url"]).path.removeprefix("/ZSP6/")
+    friendly = ROOT / "szkola/galerie/index.html"
+    frozen = ROOT / alias.removeprefix("/ZSP6/")
+    for path in (snapshot, friendly, frozen):
+        assert path.is_file(), f"Brak ocenianego widoku galerii: {path.relative_to(ROOT)}"
+    data = snapshot.read_bytes()
+    assert data == friendly.read_bytes() == frozen.read_bytes(), "Adresy galerii wskazują różne wersje"
+    doc = GalleryDocument(data.decode("utf-8"))
+    assert doc.meta == {"zsp6-item": builder.GALLERY_KEY, "zsp6-review-version": version}, "Metadane galerii nie odpowiadają rejestrowi"
+    assert sha256(data.replace(version.encode(), b"__ZSP6_REVIEW_VERSION__")).hexdigest() == version, "Nieprawidłowy skrót treści galerii"
+    assert gallery["issue_url"] in doc.links, "Galeria nie prowadzi do swojego zadania"
+    assert any(builder.urlsplit(link).path == alias for link in doc.links), "Galeria nie prowadzi do ocenianej wersji"
+
+
+def check_optional_gallery(data, gallery, rendered):
+    marker = 'data-extra-project="galeria-prac"'
+    assert rendered.count(marker) == int(gallery is not None), "Nieprawidłowa liczba dodatkowych projektów"
+    if gallery is not None:
+        builder.validate_gallery(gallery)
+        extra = builder.gallery_card(gallery)
+        assert extra in rendered and '<article class="item"' not in extra
+        assert rendered.index(extra) > rendered.index('class="empty-state"'), "Galeria weszła do filtrowanej listy WP"
+        assert gallery["review_url"] in extra and gallery["issue_url"] in extra
+        assert builder.STATUSES[gallery["workflow_status"]] in extra
+        check_gallery_files(gallery)
+
+    # Optional means byte-for-byte compatibility with the original rendering,
+    # including the content register and all 43 independently approved statuses.
+    base = builder.render(data)
+    fixture = {
+        "title": "Galeria prac uczniów", "reviewed_commit": "a" * 40,
+        "review_version": "b" * 64,
+        "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/galeria-prac/" + "a" * 40 + "/index.html",
+        "issue_url": builder.GALLERY_ISSUE, "workflow_status": "in_review",
+        "approved_commit": None, "approval_reference": None,
+    }
+    original = copy.deepcopy(data)
+    added = builder.render(data, fixture)
+    assert data == original, "Dodatkowy projekt zmienił rejestr WP"
+    assert added.replace(builder.GALLERY_CSS, "", 1).replace(builder.gallery_card(fixture), "", 1) == base, "Dodatkowy projekt zmienił bazowy katalog"
+    assert added.count('<article class="item"') == 43 and added.count(marker) == 1
+    assert "Zaakceptowana wersja" not in builder.gallery_card(fixture)
+
+    class AbsentMetadata:
+        def exists(self):
+            return False
+        def read_text(self, **kwargs):
+            raise AssertionError("Odczytano nieistniejący rejestr galerii")
+    assert builder.load_gallery(AbsentMetadata()) is None
+    assert builder.render(data, None) == base
+
+    invalid_cases = {
+        "brak SHA": {"reviewed_commit": None},
+        "skrócona wersja": {"review_version": "b" * 12},
+        "inny commit podglądu": {"reviewed_commit": "c" * 40},
+        "podszycie pod hosta": {"review_url": fixture["review_url"].replace("github.io/", "github.io.evil.test/")},
+        "parametry podglądu": {"review_url": fixture["review_url"] + "?version=test"},
+        "fragment podglądu": {"review_url": fixture["review_url"] + "#test"},
+        "inny projekt": {"review_url": fixture["review_url"].replace("galeria-prac/", "page-260/")},
+        "inne zadanie": {"issue_url": builder.REPO + "/issues/1"},
+        "obce repozytorium": {"issue_url": "https://github.com/example/ZSP6/issues/89"},
+        "nieznany status": {"workflow_status": "accepted"},
+        "przeniesiona akceptacja": {"approved_commit": "a" * 40, "approval_reference": "Poprzednia decyzja"},
+        "łącznik w tytule": {"title": "Galeria prac-uczniów"},
+    }
+    for label, updates in invalid_cases.items():
+        invalid = dict(fixture, **updates)
+        must_reject_gallery(invalid, "Przepuszczono przypadek: " + label)
+    invalid = dict(fixture, wp_id=260)
+    must_reject_gallery(invalid, "Dopisano galerii fikcyjne ID WP")
+    invalid = dict(fixture)
+    del invalid["approval_reference"]
+    must_reject_gallery(invalid, "Przepuszczono niepełny rejestr galerii")
+    escaped = dict(fixture, title='<script>alert("test")</script>')
+    assert '<script>alert("test")</script>' not in builder.gallery_card(escaped)
+    assert '&lt;script&gt;' in builder.gallery_card(escaped)
+    for status in builder.ACCEPTED_STATUSES:
+        approved = dict(fixture, workflow_status=status, approved_commit=fixture["reviewed_commit"],
+                        approval_reference="Kontrolny zapis decyzji tylko w pamięci walidatora")
+        builder.validate_gallery(approved)
+        assert builder.STATUSES[status] in builder.gallery_card(approved)
+        assert "Zaakceptowana wersja" in builder.gallery_card(approved)
+        must_reject_gallery(dict(approved, approval_reference=None), "Brak dowodu akceptacji galerii")
+        must_reject_gallery(dict(approved, approved_commit="c" * 40), "Akceptacja galerii dla innego SHA")
+
+
 def main():
     data = json.loads(builder.INVENTORY.read_text(encoding="utf-8-sig"))
     builder.validate(data)
@@ -26,11 +151,13 @@ def main():
     for name in required:
         assert (ROOT / name).is_file(), f"Brak zasobu: {name}"
     assert (ROOT / "assets/logo.webp").is_file() or (ROOT / "zapowiedz/assets/logo.webp").is_file(), "Brak logo źródłowego"
-    rendered = builder.render(data)
+    gallery = builder.load_gallery()
+    rendered = builder.render(data, gallery)
     assert (ROOT / "projekt/index.html").read_text(encoding="utf-8") == rendered, "Uruchom scripts/build-project.py: katalog nie odpowiada rejestrowi"
     assert (ROOT / "content/README.md").read_text(encoding="utf-8") == builder.render_register(data), "Wygeneruj aktualny rejestr Markdown"
     assert 'content="noindex,nofollow"' in rendered
     assert rendered.count('<article class="item"') == 43
+    check_optional_gallery(data, gallery, rendered)
     for status in ("approved", "integrated", "published"):
         invalid = copy.deepcopy(data)
         invalid["items"][0].update(workflow_status=status, approved_commit=None, approval_reference=None)
@@ -61,7 +188,8 @@ def main():
     duplicated = copy.deepcopy(data)
     duplicated["items"][1] = copy.deepcopy(duplicated["items"][0])
     must_reject(duplicated, "Przepuszczono zdublowane WP ID")
-    print("Project checks passed: 43 identities, counts, generated files, approval gates, URL validation and HTML escaping.")
+    extra = "; optional gallery metadata, snapshots and approval gates" if gallery else "; compatibility without gallery metadata"
+    print(f"Project checks passed: 43 identities, counts, generated files, approval gates, URL validation and HTML escaping{extra}.")
 
 
 if __name__ == "__main__":

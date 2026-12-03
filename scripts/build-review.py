@@ -43,7 +43,7 @@ def review_destination(item, source, relative):
     if "zsp6-review-version" not in metadata:
         return relative.as_posix()
     key, version = metadata.get("zsp6-item"), metadata["zsp6-review-version"]
-    if key != item["key"] or not re.fullmatch(r"(?:page|post)-[1-9]\d*", key or ""):
+    if key != item["key"] or (key != "galeria-prac" and not re.fullmatch(r"(?:page|post)-[1-9]\d*", key or "")):
         raise ValueError("Source document and inventory identities differ")
     if not re.fullmatch(r"[a-f0-9]{64}", version):
         raise ValueError(f"{key}: invalid immutable review version")
@@ -68,6 +68,10 @@ def build():
                 raise ValueError("Source document is outside the checkout")
             destination = review_destination(item, source, relative)
             links.append(f'<li><a href="{html.escape(destination, quote=True)}">{html.escape(item["title"])}</a></li>')
+    gallery = Path("redesign/items/galeria-prac/index.html")
+    if (ROOT / gallery).is_file() and not (ROOT / gallery).is_symlink():
+        destination = review_destination({"key": "galeria-prac"}, ROOT / gallery, gallery)
+        links.append(f'<li><a href="{html.escape(destination, quote=True)}">Galeria prac uczniów</a></li>')
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)

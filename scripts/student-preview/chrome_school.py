@@ -121,7 +121,7 @@ def _link(destination: str, current: str, url_for: URLFor, label: str | None = N
 
 
 def _check_key(key: str) -> None:
-    if key not in TITLES:
+    if key not in TITLES and key != "galeria-prac":
         raise ValueError(f"Unknown school page key: {key!r}")
 
 

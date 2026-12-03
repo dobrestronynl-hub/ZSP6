@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "content" / "inventory.json"
+GALLERY = ROOT / "content" / "galeria-prac.json"
 STATUSES = {
     "todo": "Do przygotowania",
     "in_progress": "W przygotowaniu",
@@ -23,6 +24,9 @@ STATUSES = {
 }
 KINDS = {"page": "Podstrona", "post": "Wpis"}
 REPO = "https://github.com/dobrestronynl-hub/ZSP6"
+GALLERY_KEY = "galeria-prac"
+GALLERY_ISSUE = REPO + "/issues/89"
+ACCEPTED_STATUSES = {"approved", "integrated", "published"}
 
 
 def safe_url(value: object, purpose: str) -> str:
@@ -111,6 +115,96 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+def validate_gallery(data: dict) -> None:
+    """The additional project has its own identity and never expands the WP list.
+
+    Approval follows the existing exact SHA rule. Checking the metadata cannot
+    replace the user's actual decision recorded in approval_reference.
+    """
+    required = {"title", "reviewed_commit", "review_version", "review_url",
+                "issue_url", "workflow_status", "approved_commit", "approval_reference"}
+    if not isinstance(data, dict) or set(data) != required:
+        raise ValueError("Nieprawidłowe pola osobnego rejestru galerii")
+    title = data["title"]
+    if not isinstance(title, str) or not title.strip() or re.search(r"[-‐‑‒–—―]", title):
+        raise ValueError("Tytuł galerii musi być niepusty i nie zawierać łączników ani myślników")
+    reviewed, version = data["reviewed_commit"], data["review_version"]
+    if not isinstance(reviewed, str) or not re.fullmatch(r"[a-f0-9]{40}", reviewed):
+        raise ValueError("Galeria wymaga pełnego SHA ocenianego commitu")
+    if not isinstance(version, str) or not re.fullmatch(r"[a-f0-9]{64}", version):
+        raise ValueError("Galeria wymaga pełnej wersji ocenianego widoku")
+    review = safe_url(data["review_url"], "review")
+    expected = f"https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/{GALLERY_KEY}/{reviewed}/index.html"
+    if review != expected:
+        raise ValueError("Podgląd galerii nie odpowiada jej tożsamości i SHA")
+    if safe_url(data["issue_url"], "issue") != GALLERY_ISSUE:
+        raise ValueError("Galeria musi wskazywać jej osobne zadanie GitHub")
+    status = data["workflow_status"]
+    if status not in STATUSES:
+        raise ValueError("Nieznany status galerii")
+    if status in ACCEPTED_STATUSES:
+        if data["approved_commit"] != reviewed:
+            raise ValueError("Akceptacja galerii musi dotyczyć dokładnie ocenianego SHA")
+        evidence = data["approval_reference"]
+        if not isinstance(evidence, str) or not evidence.strip():
+            raise ValueError("Brak zapisu rzeczywistej akceptacji galerii")
+    elif data["approved_commit"] is not None or data["approval_reference"] is not None:
+        raise ValueError("Galeria bez statusu zatwierdzenia nie może zachować aktywnej akceptacji")
+
+
+def load_gallery(path: Path | None = None) -> dict | None:
+    """Old branches without the optional metadata keep their original output."""
+    source = GALLERY if path is None else path
+    if not source.exists():
+        return None
+    data = json.loads(source.read_text(encoding="utf-8-sig"))
+    validate_gallery(data)
+    return data
+
+
+def gallery_card(data: dict) -> str:
+    validate_gallery(data)
+    status = data["workflow_status"]
+    issue_number = urlsplit(data["issue_url"]).path.rsplit("/", 1)[-1]
+    approval = (f'<p class="approval">Zaakceptowana wersja <code>{esc(data["approved_commit"][:12])}</code></p>'
+                if status in ACCEPTED_STATUSES else '')
+    # Do not use .item: the existing filters and their 43 item counter only
+    # describe WordPress records. This additional card remains independently visible.
+    return f'''    <section class="catalog wrap additional-projects" id="nowe-projekty" aria-labelledby="additional-projects-title">
+      <div class="section-heading"><h2 id="additional-projects-title">Nowe projekty</h2><p>Osobna ocena i akceptacja</p></div>
+      <p class="scope-note">Dodatkowe propozycje poza rejestrem 43 treści WordPressa.</p>
+      <article class="additional-project" id="galeria-prac" data-extra-project="galeria-prac" data-status="{esc(status)}">
+        <div class="additional-project-copy">
+          <div class="item-meta"><span>Nowy projekt bez ID WordPressa</span><span class="status status-{esc(status)}">{esc(STATUSES[status])}</span></div>
+          <h3>{esc(data['title'])}</h3>
+          <p>Ten projekt ma własne zadanie oraz osobny podgląd do oceny. Nie zmienia statusów treści w rejestrze powyżej.</p>
+        </div>
+        <div class="additional-project-review">
+          <div class="item-links"><a href="{esc(data['issue_url'])}">Zadanie #{esc(issue_number)}</a></div>
+          <div class="item-preview"><a class="preview" href="{esc(data['review_url'])}">Otwórz projekt</a></div>
+          <p class="approval">Wersja widoku <code>{esc(data['review_version'][:12])}</code></p>
+          <p class="approval">Commit podglądu <code>{esc(data['reviewed_commit'][:12])}</code></p>{approval}
+        </div>
+      </article>
+    </section>
+'''
+
+
+GALLERY_CSS = '''  <style>
+    .additional-projects{padding-top:2rem;border-top:1px solid var(--line)}
+    .additional-project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem;padding:2rem;border:1px solid var(--line);border-top:4px solid var(--orange);background:#fff}
+    .additional-project-copy,.additional-project-review{min-width:0}
+    .additional-project h3{font:400 2rem/1.2 var(--serif);letter-spacing:-.025em;margin:1.2rem 0 1rem}
+    .additional-project-copy>p{max-width:65ch;margin:0;color:var(--muted)}
+    .additional-project .item-meta,.additional-project .item-links,.additional-project .item-preview,.additional-project .approval{font-size:.9375rem}
+    .additional-project .item-links a,.additional-project .preview{display:inline-flex;align-items:center;min-height:44px}
+    .additional-project .item-preview{margin-top:.75rem;padding-top:.75rem}
+    .additional-project .approval code{font-size:.875rem}
+    @media(max-width:720px){.additional-project{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1.4rem}.additional-project h3{font-size:1.65rem}}
+  </style>
+'''
+
+
 def card(item: dict) -> str:
     key, status = item["key"], item["workflow_status"]
     issue = (f'<a href="{esc(safe_url(item["issue_url"], "issue"))}">Zadanie #{esc(item["issue_number"] if item.get("issue_number") else "GitHub")}</a>'
@@ -129,14 +223,14 @@ def card(item: dict) -> str:
 </article>'''
 
 
-def render(data: dict) -> str:
+def render(data: dict, gallery: dict | None = None) -> str:
     validate(data)
     items = sorted(data["items"], key=lambda item: (item["type"] != "page", item["title"].casefold(), item["wp_id"]))
     approved = sum(item["workflow_status"] in {"approved", "integrated", "published"} for item in items)
     reviewing = sum(item["workflow_status"] == "in_review" for item in items)
     status_options = ''.join(f'<option value="{esc(key)}">{esc(label)}</option>' for key, label in STATUSES.items())
     cards = '\n'.join(card(item) for item in items)
-    return f'''<!doctype html>
+    page = f'''<!doctype html>
 <html lang="pl">
 <head>
   <meta charset="utf-8">
@@ -180,6 +274,11 @@ def render(data: dict) -> str:
 </body>
 </html>
 '''
+    if gallery is not None:
+        page = page.replace('</head>', GALLERY_CSS + '</head>', 1)
+        page = page.replace('    <section class="process">',
+                            gallery_card(gallery) + '    <section class="process">', 1)
+    return page
 
 
 def render_register(data: dict) -> str:
@@ -202,11 +301,13 @@ def render_register(data: dict) -> str:
 
 def build() -> None:
     data = json.loads(INVENTORY.read_text(encoding="utf-8-sig"))
-    page, register = render(data), render_register(data)
+    gallery = load_gallery()
+    page, register = render(data, gallery), render_register(data)
     (ROOT / "projekt").mkdir(exist_ok=True)
     (ROOT / "projekt" / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (ROOT / "content" / "README.md").write_text(register, encoding="utf-8", newline="\n")
-    print("Prepared project catalog and content register: 30 pages + 13 posts; no deployment.")
+    extra = "; one additional gallery project" if gallery is not None else ""
+    print(f"Prepared project catalog and content register: 30 pages + 13 posts{extra}; no deployment.")
 
 
 if __name__ == "__main__":
