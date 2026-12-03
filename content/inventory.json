@@ -305,10 +305,10 @@
       "slug": "biblioteka-zsp-6",
       "parent": 0,
       "modified": "2026-11-02T10:08:49",
-      "workflow_status": "todo",
-      "review_url": null,
+      "workflow_status": "in_review",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2775/40086a2c4a353f0a55920747f7fa598ecffbc883/index.html",
       "approved_commit": null,
-      "reviewed_commit": null,
+      "reviewed_commit": "40086a2c4a353f0a55920747f7fa598ecffbc883",
       "approval_reference": null,
       "issue_number": 19,
       "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/19"

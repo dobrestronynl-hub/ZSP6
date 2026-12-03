@@ -23,7 +23,7 @@
 | `page-503` | Srebrna tarcza dla Technikum nr 5 w ZSP nr 6 | [Podstrona](https://zsp6tom.pl/?page_id=503) | Do przygotowania | [#16](https://github.com/dobrestronynl-hub/ZSP6/issues/16) | Jeszcze nieprzygotowany |
 | `page-1749` | FUNDUSZE EUROPEJSKIE | [Podstrona](https://zsp6tom.pl/?page_id=1749) | Do przygotowania | [#17](https://github.com/dobrestronynl-hub/ZSP6/issues/17) | Jeszcze nieprzygotowany |
 | `page-2537` | REKRUTACJA | [Podstrona](https://zsp6tom.pl/?page_id=2537) | Do akceptacji | [#18](https://github.com/dobrestronynl-hub/ZSP6/issues/18) | [Podgląd](https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2537/f0a6ab5ac56851d0628d807fe779c8ef1492e8a5/index.html) |
-| `page-2775` | Biblioteka ZSP 6 | [Podstrona](https://zsp6tom.pl/?page_id=2775) | Do przygotowania | [#19](https://github.com/dobrestronynl-hub/ZSP6/issues/19) | Jeszcze nieprzygotowany |
+| `page-2775` | Biblioteka ZSP 6 | [Podstrona](https://zsp6tom.pl/?page_id=2775) | Do akceptacji | [#19](https://github.com/dobrestronynl-hub/ZSP6/issues/19) | [Podgląd](https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2775/40086a2c4a353f0a55920747f7fa598ecffbc883/index.html) |
 | `page-2803` | PRASA O NAS | [Podstrona](https://zsp6tom.pl/?page_id=2803) | Do przygotowania | [#20](https://github.com/dobrestronynl-hub/ZSP6/issues/20) | Jeszcze nieprzygotowany |
 | `page-2889` | Dla maturzystów | [Podstrona](https://zsp6tom.pl/?page_id=2889) | Do przygotowania | [#21](https://github.com/dobrestronynl-hub/ZSP6/issues/21) | Jeszcze nieprzygotowany |
 | `page-2906` | Dla rodziców | [Podstrona](https://zsp6tom.pl/?page_id=2906) | Do przygotowania | [#22](https://github.com/dobrestronynl-hub/ZSP6/issues/22) | Jeszcze nieprzygotowany |
