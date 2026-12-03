@@ -1,0 +1,58 @@
+/* Shared school identity and accessible reading defaults. Subject layouts live in each project's style.css. */
+:root {
+  --paper: #f7f5ef;
+  --ink: #202821;
+  --green: #202821;
+  --orange: #e76415;
+  --muted: #4c594f;
+  --line: #c5ccbf;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 var(--sans); }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .21em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.skip-z6 { position: absolute; translate: 0 -160%; background: white; color: var(--ink); padding: .7rem; z-index: 20; }
+.skip-z6:focus { translate: 0; }
+.wrap, .z6-chrome { width: min(76rem, calc(100% - clamp(2rem, 8vw, 8rem))); margin-inline: auto; }
+.z6-preview { background: var(--green); color: var(--paper); font-size: .875rem; }
+.z6-preview .z6-chrome, .z6-head .z6-chrome, .z6-foot .z6-chrome { display: flex; align-items: center; justify-content: space-between; gap: .4rem 1.4rem; flex-wrap: wrap; }
+.z6-preview a, .z6-head a, .z6-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.z6-head .z6-chrome { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.z6-head img { width: clamp(10rem, 20vw, 15rem); }
+.z6-head nav, .z6-foot nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.z6-head nav a { font-size: .9375rem; }
+.z6-head a { text-decoration: none; }
+.z6-head a:hover { text-decoration: underline; }
+.z6-foot { margin-top: 2rem; background: var(--green); color: var(--paper); }
+.z6-foot .z6-chrome { padding-block: 1.5rem; font-size: .9rem; }
+.z6 { overflow-wrap: break-word; }
+.z6 :where(h1,h2,h3,h4,p,figure,blockquote) { margin: 0 0 .85em; }
+.z6 :where(h1,h2,h3) { font-family: var(--serif); font-weight: 400; line-height: 1.09; }
+.z6 :where(h1) { font-size: clamp(2.5rem, 5.3vw, 5.35rem); letter-spacing: -.045em; }
+.z6 :where(h2) { font-size: clamp(1.9rem, 3.2vw, 3.3rem); letter-spacing: -.03em; }
+.z6 :where(h3) { font-size: clamp(1.35rem, 2.2vw, 2rem); }
+.z6 :where(p,li,td,th) { overflow-wrap: anywhere; }
+.z6 :where(td,th) { padding: .55rem .7rem; }
+.z6 :where(table) { border-collapse: collapse; max-width: 100%; }
+.z6 :where(summary) { cursor: pointer; min-height: 44px; }
+.z6 :where(.eyebrow) { font: 700 .875rem/1.5 var(--sans); letter-spacing: .075em; text-transform: uppercase; }
+.z6 :where(.lead) { font-size: clamp(1.1rem, 1.5vw, 1.37rem); max-width: 65ch; }
+.z6 :where(.section) { padding-block: clamp(2rem, 6vw, 5rem); }
+.z6 :where(.split) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 5vw, 5rem); }
+.z6 :where(.band) { background: var(--green); color: var(--paper); padding-block: clamp(2rem,5vw,4rem); }
+.z6 :where(.cards) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 1.5rem; }
+.z6 :where(.card) { border-top: 2px solid var(--orange); padding-block: 1.25rem; }
+.z6 :where(.button) { display: inline-flex; align-items: center; min-height: 46px; padding: .65rem 1.15rem; background: var(--orange); color: #20241e; font-weight: bold; text-decoration: none; }
+.z6 :where(.list) { padding-inline-start: 1.25rem; }
+.z6 :where(.photo) { padding: clamp(1.5rem,5vw,4rem); min-height: 12rem; border: 1px solid #929c89; background: #e7ebdf; color: var(--ink); display: grid; align-content:center; }
+@media (max-width: 44rem) {
+  .z6 :where(.split) { grid-template-columns: minmax(0,1fr); }
+  .z6-head .z6-chrome { gap: .2rem; padding-block: .6rem; }
+  .z6-head nav, .z6-foot nav { gap: 0 .85rem; }
+}
+

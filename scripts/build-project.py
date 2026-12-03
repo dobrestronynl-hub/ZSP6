@@ -150,14 +150,14 @@ def render(data: dict) -> str:
     <section class="intro wrap" aria-labelledby="page-title">
       <p class="eyebrow">ZSP6 · pracownia nowej strony</p>
       <h1 id="page-title">Każda treść osobno<br><em>Jedna spójna strona</em></h1>
-      <div class="intro-bottom"><p>Tu zbieramy projekty 30 podstron i 13 wpisów. Każdy otrzyma własny podgląd, uwagi i akceptację. Zatwierdzone elementy połączymy w finalną wersję WordPressa.</p><p class="inventory-date">Rejestr treści<br><strong>{esc(data['observed_date'])}</strong></p></div>
+      <div class="intro-bottom"><p>Każdą z 30 podstron i 13 wpisów można otworzyć osobno, porównać z obecną treścią i zgłosić uwagi w jej zadaniu. Zatwierdzone elementy połączymy w finalną wersję WordPressa.</p><p class="inventory-date">Rejestr treści<br><strong>{esc(data['observed_date'])}</strong></p></div>
     </section>
     <section class="progress-band" aria-label="Postęp projektu"><div class="wrap progress-grid">
       <div><strong>43</strong><span>osobne zadania</span></div><div><strong>30 + 13</strong><span>podstron i wpisów</span></div><div><strong>{reviewing}</strong><span>czeka na akceptację</span></div><div><strong>{approved} / 43</strong><span>zatwierdzonych treści</span></div>
     </div></section>
     <section class="catalog wrap" id="lista" aria-labelledby="catalog-title">
       <div class="section-heading"><h2 id="catalog-title">Lista treści</h2><p>Najpierw projekt, potem Twoja akceptacja</p></div>
-      <p class="scope-note">Statusy dotyczą pełnej przebudowy. Publiczna zapowiedź strony głównej już działa; finalny projekt strony głównej otrzyma osobną akceptację. Pozycja bez podglądu jest zadaniem do przygotowania.</p>
+      <p class="scope-note">Statusy dotyczą pełnej przebudowy. Projekt pełnej strony głównej ma własny podgląd. <a href="przejdz/?id=page-13211">Przejdź do nowej strony głównej</a> lub <a href="materialy/zsp6-materialy-wordpress.zip" download>pobierz materiały do integracji z WordPressem (ZIP)</a>.</p>
       <form class="filters" role="search" hidden>
         <div class="search-field"><label for="content-search">Znajdź tytuł lub ID WordPressa</label><input id="content-search" type="search" placeholder="Np. kontakt, fotografia, 318" autocomplete="off"></div>
         <div><label for="content-kind">Rodzaj treści</label><select id="content-kind"><option value="all">Wszystkie treści</option value="page">Podstrony</option><option value="post">Wpisy</option></select></div>
