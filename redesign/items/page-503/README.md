@@ -1,22 +1,7 @@
-# Srebrna tarcza — Perspektywy 2022
+# Srebrna tarcza dla Technikum nr 5 w ZSP nr 6
 
-- Źródło: https://zsp6tom.pl/?page_id=503
-- Publiczny REST: https://zsp6tom.pl/?rest_route=/wp/v2/pages/503
-- Stan materiałów: 3 grudnia 2026; modyfikacja WP: 2024-10-26T16:05:24.
-- Projekt do osobnej akceptacji. Bez publikacji w WordPressie.
+Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #16](https://github.com/dobrestronynl-hub/ZSP6/issues/16).
 
-## Kompozycja
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/page-503/8393947f004fa926f43001332a8396076faff5b9a935d733ced9bb515321a4af/index.html)
 
-Historyczny wynik w układzie redakcyjnym z trzema metrykami i bezpośrednimi linkami do edycji 2022.
-
-## Integracja i treść
-
-Fragment content.html zawiera jeden H1 i jeden element main. Wczytać wspólny base.css, a następnie lokalny style.css. Nie wymaga JavaScriptu. Usunięto style i dekoracje WordPressa, skrypty, osadzone media oraz zdjęcia; źródłowe dokumenty zachowano jako odnośniki.
-
-Zachowano edycję, miejsca, kryteria, datę posiedzenia kapituły i oba źródłowe odnośniki rankingów. Nie zastąpiono ich rankingami innych organizatorów lub lat.
-
-## Pliki do integracji
-
-Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#16](https://github.com/dobrestronynl-hub/ZSP6/issues/16).
-
-Powiązanie z obecną witryną to `page-503` i slug `srebrna-tarcza`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
+Identyfikator treści, nawigacji i zasobów: `8393947f004fa926f43001332a8396076faff5b9a935d733ced9bb515321a4af`. Rekord WordPressa: `page-503`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
