@@ -94,6 +94,12 @@ def check(root, site):
                 assert (root/url.path.removeprefix("/ZSP6/")).is_file(),(path,a)
                 continue
             target=(root/unquote(url.path.removeprefix("/ZSP6/"))).resolve() if url.path.startswith("/ZSP6/") else ((path.parent/unquote(url.path)).resolve() if url.path else path)
+            if target.parent == site/"assets" and target.suffix == ".ics":
+                assert "download" in a and target.is_file(), (path, a)
+                data = target.read_bytes()
+                assert target.stem.rsplit("-", 1)[1] == sha256(data).hexdigest()[:16], (path, a)
+                assert data.startswith(b"BEGIN:VCALENDAR\r\n") and data.endswith(b"END:VCALENDAR\r\n"), (path, a)
+                continue
             if target.is_dir():
                 target=target/"index.html"
             assert target in pages,(path,a["href"],target)

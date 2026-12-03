@@ -14,7 +14,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist" / "review"
-EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2"}
+EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2", ".ics"}
 PUBLIC_VERSIONS = "https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/"
 
 

@@ -10,6 +10,9 @@ from zipfile import ZipFile
 
 from chrome_school import header, footer
 from search_topics import search_items
+from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
+from survey_home import CSS as SURVEY_HOME_CSS, render_home
+from survey_students import STUDENTS_CSS, render_students
 from home_tools import BIP_CSS, HOME_CSS, HOME_JS, PREFERENCE_CSS, PREFERENCE_JS, bip_link, emblem, toolbar
 
 HERE = Path(__file__).resolve().parent
@@ -287,6 +290,17 @@ def build(root, output, only=None, prepare_review=False):
         content = rewrite_links(content,key,items,url_for).replace('href="#'+old_id+'"','href="#school-main"')
         content = ASSET.sub(asset,content)
         is_home = key == HOME
+        survey_resources = ""
+        if is_home or key == "page-3042":
+            def publish(name, data):
+                return asset_url(pinned_asset(assets, name, data))
+            agenda = render_agenda(publish)
+            render = render_home if is_home else render_students
+            content = render(content, url_for, agenda)
+            css = AGENDA_CSS + (SURVEY_HOME_CSS if is_home else STUDENTS_CSS)
+            sheet = publish("survey-" + key + ".css", css.encode("utf-8"))
+            script = publish("school-agenda.js", AGENDA_JS.encode("utf-8"))
+            survey_resources = f'<link rel="stylesheet" href="{sheet}">\n<script defer src="{script}"></script>'
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
                              tools=toolbar(url_for, search_items(items)) if is_home else "",
@@ -296,6 +310,8 @@ def build(root, output, only=None, prepare_review=False):
         chrome_foot = footer(key, url_for, review_link, item["issue_url"], bulletin=bip_link(bulletin_url, placement="footer"))
         home_resources = (f'<link rel="stylesheet" href="{asset_url("home-tools.css")}">\n'
                           f'<script defer src="{asset_url("home-tools.js")}"></script>') if is_home else ""
+        if survey_resources:
+            home_resources += "\n" + survey_resources
         page = f'''<!doctype html>
 <html lang="pl"><head>{head}
 <meta name="zsp6-item" content="{key}">

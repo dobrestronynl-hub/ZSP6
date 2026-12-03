@@ -44,7 +44,20 @@ def toolbar(url_for, items, *, sitemap_url="#school-sitemap", administrator_url=
     entries = list(items.values()) if isinstance(items, Mapping) else list(items)
     if len(entries) != 43 or len({item["key"] for item in entries}) != 43:
         raise ValueError("The homepage search must contain all 43 distinct records")
+    topics = (
+        ("student-documents", "Statuty liceum i technikum", "statut dokumenty regulamin"),
+        ("s2", "Kalendarz roku szkolnego", "terminy szkolne ferie przerwa świąteczna dni wolne matura egzaminy"),
+        ("s4", "Praktyki zawodowe", "praktyka praktyki praktyk staże staż terminy praktyk"),
+        ("student-daily", "Plan lekcji, zastępstwa i e-dziennik", "plan zajęć plan lekcji zastępstwa zastępstwo dziennik edziennik e dziennik status adresów"),
+        ("s0", "Zdjęcie do duplikatu legitymacji", "zdjęcie zdjęcia fotografia legitymacja legitymacji duplikat instrukcja wymiary"),
+        ("s1", "Zdjęcie dla kandydatów", "zdjęcie zdjęcia fotografia kandydat rekrutacja instrukcja wymiary"),
+    )
     results = []
+    for anchor, label, words in topics:
+        target = _url(url_for("page-3042") + "#" + anchor)
+        detail = "<small>Adresy usług czekają na potwierdzenie szkoły</small>" if anchor == "student-daily" else "<small>Dla uczniów</small>"
+        results.append('<li hidden data-home-topic data-home-search-text="' + escape(label + " " + words, quote=True)
+                       + '"><a href="' + target + '"><span>' + escape(label) + '</span>' + detail + '</a></li>')
     for item in entries:
         if not re.fullmatch(r"(?:page|post)-[1-9]\d*", item["key"]):
             raise ValueError("Invalid search record key")
@@ -317,12 +330,15 @@ HOME_JS = r"""
   const layout = () => { search.open = desktop.matches; output.hidden = desktop.matches; };
   const showResults = () => { output.hidden = false; };
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLocaleLowerCase('pl').trim().replace(/\s+/g, ' ');
-  const index = entries.map(element => ({element, text: normalize(element.dataset.homeSearchText)}));
+  const topics = [...tools.querySelectorAll('[data-home-topic]')];
+  const index = [...topics, ...entries].map(element => ({
+    element, topic: element.hasAttribute('data-home-topic'), text: normalize(element.dataset.homeSearchText)
+  }));
   function filter() {
     const words = normalize(input.value.slice(0, 120)).split(' ').filter(Boolean);
     let visible = 0;
     for (const entry of index) {
-      const match = words.every(word => entry.text.includes(word));
+      const match = (!entry.topic || words.length > 0) && words.every(word => entry.text.includes(word));
       entry.element.hidden = !match;
       if (match) visible++;
     }
