@@ -220,10 +220,10 @@
       "slug": "kontakt",
       "parent": 0,
       "modified": "2025-03-21T11:46:14",
-      "workflow_status": "todo",
-      "review_url": null,
+      "workflow_status": "in_review",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-318/2d825b2a18543e6032e022c5969687ea6526d460/index.html",
       "approved_commit": null,
-      "reviewed_commit": null,
+      "reviewed_commit": "2d825b2a18543e6032e022c5969687ea6526d460",
       "approval_reference": null,
       "issue_number": 14,
       "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/14"
