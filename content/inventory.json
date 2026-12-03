@@ -288,10 +288,10 @@
       "slug": "rekrutacja",
       "parent": 0,
       "modified": "2026-05-09T16:30:19",
-      "workflow_status": "todo",
-      "review_url": null,
+      "workflow_status": "in_review",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2537/f0a6ab5ac56851d0628d807fe779c8ef1492e8a5/index.html",
       "approved_commit": null,
-      "reviewed_commit": null,
+      "reviewed_commit": "f0a6ab5ac56851d0628d807fe779c8ef1492e8a5",
       "approval_reference": null,
       "issue_number": 18,
       "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/18"
