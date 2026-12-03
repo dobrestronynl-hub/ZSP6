@@ -1,0 +1,105 @@
+
+.survey-agenda ul { list-style:none; margin:0; padding:0; }
+.survey-agenda .survey-event { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.65fr) auto; gap:.3rem 1rem; align-items:center; padding:.75rem 0; border-top:1px solid currentColor; }
+.survey-agenda [hidden] { display:none !important; }
+.survey-event-date { font-variant-numeric:tabular-nums; }
+.survey-event-title { font-weight:650; }
+.survey-event-download { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-decoration:underline; text-underline-offset:.2em; }
+@media (max-width:45rem) {
+ .survey-agenda .survey-event { grid-template-columns:minmax(0,1fr); gap:.125rem; }
+ .survey-agenda .survey-event-download { justify-self:start; }
+}
+
+.survey-students{--student-ink:#19271f;--student-muted:#4d5b52;--student-line:#c9d1c9;--student-paper:#fff;--student-soft:#f1f4ef;--student-orange:#e76415;color:var(--student-ink);background:var(--student-soft);padding-bottom:32px}
+.survey-students .student-shell{width:min(1180px,calc(100% - 48px));max-width:1180px;margin-inline:auto;min-width:0}
+.survey-students .student-intro{padding:42px 0 26px}
+.survey-students .student-intro h1{font-family:inherit;font-weight:750;font-size:clamp(2.4rem,5vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:0 0 16px}
+.survey-students .student-intro .lead{max-width:48rem;font-size:1.125rem;margin:0;line-height:1.55}
+.survey-students .student-shortcuts ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:24px 0 0;gap:8px}
+.survey-students .student-shortcuts li{padding:0;margin:0}
+.survey-students .student-shortcuts a{display:flex;align-items:center;min-height:44px;padding:10px 16px;background:var(--student-paper);border:1px solid var(--student-line);border-radius:4px;color:var(--student-ink);font-weight:650;font-size:1rem;text-decoration:none;line-height:1.35}
+.survey-students .student-shortcuts a:hover{border-color:var(--student-ink);background:#e8eee6}
+.survey-students a:focus-visible{outline:3px solid var(--student-ink);outline-offset:4px}
+.survey-students .student-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:32px}
+.survey-students .student-upcoming,.survey-students .student-daily{min-width:0;background:var(--student-paper);border:1px solid var(--student-line);padding:26px;border-radius:6px}
+.survey-students .student-upcoming{border-top:5px solid var(--student-orange);padding-top:22px}
+.survey-students .student-overview h2{font-family:inherit;font-weight:700;font-size:1.6rem;letter-spacing:-.025em;line-height:1.2;margin:0 0 16px}
+.survey-students .student-kicker{font-size:.875rem;line-height:1.5;font-weight:650;color:var(--student-muted);margin:0 0 10px}
+.survey-students .student-calendar-note,.survey-students .student-service-note{font-size:.9375rem;color:var(--student-muted);line-height:1.5;margin:16px 0 0}
+.survey-students .student-service-note{margin-top:-4px;margin-bottom:18px}
+.survey-students .survey-agenda ul,.survey-students .survey-agenda ol{list-style:none;padding:0;margin:0}
+.survey-students .survey-agenda [hidden]{display:none!important}
+.survey-students .survey-agenda li{padding:16px 0;border-top:1px solid var(--student-line);margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:8px;align-items:center}
+.survey-students .survey-agenda time{display:block;font-weight:750;line-height:1.4;font-size:1rem}
+.survey-students .survey-agenda li>span{display:block;grid-column:1;line-height:1.5;font-size:1rem}
+.survey-students .survey-agenda a[download]{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;max-width:12rem;border-radius:4px;color:var(--student-ink);background:var(--student-orange);font-weight:700;font-size:.9375rem;line-height:1.35;text-decoration:none;text-align:center}
+.survey-students .survey-agenda a[download]:hover{background:#f27b34}
+.survey-students .student-services{display:grid;gap:0}
+.survey-students .student-service{border-top:1px solid var(--student-line);padding:15px 0;min-width:0}
+.survey-students .student-service:last-child{padding-bottom:0}
+.survey-students .student-service h3{font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.4;margin:0;align-self:center}
+.survey-students .student-body{display:grid;gap:24px}
+.survey-students .student-calendar-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.survey-students .student-date-side{display:grid;gap:24px;min-width:0}
+.survey-students .student-documents-grid,.survey-students .student-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.survey-students .student-body .student-section{background:var(--student-paper);border:1px solid var(--student-line);border-radius:6px;padding:26px;min-width:0;margin:0;scroll-margin-top:24px}
+.survey-students .student-body .student-section>h2{font-family:inherit;font-weight:700;font-size:1.6rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 20px;max-width:none}
+.survey-students .student-body .student-section h3{font-family:inherit;font-weight:700;font-size:1.125rem;line-height:1.4;margin:24px 0 12px}
+.survey-students .student-body .student-section p,.survey-students .student-body .student-section li{font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+.survey-students .student-body .student-section>p{margin:0 0 16px}
+.survey-students .student-body .student-section>.student-kicker{font-size:.875rem;line-height:1.5;margin:0 0 10px}
+.survey-students .student-body .student-section a{color:#24533b;text-underline-offset:3px;text-decoration-thickness:1px}
+.survey-students .student-body .student-section .notice{max-width:none;padding:16px 18px;margin:20px 0;background:#f1f4ef;border-left:3px solid #6b826e}
+.survey-students .student-body .student-section .notice p{font-size:.9375rem;line-height:1.6;margin:0}
+.survey-students .student-body [data-student-status="proposal"]{border-top:4px solid #aa761e;padding-top:23px}
+.survey-students .student-body [data-student-status="proposal"] .notice{background:#fff5df;border-color:#aa761e}
+.survey-students .student-body .table-scroll{margin:18px 0 0;max-width:100%;overflow:auto}
+.survey-students .student-body table{width:100%;border-collapse:collapse;line-height:1.5}
+.survey-students .student-body th,.survey-students .student-body td{padding:12px 10px;font-size:.9375rem;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--student-line)}
+.survey-students .student-body th{color:#fff;background:var(--student-ink);font-weight:650}
+.survey-students .student-body td:first-child{width:45%}
+.survey-students .student-body td p{font-size:.9375rem;line-height:1.5;margin:0 0 12px}
+.survey-students .student-body td p:last-child{margin-bottom:0}
+.survey-students .student-body .student-past-date{background:#eef1ed;color:var(--student-muted)}
+.survey-students .student-date-status{display:block;font-size:.875rem;line-height:1.4;font-weight:500;margin-top:8px;color:var(--student-muted)}
+.survey-students .student-body p.student-past-date{padding:12px 14px;border-radius:3px}
+.survey-students .student-body .student-document-list{list-style:none;padding:0;margin:20px 0}
+.survey-students .student-document-list li{margin:0;border-top:1px solid var(--student-line)}
+.survey-students .student-document-list li:last-child{border-bottom:1px solid var(--student-line)}
+.survey-students .student-document-list a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:60px;padding:14px 0;font-weight:650}
+.survey-students .student-file-type{flex-shrink:0;font-size:.875rem;font-weight:500;color:var(--student-muted)}
+.survey-students .student-body #s6 p{padding:14px 0;border-top:1px solid var(--student-line);margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.survey-students .student-body #s6 p>a{min-height:44px;display:inline-flex;align-items:center}
+.survey-students .student-body #s6 p>a:first-child{flex:1 1 200px}
+.survey-students .student-body #s6 p>a:last-child{font-weight:650}
+.survey-students .student-body #s6>.student-kicker{border:0;display:block;padding:0;margin-bottom:10px}
+.survey-students .student-body #s5>p:not(.student-kicker){max-width:70ch}
+.survey-students .student-body .student-exam-link a{display:inline-flex;min-height:44px;align-items:center;font-weight:650}
+.survey-students .source-foot{width:min(1180px,calc(100% - 48px));max-width:1180px;margin-inline:auto;padding-top:28px}
+.survey-students .source-foot a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:#24533b}
+@media(max-width:980px){
+ .survey-students .student-overview,.survey-students .student-calendar-grid{grid-template-columns:1fr}
+ .survey-students .student-date-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .survey-students .student-services{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .survey-students .student-service{padding:14px 0 0}
+}
+@media(max-width:700px){
+ .survey-students .student-shell,.survey-students .source-foot{width:calc(100% - 32px)}
+ .survey-students .student-intro{padding-block:30px 22px}
+ .survey-students .student-shortcuts ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .survey-students .student-shortcuts a{font-size:.9375rem;padding:10px 12px;height:100%}
+ .survey-students .student-overview,.survey-students .student-body,.survey-students .student-date-side,.survey-students .student-photo-grid,.survey-students .student-documents-grid,.survey-students .student-calendar-grid{grid-template-columns:1fr;gap:18px}
+ .survey-students .student-services{display:block}
+ .survey-students .student-service{padding:14px 0}
+ .survey-students .student-upcoming,.survey-students .student-daily,.survey-students .student-body .student-section{padding:20px}
+ .survey-students .student-body .student-section>h2,.survey-students .student-overview h2{font-size:1.4rem}
+ .survey-students .student-body .student-section .notice{padding:14px}
+ .survey-students .survey-agenda li{grid-template-columns:1fr}
+ .survey-students .survey-agenda a[download]{grid-column:1;grid-row:auto;justify-self:start;max-width:none}
+ .survey-students .student-body th,.survey-students .student-body td{padding:10px 8px}
+}
+@media(max-width:380px){
+ .survey-students .student-upcoming,.survey-students .student-daily,.survey-students .student-body .student-section{padding:16px}
+}
+@media(prefers-contrast:more){.survey-students{--student-muted:#19271f;--student-line:#19271f}.survey-students .student-body .student-section a,.survey-students .source-foot a{color:#102a1b}}
+@media print{.survey-students{background:#fff}.survey-students .student-shell{width:100%}.survey-students .student-overview,.survey-students .student-calendar-grid,.survey-students .student-date-side,.survey-students .student-documents-grid,.survey-students .student-photo-grid{display:block}.survey-students .student-section{break-inside:avoid;margin-bottom:20px}.survey-students .student-shortcuts,.survey-students .student-daily{display:none}}
