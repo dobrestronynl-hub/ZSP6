@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Sprawdz rejestr i wygenerowany panel
         run: python3 scripts/check-project.py
       - name: Sprawdz skladnie skryptow
@@ -40,7 +41,8 @@ jobs:
         run: python3 scripts/build-review.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: podglad-${{ github.sha }}
+          name: podglad-${{ github.event.pull_request.head.sha || github.sha }}
           path: dist/review/
           retention-days: 30
           if-no-files-found: error
+
