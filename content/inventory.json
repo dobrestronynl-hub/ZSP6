@@ -857,14 +857,14 @@
       "parent": null,
       "modified": "2026-11-29T17:49:55",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-23120/eda75ad247f74a0840a4c9ad3576ea3b7022763f/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-23120/12eebc245da6f667ce9bb4dac6a2fee5e2441c30/index.html",
       "approved_commit": null,
-      "reviewed_commit": "eda75ad247f74a0840a4c9ad3576ea3b7022763f",
+      "reviewed_commit": "12eebc245da6f667ce9bb4dac6a2fee5e2441c30",
       "approval_reference": null,
       "issue_number": 44,
       "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/44",
       "design_source_commit": "255f1e5aefc2c962db5b8004ebb57cd3a713b5a1",
-      "review_version": "594cb6579f05b4b8f53a24fb47f7b56d88a115bac480ce0dfc7fc3c027d2fdc1",
+      "review_version": "1cf0a49b684f768ecf2a68af32ede480405516ff167e7a337cda57862d4c3120",
       "official_navigation": true
     }
   ]

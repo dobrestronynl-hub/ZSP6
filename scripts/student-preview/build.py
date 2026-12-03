@@ -12,6 +12,7 @@ from chrome_school import header, footer
 from search_topics import search_items
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
 from survey_home import CSS as SURVEY_HOME_CSS, render_home
+from survey_news import NEWS_CSS, render_news
 from survey_students import STUDENTS_CSS, render_students
 from home_tools import BIP_CSS, HOME_CSS, HOME_JS, PREFERENCE_CSS, PREFERENCE_JS, bip_link, emblem, toolbar
 
@@ -301,6 +302,10 @@ def build(root, output, only=None, prepare_review=False):
             sheet = publish("survey-" + key + ".css", css.encode("utf-8"))
             script = publish("school-agenda.js", AGENDA_JS.encode("utf-8"))
             survey_resources = f'<link rel="stylesheet" href="{sheet}">\n<script defer src="{script}"></script>'
+        elif key == "post-23120":
+            content = render_news(content, url_for)
+            news_sheet = pinned_asset(assets, "survey-news.css", NEWS_CSS.encode("utf-8"))
+            survey_resources = f'<link rel="stylesheet" href="{asset_url(news_sheet)}">'
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
                              tools=toolbar(url_for, search_items(items)) if is_home else "",
