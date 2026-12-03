@@ -1,22 +1,7 @@
 # Dla uczniów
 
-- Źródło: https://zsp6tom.pl/?page_id=3042
-- Publiczny REST: https://zsp6tom.pl/?rest_route=/wp/v2/pages/3042
-- Stan materiałów: 3 grudnia 2026; modyfikacja WP: 2026-09-02T18:55:36.
-- Projekt do osobnej akceptacji. Bez publikacji w WordPressie.
+Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #23](https://github.com/dobrestronynl-hub/ZSP6/issues/23).
 
-## Kompozycja
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/page-3042/68f92226e1df3109ae972a6644dfdde0e367fabd809238c56a105f672d235101/index.html)
 
-Dokumenty źródłowe w pełnych tematycznych sekcjach, harmonogramy i instrukcje. Nawigacja wewnętrzna i tabele przewijane na małym ekranie.
-
-## Integracja i treść
-
-Fragment content.html zawiera jeden H1 i jeden element main. Wczytać wspólny base.css, a następnie lokalny style.css. Nie wymaga JavaScriptu. Usunięto style i dekoracje WordPressa, skrypty, osadzone media oraz zdjęcia; źródłowe dokumenty zachowano jako odnośniki.
-
-Zachowano pełne wymogi zdjęć, procedurę duplikatu, opublikowaną kwotę9zł i rachunek, informacje dla kandydatów, badania, kalendarz, praktyki oraz2 pliki podań. Nie rozstrzygnięto niespójnych wymiarów zdjęcia i metod przekazania; zapowiedziano potrzebę potwierdzenia. Historyczny termin papierowych legitymacji LSP(lipiec2026) wyraźnie oznaczono. Przykładowe imię/nazwisko zastąpiono neutralnym polem.
-
-## Pliki do integracji
-
-Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#23](https://github.com/dobrestronynl-hub/ZSP6/issues/23).
-
-Powiązanie z obecną witryną to `page-3042` i slug `wyspianski`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
+Identyfikator treści, nawigacji i zasobów: `68f92226e1df3109ae972a6644dfdde0e367fabd809238c56a105f672d235101`. Rekord WordPressa: `page-3042`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
