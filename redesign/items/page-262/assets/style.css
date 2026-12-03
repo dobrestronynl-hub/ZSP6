@@ -1,0 +1,23 @@
+.z6 .gallery-hero { align-items: center; }
+.z6 .gallery-hero h1 { font-size: clamp(3rem, 6.4vw, 6.1rem); }
+.z6 .gallery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.z6 .gallery-actions a { display: inline-flex; min-height: 48px; align-items: center; }
+.z6 .photo figcaption { display: grid; gap: 15px; }
+.z6 .photo figcaption strong { font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.2 Georgia, serif; }
+.z6 .photo figcaption span { display: block; font-size: 1rem; }
+.z6 .photo figcaption span:last-child { font-size: .875rem; }
+.z6 .story-list { border-top: 1px solid #aeb8a4; margin-top: 32px; }
+.z6 .story-list article { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 2fr); gap: 40px; padding-block: 30px; border-bottom: 1px solid #c8ccc1; }
+.z6 .story-kind { color: #565d52; font-size: .875rem; line-height: 1.65; }
+.z6 .story-list h3 { margin-top: 0; }
+.z6 .story-list article > div { min-width: 0; }
+.z6 .archive-context { max-width: 820px; border-left: 3px solid #e76415; padding-left: 20px; margin-top: 28px; }
+.z6 .gallery-next { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+.z6 .gallery-next > div { max-width: 700px; min-width: 0; }
+.z6 .gallery-next .button { flex-shrink: 0; max-width: 370px; }
+@media (max-width: 720px) {
+  .z6 .story-list article { grid-template-columns: 1fr; gap: 10px; padding-block: 26px; }
+  .z6 .story-kind { margin: 0; }
+  .z6 .gallery-next { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .z6 .gallery-next .button { max-width: 100%; }
+}

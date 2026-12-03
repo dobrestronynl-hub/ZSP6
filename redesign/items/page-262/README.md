@@ -1,33 +1,21 @@
-# page-262 — FRYZJER
+# page-262 — Galeria kierunku fryzjerskiego
 
-Zgłoszenie: [#6](https://github.com/dobrestronynl-hub/ZSP6/issues/6) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [FRYZJER](https://zsp6tom.pl/?page_id=262).
+Projekt relacji i dorobku, [zgłoszenie #6](https://github.com/dobrestronynl-hub/ZSP6/issues/6). Oferta nauki pozostaje pod page-23255. Fragment `content.html` w `<main class="z6">`, `style.css` po `base.css`. Bez JS.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `262`; typ: `page`; slug: `fryzjer-zsp-nr-6`.
-- Gałąź robocza: `codex/page-262`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+Źródło: [FRYZJER](https://zsp6tom.pl/?page_id=262), `dist/series/sources/page-262.json`; odczyt 3 grudnia 2026, modyfikacja WP 25 listopada 2026. Około 48 tys. znaków tekstu, 55 nagłówków. Wybrano cztery jawnie datowane relacje: Akcja Kreacja 23 listopada 2026, szkolenie we Wrocławiu 20 października 2026, konkurs w Końskich 22 kwietnia 2026 i WorldSkills Poland 3–5 grudnia 2025.
 
-## Brief do uzupełnienia podczas pracy
+Wyniki opisano bez nazwisk uczniów i modelek. Nie ogłoszono nieodbytego jeszcze etapu finałowego 2027 jako zakończonego sukcesu. Nie przedstawiamy historycznych konkursów jako zaproszeń. Nie przepisano twierdzeń o leczeniu i działaniach zabiegów kosmetycznych. Dwie puste ramki 2400 × 1600 px: detal fryzury oraz praca w pracowni.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+## Integracja i archiwum
 
-## Warunki ukończenia
+- Zachować ID 262, slug `fryzjer-zsp-nr-6` i odrębność od page-23255.
+- Zachować pełny obecny zbiór konkursów, szkoleń, zajęć i praktyk w trwałym archiwum przed podmianą treści. Nie usuwać dawnych wyników wraz ze zmianą layoutu. Mapować historyczne bloki, daty i media, jeśli powstaną osobne wpisy.
+- Źródło zawiera literówkę `12.12.1019` w tytule III Bitwy o Włos — wyjaśnić ją ze szkołą, nie zmieniać na założony rok. Niedatowanych materiałów nie datować według modyfikacji całej strony.
+- Link do pełnej dotychczasowej galerii prowadzi obecnie do WP262. Przed zastąpieniem strony podać zatwierdzony adres archiwum; link nie może prowadzić do samej nowej strony.
+- Media i dane osób wymagają osobnego zatwierdzenia. Przed integracją wykonać testy i uzyskać akceptację konkretnej wersji; brak zmian w produkcji.
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+## Pliki do integracji
 
-## Uwagi
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#6](https://github.com/dobrestronynl-hub/ZSP6/issues/6).
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- Istnieje także powiązana starsza/nowsza strona kierunku: `page-23255`. Zachować oba rekordy do świadomej decyzji o ich rolach; nie scalać i nie usuwać automatycznie.
-
+Powiązanie z obecną witryną to `page-262` i slug `fryzjer-zsp-nr-6`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
