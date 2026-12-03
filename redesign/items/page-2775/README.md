@@ -1,26 +1,49 @@
-# page-2775 — Biblioteka ZSP 6
+# Biblioteka — osobny projekt do akceptacji
 
 Zgłoszenie: [#19](https://github.com/dobrestronynl-hub/ZSP6/issues/19) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
 Źródło: [Biblioteka ZSP 6](https://zsp6tom.pl/?page_id=2775).
 
-- Status: **Do zrobienia** (`todo`).
+- Status: osobny projekt do oceny; brak akceptacji użytkownika.
 - WordPress ID: `2775`; typ: `page`; slug: `biblioteka-zsp-6`.
-- Gałąź robocza: `codex/page-2775`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+- Gałąź robocza: `codex/page-2775-biblioteka`; baza PR: `codex/redesign`.
+- Dokładny SHA i niezmienny adres podglądu zapisujemy w zadaniu, PR i rejestrze na `main`.
+- Kontakt i Rekrutacja pozostają odrębnymi projektami, poza zakresem tego PR.
 
-## Brief do uzupełnienia podczas pracy
+## Cel i układ
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+Ułatwić uczniom znalezienie godzin biblioteki, informacji o koncie czytelnika
+i materiałów czytelniczych. Informacje praktyczne mają pierwszeństwo przed
+historycznymi relacjami. Nieaktualnego kalendarza nie przedstawiamy jako bieżących
+wydarzeń. Zasady redakcyjne, źródła i ograniczenia zapisano w [SOURCES.md](SOURCES.md).
+
+Projekt zachowuje jasny styl: papier #f7f5ef, ciemna zieleń #202821 i pomarańcz
+#e76415. Motto „Atmosfera Rozwój Pasja” pozostaje bez kropek. Fotografie zastępują
+ramki z opisem kadru i rozdzielczością do przygotowania przez szkołę.
+
+- Godziny pracy z odrębnymi przedziałami w poniedziałek i piątek.
+- Potwierdzone odnośniki do materiałów bibliotecznych.
+- Oddzielenie praktycznych informacji od archiwalnych wydarzeń.
+- Responsywny układ, dostępna klawiatura i lokalne zasoby.
+
+Nie zakładamy kont czytelników, nie logujemy się do nich i nie przesyłamy odpowiedzi
+do ankiet. Brakujące aktualne informacje wymagają potwierdzenia przez bibliotekę.
+
+## Podgląd i testy
+
+Uruchom serwer z katalogu repozytorium i otwórz
+`/redesign/items/page-2775/index.html`. Zasoby pozostają wewnątrz katalogu projektu.
+Eksport na GitHub Pages trafia do `projekt/podglady/page-2775/<SHA>/`.
+Poprzednich eksportów nie nadpisujemy. Wyniki sprawdzeń i ich ograniczenia opisuje
+[QA.md](QA.md).
+
+Docelowy adres `/biblioteka/` pozostaje propozycją na etap integracji. Istniejący
+WordPress ID, slug `biblioteka-zsp-6` i adres produkcyjny nie zostały zmienione.
+
+W podglądzie link do pełnego archiwum prowadzi do obecnej strony WordPressa.
+Przed zastąpieniem jej w produkcji należy przenieść pełne historyczne relacje do
+archiwum w ramach tej pozycji i wskazać jego rzeczywisty adres lub kotwicę. Nie wolno
+pozostawić odnośnika prowadzącego w kółko do nowej strony ani utracić historii.
+NPRC pozostaje odrębną pozycją `post-3078`, wymagającą własnego projektu i akceptacji.
 
 ## Warunki ukończenia
 
