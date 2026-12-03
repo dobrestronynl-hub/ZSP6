@@ -1,4 +1,17 @@
 .openai/
 .qa/
+# Never publish site backups, configuration or credentials.
+.private-backups/
+.env
+.env.*
+!.env.example
+wp-config.php
+*.sql
+*.sql.gz
+*.wpress
+backup_*
+node_modules/
 __pycache__/
 dist/
+.local-tools/
+repository/

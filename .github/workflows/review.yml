@@ -1,0 +1,46 @@
+name: Kontrola projektu i podglad
+
+on:
+  pull_request:
+    branches: [main, codex/redesign]
+  push:
+    branches: [main, codex/redesign]
+    paths:
+      - 'content/**'
+      - 'projekt/**'
+      - 'redesign/**'
+      - 'zapowiedz/**'
+      - 'scripts/*project.py'
+      - 'scripts/build-review.py'
+      - '.github/workflows/review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Sprawdz rejestr i wygenerowany panel
+        run: python3 scripts/check-project.py
+      - name: Sprawdz skladnie skryptow
+        run: |
+          node --check projekt/assets/project.js
+          node --check zapowiedz/assets/ankieta.js
+      - name: Zbuduj podglad do pobrania
+        run: python3 scripts/build-review.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: podglad-${{ github.sha }}
+          path: dist/review/
+          retention-days: 30
+          if-no-files-found: error
