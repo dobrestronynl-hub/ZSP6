@@ -1,33 +1,20 @@
-# page-23259 — FOTO – TFiM
+# page-23259 — Technik fotografii i multimediów
 
-Zgłoszenie: [#30](https://github.com/dobrestronynl-hub/ZSP6/issues/30) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [FOTO – TFiM](https://zsp6tom.pl/?page_id=23259).
+Osobna oferta z innowacją social media, [zgłoszenie #30](https://github.com/dobrestronynl-hub/ZSP6/issues/30). `content.html` do `<main class="z6">`, `style.css` po bazowym arkuszu. Brak JS.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `23259`; typ: `page`; slug: `fototechnik`.
-- Gałąź robocza: `codex/page-23259`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+Źródło: [opis kierunku FOTO](https://zsp6tom.pl/?page_id=23259), `dist/series/sources/page-23259.json`; odczyt 3 grudnia 2026, modyfikacja WP 27 listopada 2026. Fakty: 5 lat, innowacja social media, AUD.02/AUD.05, studio/atelier/pracownie komputerowe, fotografia analogowa i cyfrowa, praktyki w klasach 3–4, przedmioty i języki. Status zakończonego naboru 2026/27 zaczerpnięto z audytu projektu Rekrutacja.
 
-## Brief do uzupełnienia podczas pracy
+Nie utożsamiamy galerii page-260 z tą ofertą. Ramka 2400 × 1600 px pokazuje proponowany temat kulis sesji; żadnych niezatwierdzonych fotografii, nazwisk uczniów, zewnętrznych embedów ani gwarancji uczestnictwa w wyjazdach.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+## Integracja
 
-## Warunki ukończenia
+- Zachować ID 23259, slug `fototechnik` oraz adresy.
+- Przed podmianą treści zachować pełny dotychczasowy opis, galerię, film, materiały o praktykach i bursach w zatwierdzonym archiwum. Link „Pełny opis kierunku…” obecnie otwiera WP; przed produkcją kierować go do tego archiwum, nie do samej nowej strony.
+- Potwierdzić aktualność sprzętu, licencji Adobe i burs, zanim ich szczegóły wrócą do bieżącej oferty. Nie traktować obecnych kryteriów jako zasad następnego naboru.
+- Wymagane niezależny podgląd i akceptacja konkretnej wersji, test mobilny i klawiatury. Nie zmieniano WordPressa.
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+## Pliki do integracji
 
-## Uwagi
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#30](https://github.com/dobrestronynl-hub/ZSP6/issues/30).
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- Istnieje także powiązana starsza/nowsza strona kierunku: `page-260`. Zachować oba rekordy do świadomej decyzji o ich rolach; nie scalać i nie usuwać automatycznie.
-
+Powiązanie z obecną witryną to `page-23259` i slug `fototechnik`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
