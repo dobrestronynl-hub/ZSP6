@@ -8,8 +8,9 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
-from chrome_school import header, footer
+from chrome_school import FUNDING, footer, funding_links, header
 from search_topics import search_items
+from polish_copy import clean_html
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
 from survey_home import CSS as SURVEY_HOME_CSS, render_home
 from survey_news import NEWS_CSS, render_news
@@ -210,7 +211,7 @@ def build(root, output, only=None, prepare_review=False):
     shared = {"logo.webp": pinned_asset(assets,"logo.webp",(root/"assets/logo.webp").read_bytes())}
     for name in ("navigation.css", "navigation.js"):
         shared[name] = pinned_asset(assets,name,(HERE/name).read_text(encoding="utf-8").encode("utf-8"))
-    for name in ("bip-mark.png", "gov-emblem.png"):
+    for name in ("bip-mark.png", "gov-emblem.png", *(entry[1] for entry in FUNDING)):
         shared[name] = pinned_asset(assets, name, (HERE/name).read_bytes())
     for name, source in (("bulletin.css", BIP_CSS), ("display-settings.css", PREFERENCE_CSS),
                          ("display-settings.js", PREFERENCE_JS), ("home-tools.css", HOME_CSS), ("home-tools.js", HOME_JS)):
@@ -295,6 +296,10 @@ def build(root, output, only=None, prepare_review=False):
         if key in {"post-689", "post-695", "post-2396", "post-23120"}:
             from editorial_reports import redact_events
             content = redact_events(key, content)
+        from staff_roles import redact_staff_roles
+        from career_privacy import redact_career_people
+        content = redact_staff_roles(key, content)
+        content = redact_career_people(key, content)
         content = remove_unredacted_source_links(content,key)
         dialogs = "\n".join(DIALOG.findall(html))
         content = content+"\n"+dialogs
@@ -328,7 +333,8 @@ def build(root, output, only=None, prepare_review=False):
                              coat_of_arms=emblem(asset_url("gov-emblem.png")) if is_home else "",
                              bulletin=bip_link(bulletin_url))
         review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"
-        chrome_foot = footer(key, url_for, review_link, item["issue_url"], bulletin=bip_link(bulletin_url, placement="footer"))
+        chrome_foot = footer(key, url_for, review_link, item["issue_url"], bulletin=bip_link(bulletin_url, placement="footer"),
+                             funding=funding_links(url_for, asset_url))
         if key in {GALLERY, "post-23120"} and GALLERY in routes:
             chrome_head = chrome_head.replace(" — ", ", ")
             chrome_foot = chrome_foot.replace(" — ", ", ")
@@ -352,6 +358,7 @@ def build(root, output, only=None, prepare_review=False):
 {chrome_foot}
 </body></html>
 '''
+        page = clean_html(page, key)
         version = sha256(page.encode("utf-8")).hexdigest()
         registered = item.get("review_version")
         if registered and registered != version and not prepare_review:

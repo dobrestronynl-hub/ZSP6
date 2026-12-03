@@ -27,6 +27,14 @@ REPO = "https://github.com/dobrestronynl-hub/ZSP6"
 GALLERY_KEY = "galeria-prac"
 GALLERY_ISSUE = REPO + "/issues/89"
 ACCEPTED_STATUSES = {"approved", "integrated", "published"}
+DISPLAY_TITLES = {
+    "PLASTYK – LSP": "Liceum Sztuk Plastycznych",
+    "GRAFIK – TGiPC": "Technik grafiki i poligrafii cyfrowej",
+    "FRYZJER – TUF": "Technik usług fryzjerskich",
+    "FOTO – TFiM": "Technik fotografii i multimediów",
+}
+MONTHS = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca",
+          "lipca", "sierpnia", "września", "października", "listopada", "grudnia")
 
 
 def safe_url(value: object, purpose: str) -> str:
@@ -113,6 +121,16 @@ def validate(data: dict) -> None:
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
+
+
+def display_title(value: str) -> str:
+    """Friendly labels only; never rewrite official metadata or identifiers."""
+    return DISPLAY_TITLES.get(value, value)
+
+
+def display_date(value: str) -> str:
+    observed = date.fromisoformat(value)
+    return f"{observed.day} {MONTHS[observed.month - 1]} {observed.year}"
 
 
 def validate_gallery(data: dict) -> None:
@@ -215,9 +233,9 @@ def card(item: dict) -> str:
            if status in {"approved", "integrated", "published"} else '')
     revision = (f'<p class="approval">Wersja widoku <code>{esc(item["review_version"][:12])}</code></p>'
                 if item.get("review_version") else '')
-    return f'''<article class="item" id="{esc(key)}" data-kind="{esc(item['type'])}" data-status="{esc(status)}">
+    return f'''<article class="item" id="{esc(key)}" data-kind="{esc(item['type'])}" data-status="{esc(status)}" data-search-title="{esc(item['title'])}">
   <div class="item-meta"><span>{esc(KINDS[item['type']])} · WP {item['wp_id']}</span><span class="status status-{esc(status)}">{esc(STATUSES[status])}</span></div>
-  <h3>{esc(item['title'])}</h3>
+  <h3>{esc(display_title(item['title']))}</h3>
   <div class="item-links"><a href="{esc(safe_url(item['source_url'], 'source'))}">Obecna treść w WordPressie</a>{issue}</div>
   <div class="item-preview">{preview}</div>{revision}{sha}
 </article>'''
@@ -225,7 +243,7 @@ def card(item: dict) -> str:
 
 def render(data: dict, gallery: dict | None = None) -> str:
     validate(data)
-    items = sorted(data["items"], key=lambda item: (item["type"] != "page", item["title"].casefold(), item["wp_id"]))
+    items = sorted(data["items"], key=lambda item: (item["type"] != "page", display_title(item["title"]).casefold(), item["wp_id"]))
     approved = sum(item["workflow_status"] in {"approved", "integrated", "published"} for item in items)
     reviewing = sum(item["workflow_status"] == "in_review" for item in items)
     status_options = ''.join(f'<option value="{esc(key)}">{esc(label)}</option>' for key, label in STATUSES.items())
@@ -237,7 +255,7 @@ def render(data: dict, gallery: dict | None = None) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Katalog 30 podstron i 13 wpisów ZSP nr 6: projekty, zadania i osobne akceptacje przed wdrożeniem.">
-  <title>ZSP6 — projekty do akceptacji</title>
+  <title>ZSP6 | Projekty do akceptacji</title>
   <link rel="stylesheet" href="assets/project.css">
   <script src="assets/project.js" defer></script>
 </head>
@@ -251,7 +269,7 @@ def render(data: dict, gallery: dict | None = None) -> str:
     <section class="intro wrap" aria-labelledby="page-title">
       <p class="eyebrow">ZSP6 · pracownia nowej strony</p>
       <h1 id="page-title">Każda treść osobno<br><em>Jedna spójna strona</em></h1>
-      <div class="intro-bottom"><p>Każdą z 30 podstron i 13 wpisów można otworzyć osobno, porównać z obecną treścią i zgłosić uwagi w jej zadaniu. Zatwierdzone elementy połączymy w finalną wersję WordPressa.</p><p class="inventory-date">Rejestr treści<br><strong>{esc(data['observed_date'])}</strong></p></div>
+      <div class="intro-bottom"><p>Każdą z 30 podstron i 13 wpisów można otworzyć osobno, porównać z obecną treścią i zgłosić uwagi w jej zadaniu. Zatwierdzone elementy połączymy w finalną wersję WordPressa.</p><p class="inventory-date">Rejestr treści<br><strong>{esc(display_date(data['observed_date']))}</strong></p></div>
     </section>
     <section class="progress-band" aria-label="Postęp projektu"><div class="wrap progress-grid">
       <div><strong>43</strong><span>osobne zadania</span></div><div><strong>30 + 13</strong><span>podstron i wpisów</span></div><div><strong>{reviewing}</strong><span>czeka na akceptację</span></div><div><strong>{approved} / 43</strong><span>zatwierdzonych treści</span></div>
@@ -285,8 +303,8 @@ def render_register(data: dict) -> str:
     validate(data)
     rows = []
     for item in sorted(data["items"], key=lambda row: (row["type"] != "page", row["wp_id"])):
-        title = item["title"].replace("|", "\\|").replace("\n", " ")
-        issue = f'[#{item["issue_number"]}]({item["issue_url"]})' if item.get("issue_url") and item.get("issue_number") else '—'
+        title = display_title(item["title"]).replace("|", "\\|").replace("\n", " ")
+        issue = f'[#{item["issue_number"]}]({item["issue_url"]})' if item.get("issue_url") and item.get("issue_number") else 'Jeszcze niepołączone'
         preview = f'[Podgląd]({item["review_url"]})' if item.get("review_url") else 'Jeszcze nieprzygotowany'
         rows.append(f'| `{item["key"]}` | {title} | [{KINDS[item["type"]]}]({item["source_url"]}) | {STATUSES[item["workflow_status"]]} | {issue} | {preview} |')
     return '# Rejestr 43 treści\n\n' + (
@@ -299,6 +317,33 @@ def render_register(data: dict) -> str:
     ) + '\n'.join(rows) + '\n'
 
 
+def render_jump(data: dict, gallery: dict | None = None) -> str:
+    """Keep the old ID based entrance usable with the same friendly labels."""
+    validate(data)
+    rows = []
+    for item in data["items"]:
+        title = esc(display_title(item["title"]))
+        if item.get("review_url"):
+            address = esc(safe_url(item["review_url"], "review"))
+            key = esc(item["key"])
+            rows.append(f'<li><a id="{key}" data-project-key="{key}" href="{address}">{title}</a></li>')
+        else:
+            rows.append(f'<li>{title} <span class="muted">Projekt jest w przygotowaniu</span></li>')
+    extra = ''
+    if gallery is not None:
+        validate_gallery(gallery)
+        extra = ('<section aria-labelledby="jump-gallery-title"><h2 id="jump-gallery-title">Nowe projekty</h2>'
+                 '<ul><li><a id="galeria-prac" data-project-key="galeria-prac" href="'
+                 + esc(gallery["review_url"]) + '">' + esc(gallery["title"]) + '</a></li></ul></section>')
+    return ('<!doctype html><html lang="pl"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../assets/project.css">'
+            '<title>Przejdź do projektu | ZSP6</title><script src="../assets/project.js" defer></script>'
+            '</head><body><main class="wrap" data-project-router><p><a href="../">Katalog do akceptacji</a></p>'
+            '<h1>Wybierz projekt</h1><p id="project-router-status" role="status" hidden></p>'
+            '<ul>' + ''.join(rows) + '</ul>' + extra + '</main></body></html>\n')
+
+
 def build() -> None:
     data = json.loads(INVENTORY.read_text(encoding="utf-8-sig"))
     gallery = load_gallery()
@@ -306,6 +351,8 @@ def build() -> None:
     (ROOT / "projekt").mkdir(exist_ok=True)
     (ROOT / "projekt" / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (ROOT / "content" / "README.md").write_text(register, encoding="utf-8", newline="\n")
+    (ROOT / "projekt" / "przejdz").mkdir(exist_ok=True)
+    (ROOT / "projekt" / "przejdz" / "index.html").write_text(render_jump(data, gallery), encoding="utf-8", newline="\n")
     extra = "; one additional gallery project" if gallery is not None else ""
     print(f"Prepared project catalog and content register: 30 pages + 13 posts{extra}; no deployment.")
 

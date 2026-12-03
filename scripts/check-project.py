@@ -5,6 +5,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,61 @@ def must_reject_gallery(data, reason):
     except (ValueError, KeyError, TypeError):
         return
     raise AssertionError(reason)
+
+
+class EditorialText(HTMLParser):
+    """Check readable labels, leaving source URLs, code and metadata untouched."""
+    def __init__(self, markup):
+        super().__init__(convert_charrefs=True)
+        self.opaque = []
+        self.problems = []
+        self.feed(markup)
+        self.close()
+
+    def inspect(self, value):
+        if re.search(r"[-‐‑‒–—―]", value):
+            self.problems.append(" ".join(value.split()))
+
+    def handle_starttag(self, tag, raw):
+        if tag in {"script", "style", "code", "pre"}:
+            self.opaque.append(tag)
+        if not self.opaque:
+            attrs = dict(raw)
+            for name in ("title", "alt", "aria-label", "placeholder"):
+                if name in attrs:
+                    self.inspect(attrs[name])
+
+    def handle_endtag(self, tag):
+        if self.opaque and self.opaque[-1] == tag:
+            self.opaque.pop()
+
+    def handle_data(self, value):
+        if not self.opaque:
+            self.inspect(value)
+
+
+def check_editorial(data, gallery, rendered):
+    assert not EditorialText(rendered).problems, "Przeredaguj widoczne etykiety panelu zamiast usuwać znaki z danych"
+    jump = builder.render_jump(data, gallery)
+    assert (ROOT / "projekt/przejdz/index.html").read_text(encoding="utf-8") == jump, "Wygeneruj aktualną listę przejścia do projektów"
+    assert not EditorialText(jump).problems, "Lista przejścia zawiera widoczny myślnik lub łącznik"
+    assert 'src="../assets/project.js"' in jump and "otworz.js" not in jump
+    expected_links = [item["review_url"] for item in data["items"] if item.get("review_url")]
+    if gallery is not None:
+        expected_links.append(gallery["review_url"])
+    for link in expected_links:
+        assert builder.esc(link) in jump, "Zmieniono adres podglądu w liście przejścia"
+    assert jump.count('data-project-key="') == len(expected_links)
+    assert builder.display_date("2026-12-03") == "3 grudnia 2026"
+    for original, display in builder.DISPLAY_TITLES.items():
+        assert builder.display_title(original) == display
+        assert not re.search(r"[-‐‑‒–—―]", display)
+    assert builder.display_title("Nazwa urzędowa") == "Nazwa urzędowa"
+    assert EditorialText('<p>Szkoła — aktualności</p>').problems
+    assert not EditorialText('<a href="/page-3042/">Strona ucznia</a><code>page-3042</code>').problems
+    script = (ROOT / "projekt/assets/project.js").read_text(encoding="utf-8")
+    assert "node.dataset.searchTitle" in script, "Wyszukiwanie musi zachować surowe skróty tytułów"
+    assert 'router.querySelectorAll("a[data-project-key]")' in script, "Przejście musi wybierać z wygenerowanych adresów"
 
 
 class GalleryDocument(HTMLParser):
@@ -157,6 +213,7 @@ def main():
     assert (ROOT / "content/README.md").read_text(encoding="utf-8") == builder.render_register(data), "Wygeneruj aktualny rejestr Markdown"
     assert 'content="noindex,nofollow"' in rendered
     assert rendered.count('<article class="item"') == 43
+    check_editorial(data, gallery, rendered)
     check_optional_gallery(data, gallery, rendered)
     for status in ("approved", "integrated", "published"):
         invalid = copy.deepcopy(data)

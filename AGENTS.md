@@ -22,3 +22,12 @@
 - Integrację, migrację i usuwanie wtyczek testuj na osobnej kopii WordPressa.
   Nie nadpisuj aktualnej produkcyjnej bazy starszą kopią. Zachowuj adresy i WP ID.
 - Całe wydanie wymaga wspólnych testów i końcowej zgody użytkownika przed produkcją.
+
+## Stała preferencja redakcyjna
+
+- W nowych i aktualnie redagowanych tekstach interfejsu nie stosuj myślników ani łączników jako ozdobników lub skrótów myślowych. Pisz pełne, naturalne zdania. Wtrącenia rozdzielaj przecinkami, a etykiety rozwijaj do zrozumiałych nazw.
+- Zakresy w tekstach autorskich zapisuj słownie, na przykład „od 23 do 31 grudnia 2026 roku”. Nie usuwaj znaku z zakresu mechanicznie, ponieważ mogłoby to zmienić znaczenie daty.
+- Oficjalnych tytułów i danych w rejestrach nie nadpisuj dla potrzeb wyglądu. Przyjazne etykiety twórz w formatterze prezentacji. Zachowuj możliwość wyszukiwania surowych skrótów.
+- Nie zmieniaj adresów URL, adresów poczty, kodów pocztowych, ID WordPressa, slugów, nazw plików i gałęzi, SHA ani innych identyfikatorów. Pokazuj je jako kod lub pod czytelną etykietą z nienaruszonym adresem.
+- W cytatach i dokumentach urzędowych zachowuj oryginalną pisownię. W opisie własnymi słowami można przebudować zdanie, ale nie wolno zmieniać sensu danych ani treści wymagań.
+- Preferencja dotyczy bieżącej pracy redakcyjnej. Nie jest poleceniem masowej publikacji, zmiany statusów akceptacji ani nadpisania historycznych podglądów. Zmiany aktualnych widoków przechodzą zwykłe testy i otrzymują nowe wersje zgodnie z zasadami projektu.

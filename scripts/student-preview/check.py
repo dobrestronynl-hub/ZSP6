@@ -4,6 +4,7 @@ from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -20,8 +21,15 @@ class Document(HTMLParser):
         self.header_links = []
         self.in_footer = False
         self.footer_links = []
+        self.non_text_element = None
+        self.reader_text = []
     def handle_starttag(self, name, raw):
         a = dict(raw)
+        if name in {"script", "style"}:
+            self.non_text_element = name
+        self.reader_text.extend(a[k] for k in ("alt", "aria-label", "title", "placeholder") if a.get(k))
+        if name == "meta" and (a.get("name") == "description" or a.get("property") == "og:description"):
+            self.reader_text.append(a.get("content", ""))
         if "id" in a:
             if a["id"] in self.ids:
                 raise ValueError(f"Duplicate ID: {a['id']}")
@@ -43,7 +51,13 @@ class Document(HTMLParser):
             self.assets.append(a["src"])
         if name == "link" and a.get("rel")=="stylesheet":
             self.assets.append(a["href"])
+    def handle_data(self, data):
+        if not self.non_text_element:
+            self.reader_text.append(data)
+
     def handle_endtag(self, name):
+        if name == self.non_text_element:
+            self.non_text_element = None
         if name == "footer":
             self.in_footer = False
         if name == "header" and self.in_global_header:
@@ -61,13 +75,17 @@ def check(root, site):
     pages={}
     by_key={}
     for path in site.rglob("index.html"):
+        markup=path.read_bytes()
         doc=Document()
-        doc.feed(path.read_text(encoding="utf-8"))
+        doc.feed(markup.decode("utf-8"))
         key=doc.meta["zsp6-item"]
+        assert not any(re.search(r"[–—]|\s-\s", s) for s in doc.reader_text), f"Check editorial punctuation: {key}"
+        assert markup.count(b'class="school-funding"') == 1, key
+        funding = re.search(rb'<section class="school-funding".*?</section>', markup, re.S)[0]
+        assert funding.count(b'<img ') == funding.count(b'<a ') == 4, key
         assert key not in by_key and key in items,key
         item=items[key]
         version=item["review_version"]
-        markup=path.read_bytes()
         assert doc.meta["zsp6-review-version"]==version,key
         assert sha256(markup.replace(version.encode(),b"__ZSP6_REVIEW_VERSION__")).hexdigest()==version,key
         alias=f"/ZSP6/projekt/wersje/{key}/{version}/index.html"

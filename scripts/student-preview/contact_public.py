@@ -175,5 +175,9 @@ def redact_contact_asset(key, name, data):
         text += "\n/* Public contact links */\na[data-public-contact][data-contact-fallback]{font-size:clamp(1.2rem,2.2vw,1.8rem);line-height:1.4;overflow-wrap:anywhere}\n"
     if key == "page-2537" and name.endswith(".css") and "/* Public secretariat link */" not in text:
         text += "\n/* Public secretariat link */\n.contact-details .contact-public-link{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.5;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}\n"
+    if key == "page-318" and name.endswith(".js"):
+        text = (text.replace("Adres e-Doręczeń został skopiowany", "Skopiowano adres do doręczeń elektronicznych")
+                .replace("adres do e-Doręczeń szkoły", "adres szkoły do doręczeń elektronicznych")
+                .replace("w sekcji e-Doręczenia", "w sekcji o doręczeniach elektronicznych"))
     _assert_clean(key, text)
     return text.encode("utf-8")

@@ -168,7 +168,29 @@ def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coa
 </header>'''
 
 
-def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | None, *, bulletin: str = "") -> str:
+FUNDING = (
+    ("page-498", "program-regionalny.jpg", 201, 85, "Fundusze Europejskie. Program Regionalny", "Projekty regionalne"),
+    ("page-1749", "wiedza-edukacja-rozwoj.png", 331, 152, "Fundusze Europejskie. Wiedza Edukacja Rozwój", "Praktyki zagraniczne"),
+    ("page-3052", "fundusz-lodz.jpg", 400, 142, "Wojewódzki Fundusz Ochrony Środowiska i Gospodarki Wodnej w Łodzi", "Szkolna ekopracownia"),
+    ("post-3078", "program-czytelnictwa.jpg", 200, 83, "Narodowy Program Rozwoju Czytelnictwa", "15 000 zł na zakup książek"),
+)
+
+
+def funding_links(url_for: URLFor, asset_url: URLFor) -> str:
+    cards = []
+    for key, image, width, height, alternative, label in FUNDING:
+        cards.append(
+            f'<li><a href="{_relative_href(url_for(key))}">'
+            f'<img src="{_relative_href(asset_url(image))}" width="{width}" height="{height}" '
+            f'loading="lazy" decoding="async" alt="{escape(alternative)}">'
+            f'<span>{escape(label)}</span></a></li>'
+        )
+    return ('<section class="school-funding" aria-labelledby="school-funding-title">'
+            '<div class="school-wrap"><h2 id="school-funding-title">Programy i dofinansowanie</h2>'
+            '<ul>' + ''.join(cards) + '</ul></div></section>')
+
+
+def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | None, *, bulletin: str = "", funding: str = "") -> str:
     """Render compact footer with a collapsed complete sitemap and review links."""
     _check_key(key)
     sitemap = []
@@ -183,6 +205,7 @@ def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | N
     review_markup = ('<div class="school-review"><span>Ocena projektu</span><nav aria-label="Recenzja tej strony">'
                      + "".join(review) + "</nav></div>") if review else ""
     return f'''<footer class="school-footer">
+{funding}
   <div class="school-wrap">
     <div class="school-footer-intro">
       <div><p class="school-footer-name">ZSP nr 6 w Tomaszowie Mazowieckim</p><p class="school-footer-motto">Atmosfera Rozwój Pasja</p><address>ul. Strefowa 3 · 97-200 Tomaszów Mazowiecki</address></div>

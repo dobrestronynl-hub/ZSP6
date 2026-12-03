@@ -48,7 +48,7 @@ def toolbar(url_for, items, *, sitemap_url="#school-sitemap", administrator_url=
         ("student-documents", "Statuty liceum i technikum", "statut dokumenty regulamin"),
         ("s2", "Kalendarz roku szkolnego", "terminy szkolne ferie przerwa świąteczna dni wolne matura egzaminy"),
         ("s4", "Praktyki zawodowe", "praktyka praktyki praktyk staże staż terminy praktyk"),
-        ("student-daily", "Plan lekcji, zastępstwa i e-dziennik", "plan zajęć plan lekcji zastępstwa zastępstwo dziennik edziennik e dziennik status adresów"),
+        ("student-daily", "Plan lekcji, zastępstwa i dziennik elektroniczny", "plan zajęć plan lekcji zastępstwa zastępstwo dziennik edziennik e dziennik e-dziennik status adresów"),
         ("s0", "Zdjęcie do duplikatu legitymacji", "zdjęcie zdjęcia fotografia legitymacja legitymacji duplikat instrukcja wymiary"),
         ("s1", "Zdjęcie dla kandydatów", "zdjęcie zdjęcia fotografia kandydat rekrutacja instrukcja wymiary"),
     )
@@ -85,9 +85,9 @@ def toolbar(url_for, items, *, sitemap_url="#school-sitemap", administrator_url=
     <div class="home-controls">
       <button type="button" class="home-contrast" data-home-contrast aria-pressed="false" hidden><span class="home-contrast-symbol" aria-hidden="true"></span>Kontrast</button>
       <div class="home-font-controls" role="group" aria-label="Rozmiar tekstu" data-home-font-controls hidden>
-        <button type="button" data-home-font="decrease" aria-label="Zmniejsz tekst" disabled>A−</button>
+        <button type="button" data-home-font="decrease" aria-label="Zmniejsz tekst" disabled>A↓</button>
         <button type="button" data-home-font="reset" aria-label="Przywróć domyślny rozmiar tekstu">A</button>
-        <button type="button" data-home-font="increase" aria-label="Powiększ tekst">A+</button>
+        <button type="button" data-home-font="increase" aria-label="Powiększ tekst">A↑</button>
         <span class="home-tools-sr" data-home-size-label>100%</span>
       </div>
       <details class="home-search" id="home-search">
