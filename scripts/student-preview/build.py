@@ -9,6 +9,8 @@ from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 from chrome_school import header, footer
+from search_topics import search_items
+from home_tools import BIP_CSS, HOME_CSS, HOME_JS, PREFERENCE_CSS, PREFERENCE_JS, bip_link, emblem, toolbar
 
 HERE = Path(__file__).resolve().parent
 SCHOOL_HOSTS = {"zsp6tom.pl", "www.zsp6tom.pl"}
@@ -21,7 +23,7 @@ TAG_LINK = re.compile(r'<a\b[^>]*\shref=(?P<quote>["\'])(?P<href>.*?)(?P=quote)[
 ASSET = re.compile(r'(?P<attr>href|src)="assets/(?P<name>[\w.-]+)"')
 MAIN = re.compile(r'<main\b[^>]*>.*?</main>', re.S | re.I)
 DIALOG = re.compile(r'<dialog\b[^>]*>.*?</dialog>', re.S | re.I)
-RESTRICTED_SOURCE_KEYS = {"page-295", "page-306", "page-498", "post-492", "post-689"}
+RESTRICTED_SOURCE_KEYS = {"page-295", "page-306", "page-498", "post-492", "post-689", "post-2396", "post-23120"}
 
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -198,6 +200,11 @@ def build(root, output, only=None, prepare_review=False):
     shared = {"logo.webp": pinned_asset(assets,"logo.webp",(root/"assets/logo.webp").read_bytes())}
     for name in ("navigation.css", "navigation.js"):
         shared[name] = pinned_asset(assets,name,(HERE/name).read_text(encoding="utf-8").encode("utf-8"))
+    for name in ("bip-mark.png", "gov-emblem.png"):
+        shared[name] = pinned_asset(assets, name, (HERE/name).read_bytes())
+    for name, source in (("bulletin.css", BIP_CSS), ("display-settings.css", PREFERENCE_CSS),
+                         ("display-settings.js", PREFERENCE_JS), ("home-tools.css", HOME_CSS), ("home-tools.js", HOME_JS)):
+        shared[name] = pinned_asset(assets, name, source.encode("utf-8"))
     versions = {}
     if only and not set(only).issubset(items):
         raise ValueError("Unknown review item")
@@ -205,6 +212,17 @@ def build(root, output, only=None, prepare_review=False):
         if only and key not in only:
             continue
         folder = routes[key]
+        if not prepare_review and item.get("official_navigation") is not True and item.get("review_version"):
+            # A staged rollout keeps any item awaiting editorial permission at its
+            # last reviewed HTML. Validate the frozen bytes before restoring it.
+            previous = root / "projekt" / "podglady" / key / item["reviewed_commit"] / "index.html"
+            data = previous.read_bytes()
+            version = item["review_version"]
+            if sha256(data.replace(version.encode(), VERSION_TOKEN.encode())).hexdigest() != version:
+                raise ValueError(f"{key}: invalid previous review snapshot")
+            save(output/folder/"index.html", data)
+            versions[key] = version
+            continue
         def url_for(other):
             return PUBLIC + (routes[other]+"/" if routes[other] else "")
         def asset_url(name):
@@ -221,6 +239,9 @@ def build(root, output, only=None, prepare_review=False):
             data = path.read_text(encoding="utf-8").encode("utf-8") if path.suffix in (".css", ".js") else path.read_bytes()
             if key == CONTACT:
                 data = contact_asset(name,data,url_for)
+            if key in {CONTACT, "page-2537"}:
+                from contact_public import redact_contact_asset
+                data = redact_contact_asset(key, name, data)
             label = pinned_asset(assets,name,data)
             return match["attr"]+'="'+escape(asset_url(label),quote=True)+'"'
         head = ASSET.sub(asset,head)
@@ -239,28 +260,52 @@ def build(root, output, only=None, prepare_review=False):
         if key in {"page-297", "page-316", "page-295", "page-306"}:
             from support_content import redact_support
             content = redact_support(key,content,url_for)
+        if key in {"page-297", "page-316", "page-295", "page-3458"}:
+            from support_public_info import redact_support_public_info
+            content = redact_support_public_info(key, content, url_for)
         if key in {"page-3042", "page-2906"}:
             from student_content import redact_student
             content = redact_student(key,content,url_for)
+        if key in {"page-226", "page-3042"}:
+            from declaration_privacy import redact_declaration
+            content = redact_declaration(key,content,url_for)
         if key in {"page-304", "post-695"}:
             from participation import redact_participation
             content = redact_participation(key,content)
         if key in {"page-498", "post-492", "post-689"}:
             from group_reports import redact_group_reports
             content = redact_group_reports(key,content)
+        if key in {"post-689", "post-695", "post-2396", "post-23120"}:
+            from editorial_reports import redact_events
+            content = redact_events(key, content)
         content = remove_unredacted_source_links(content,key)
         dialogs = "\n".join(DIALOG.findall(html))
-        content = rewrite_links(content+"\n"+dialogs,key,items,url_for).replace('href="#'+old_id+'"','href="#school-main"')
+        content = content+"\n"+dialogs
+        if key in {CONTACT, "page-2537"}:
+            from contact_public import redact_contact_markup
+            content = redact_contact_markup(key, content, url_for)
+        content = rewrite_links(content,key,items,url_for).replace('href="#'+old_id+'"','href="#school-main"')
         content = ASSET.sub(asset,content)
-        chrome_head = header(key,url_for,asset_url)
+        is_home = key == HOME
+        bulletin_url = asset_url("bip-mark.png")
+        chrome_head = header(key, url_for, asset_url,
+                             tools=toolbar(url_for, search_items(items)) if is_home else "",
+                             coat_of_arms=emblem(asset_url("gov-emblem.png")) if is_home else "",
+                             bulletin=bip_link(bulletin_url))
         review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"
-        chrome_foot = footer(key,url_for,review_link,item["issue_url"])
+        chrome_foot = footer(key, url_for, review_link, item["issue_url"], bulletin=bip_link(bulletin_url, placement="footer"))
+        home_resources = (f'<link rel="stylesheet" href="{asset_url("home-tools.css")}">\n'
+                          f'<script defer src="{asset_url("home-tools.js")}"></script>') if is_home else ""
         page = f'''<!doctype html>
 <html lang="pl"><head>{head}
 <meta name="zsp6-item" content="{key}">
 <meta name="zsp6-review-version" content="{VERSION_TOKEN}">
 <link rel="stylesheet" href="{asset_url("navigation.css")}">
+<link rel="stylesheet" href="{asset_url("bulletin.css")}">
+<link rel="stylesheet" href="{asset_url("display-settings.css")}">
 <script defer src="{asset_url("navigation.js")}"></script>
+<script defer src="{asset_url("display-settings.js")}"></script>
+{home_resources}
 </head><body>
 {chrome_head}
 {content}

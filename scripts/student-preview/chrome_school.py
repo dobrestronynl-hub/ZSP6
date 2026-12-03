@@ -125,7 +125,7 @@ def _check_key(key: str) -> None:
         raise ValueError(f"Unknown school page key: {key!r}")
 
 
-def header(key: str, url_for: URLFor, asset_url: URLFor) -> str:
+def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coat_of_arms: str = "", bulletin: str = "") -> str:
     """Render school header, skip link and native disclosure menu groups."""
     _check_key(key)
     groups = []
@@ -149,10 +149,13 @@ def header(key: str, url_for: URLFor, asset_url: URLFor) -> str:
         )
     brand_current = ' aria-current="page"' if key == "page-13211" else ""
     return f'''<a class="school-skip" href="#school-main">Przejdź do treści</a>
+{tools}
 <header class="school-header">
   <div class="school-wrap school-brand-row">
+    {coat_of_arms}
     <a class="school-logo" href="{_relative_href(url_for('page-13211'))}" aria-label="ZSP nr 6 — strona główna"{brand_current}><img src="{_relative_href(asset_url('logo.webp'))}" width="440" height="94" alt="Zespół Szkół Ponadpodstawowych nr 6 w Tomaszowie Mazowieckim"></a>
     <p class="school-motto">Atmosfera Rozwój Pasja</p>
+    {bulletin}
     <button class="school-menu-toggle" type="button" aria-controls="school-navigation" aria-expanded="false" hidden><span>Menu</span><span class="school-toggle-symbol" aria-hidden="true">+</span></button>
   </div>
   <nav class="school-wrap school-navigation" id="school-navigation" aria-label="Menu główne">
@@ -165,7 +168,7 @@ def header(key: str, url_for: URLFor, asset_url: URLFor) -> str:
 </header>'''
 
 
-def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | None) -> str:
+def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | None, *, bulletin: str = "") -> str:
     """Render compact footer with a collapsed complete sitemap and review links."""
     _check_key(key)
     sitemap = []
@@ -183,9 +186,9 @@ def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | N
   <div class="school-wrap">
     <div class="school-footer-intro">
       <div><p class="school-footer-name">ZSP nr 6 w Tomaszowie Mazowieckim</p><p class="school-footer-motto">Atmosfera Rozwój Pasja</p><address>ul. Strefowa 3 · 97-200 Tomaszów Mazowiecki</address></div>
-      <nav class="school-footer-quick" aria-label="Przydatne informacje">{_link('page-318', key, url_for)}{_link('page-226', key, url_for)}{_link('page-25858', key, url_for)}</nav>
+      <nav class="school-footer-quick" aria-label="Przydatne informacje">{_link('page-318', key, url_for)}{_link('page-226', key, url_for)}{_link('page-25858', key, url_for)}{bulletin}</nav>
     </div>
-    <details class="school-sitemap"><summary>Mapa strony<span class="school-map-hint">Wszystkie działy</span><span class="school-disclosure-icon" aria-hidden="true">+</span></summary><nav class="school-map-grid" aria-label="Pełna mapa strony">{''.join(sitemap)}</nav></details>
+    <details class="school-sitemap" id="school-sitemap"><summary>Mapa strony<span class="school-map-hint">Wszystkie działy</span><span class="school-disclosure-icon" aria-hidden="true">+</span></summary><nav class="school-map-grid" aria-label="Pełna mapa strony">{''.join(sitemap)}</nav></details>
     {review_markup}
   </div>
 </footer>'''

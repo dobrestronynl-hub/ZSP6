@@ -252,6 +252,10 @@ z rejestru; przygotowanie ZIP-a nie jest akceptacją ani wdrożeniem.
 2. Zachowaj typ i ID rekordu. Wstaw editor.html w edytorze kodu jako blok HTML.
    Fragment ma własny H1; wyłącz drugi tytuł generowany przez szablon. Nie zawiera
    wspólnego menu, stopki, panelu recenzji ani skryptu nawigacji z podglądów.
+   W motywie ustaw znak i odsyłacz do BIP ZSP nr 6 w nagłówku i stopce. Na stronie
+   głównej odtwórz też godło, pasek z wyszukiwaniem oraz dostęp do mapy i narzędzi
+   czytania. Oceniane wzorce zawierają pliki chrome_school.py i home_tools.py
+   w scripts/student-preview/ oraz oficjalne grafiki z opisem w symbole.md.
 3. Dołącz zasoby z assets/ w kolejności `zasoby` w manifest.json. Ładuj je tylko
    dla właściwego rekordu. CSS zachowuje wygląd wersji do oceny, lecz zawiera też
    ogólne reguły body/:root: dopasuj wspólny motyw i sprawdź jego kolizje na kopii.
@@ -267,9 +271,14 @@ z rejestru; przygotowanie ZIP-a nie jest akceptacją ani wdrożeniem.
 6. Kontakt: załaduj contact.css, potem contact-help.js i contact.js jako skrypty
    defer (drugi zależy od pierwszego). Baza pozostaje demonstracją. Jej odnośniki
    i allowlista zostały przepisane na właściwe WP ID, a kotwice kontaktowe są
-   lokalne. Zachowaj dialog i jego identyfikatory z editor.html. Bez JS bezpośredni
-   telefon i e-mail pozostają dostępne. Testuj klawiaturę, wyszukiwanie, ujawnianie
-   kontaktu, kopiowanie ADE i oba warianty bez JS/ze skryptami na kopii WordPressa.
+   lokalne. Zachowaj dialog i jego identyfikatory z editor.html. Podgląd nie zawiera
+   bezpośrednich danych telefonu/e-maila: także bez JS odsyła do oficjalnej strony
+   Kontakt szkoły. W modalu wybór rodzaju kontaktu pokazuje jawnie nazwany link,
+   bez uruchamiania połączenia lub poczty. Testuj klawiaturę, wyszukiwanie,
+   pokazywanie tych odsyłaczy, kopiowanie ADE i warianty bez JS/ze skryptami.
+   Przed podmianą docelowej strony Kontakt w WordPressie rozstrzygnij ten odsyłacz
+   do własnego starego rekordu; nie pozostawiaj pętli prowadzącej do tej samej
+   demonstracji. Docelową obsługę kontaktu ustal i zatwierdź osobno ze szkołą.
 7. Przed produkcją zatwierdź treści, aktualność terminów, materiały fotograficzne
    oraz całe połączone wydanie. Ten pakiet nie zawiera automatycznego instalatora,
    bazy danych, danych dostępowych ani mechanizmu publikacji.
