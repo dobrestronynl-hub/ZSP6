@@ -83,6 +83,11 @@ def validate(data: dict) -> None:
             raise ValueError(f"Do akceptacji potrzebny jest podgląd: {key}")
         if status in {"in_review", "approved", "integrated", "published"}:
             reviewed = item.get("reviewed_commit") or ""
+            if "review_version" in item:
+                if not re.fullmatch(r"[0-9a-f]{64}", item["review_version"] or ""):
+                    raise ValueError(f"Nieprawidłowa wersja widoku: {key}")
+                if not re.fullmatch(r"[0-9a-f]{40}", item.get("design_source_commit") or ""):
+                    raise ValueError(f"Nieprawidłowy commit źródłowy projektu: {key}")
             if not re.fullmatch(r"[0-9a-f]{40}", reviewed):
                 raise ValueError(f"Brak pełnego SHA wersji podglądu: {key}")
             expected_path = f"/ZSP6/projekt/podglady/{key}/{reviewed}/index.html"
@@ -114,11 +119,13 @@ def card(item: dict) -> str:
                if item.get("review_url") else '<span class="not-ready">Projekt jeszcze nieprzygotowany</span>')
     sha = (f'<p class="approval">Zaakceptowana wersja: <code>{esc(item["approved_commit"][:12])}</code></p>'
            if status in {"approved", "integrated", "published"} else '')
+    revision = (f'<p class="approval">Wersja widoku <code>{esc(item["review_version"][:12])}</code></p>'
+                if item.get("review_version") else '')
     return f'''<article class="item" id="{esc(key)}" data-kind="{esc(item['type'])}" data-status="{esc(status)}">
   <div class="item-meta"><span>{esc(KINDS[item['type']])} · WP {item['wp_id']}</span><span class="status status-{esc(status)}">{esc(STATUSES[status])}</span></div>
   <h3>{esc(item['title'])}</h3>
   <div class="item-links"><a href="{esc(safe_url(item['source_url'], 'source'))}">Obecna treść w WordPressie</a>{issue}</div>
-  <div class="item-preview">{preview}</div>{sha}
+  <div class="item-preview">{preview}</div>{revision}{sha}
 </article>'''
 
 
@@ -157,7 +164,7 @@ def render(data: dict) -> str:
     </div></section>
     <section class="catalog wrap" id="lista" aria-labelledby="catalog-title">
       <div class="section-heading"><h2 id="catalog-title">Lista treści</h2><p>Najpierw projekt, potem Twoja akceptacja</p></div>
-      <p class="scope-note">Statusy dotyczą pełnej przebudowy. Projekt pełnej strony głównej ma własny podgląd. <a href="../szkola/">Otwórz całą witrynę od strony głównej</a> lub <a href="materialy/zsp6-materialy-wordpress.zip" download>pobierz materiały do integracji z WordPressem (ZIP)</a>.</p>
+      <p class="scope-note">Otwierając projekt, oceniasz dokładnie ten sam widok, który widzi uczeń. Każda strona ma osobne zadanie na uwagi i akceptację. <a href="../szkola/">Otwórz całą witrynę od strony głównej</a>.</p>
       <form class="filters" role="search" hidden>
         <div class="search-field"><label for="content-search">Znajdź tytuł lub ID WordPressa</label><input id="content-search" type="search" placeholder="Np. kontakt, fotografia, 318" autocomplete="off"></div>
         <div><label for="content-kind">Rodzaj treści</label><select id="content-kind"><option value="all">Wszystkie treści</option value="page">Podstrony</option><option value="post">Wpisy</option></select></div>

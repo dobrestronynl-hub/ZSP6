@@ -174,9 +174,9 @@ def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | N
         sitemap.append(f'<section aria-labelledby="school-map-{index}"><h3 id="school-map-{index}">{escape(label)}</h3><ul>{links}</ul></section>')
     review = []
     if review_url:
-        review.append(f'<a href="{_review_href(review_url)}">Podgląd do akceptacji</a>')
+        review.append(f'<a href="{_review_href(review_url)}">Stały link do tej wersji</a>')
     if issue_url:
-        review.append(f'<a href="{_review_href(issue_url)}">Zgłoś uwagi do tej strony</a>')
+        review.append(f'<a href="{_review_href(issue_url)}">Zgłoś uwagi lub akceptację</a>')
     review_markup = ('<div class="school-review"><span>Ocena projektu</span><nav aria-label="Recenzja tej strony">'
                      + "".join(review) + "</nav></div>") if review else ""
     return f'''<footer class="school-footer">

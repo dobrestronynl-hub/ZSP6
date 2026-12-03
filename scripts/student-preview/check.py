@@ -1,6 +1,7 @@
 """Verify the assembled routes, internal links, and review identity without contacting WordPress."""
 import argparse
 from collections import Counter
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -53,9 +54,15 @@ def check(root, site):
         key=doc.meta["zsp6-item"]
         assert key not in by_key and key in items,key
         item=items[key]
-        assert doc.meta["zsp6-reviewed-commit"]==item["reviewed_commit"],key
+        version=item["review_version"]
+        markup=path.read_bytes()
+        assert doc.meta["zsp6-review-version"]==version,key
+        assert sha256(markup.replace(version.encode(),b"__ZSP6_REVIEW_VERSION__")).hexdigest()==version,key
+        alias=f"/ZSP6/projekt/wersje/{key}/{version}/index.html"
+        snapshot=root/urlsplit(item["review_url"]).path.removeprefix("/ZSP6/")
+        assert snapshot.read_bytes()==markup==(root/alias.removeprefix("/ZSP6/")).read_bytes(),key
         urls={a["href"] for a in doc.links}
-        assert item["issue_url"] in urls and item["review_url"] in urls,key
+        assert item["issue_url"] in urls and alias in urls,key
         assert doc.headings["main"]==1 and doc.headings["h1"]==1 and "school-main" in doc.ids,key
         pages[path]=doc
         by_key[key]=path
@@ -70,7 +77,10 @@ def check(root, site):
                 assert "/projekt/przejdz/" not in a["href"],(path,a)
                 assert a["href"] not in doc.header_links,(path,a)
                 continue
-            target=(path.parent/unquote(url.path)).resolve() if url.path else path
+            if url.path.startswith("/ZSP6/projekt/wersje/"):
+                assert (root/url.path.removeprefix("/ZSP6/")).is_file(),(path,a)
+                continue
+            target=(root/unquote(url.path.removeprefix("/ZSP6/"))).resolve() if url.path.startswith("/ZSP6/") else ((path.parent/unquote(url.path)).resolve() if url.path else path)
             if target.is_dir():
                 target=target/"index.html"
             assert target in pages,(path,a["href"],target)
@@ -79,8 +89,10 @@ def check(root, site):
             reachable.add(target)
         assert set(pages) <= reachable, f"Pages missing from the navigation or footer on {path}"
         for asset in doc.assets:
-            file=(path.parent/asset).resolve()
+            file=(root/asset.removeprefix("/ZSP6/")).resolve()
             assert file.is_relative_to(site) and file.is_file(),(path,asset)
+            stem,checksum=file.stem.rsplit('-',1)
+            assert checksum==sha256(file.read_bytes()).hexdigest()[:16],(path,asset)
     print(f"Verified {len(pages)} routes, assets, fragment targets, full navigation and separate review versions")
 
 if __name__=="__main__":

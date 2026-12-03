@@ -17,12 +17,14 @@
       "parent": 0,
       "modified": "2025-04-14T14:50:13",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-226/20f3fd6545f979c9677e64ec55179ab3dcc7b609/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-226/4bd99c8934b60877a6462bd8c71d52ac985664e2/index.html",
       "approved_commit": null,
-      "reviewed_commit": "20f3fd6545f979c9677e64ec55179ab3dcc7b609",
+      "reviewed_commit": "4bd99c8934b60877a6462bd8c71d52ac985664e2",
       "approval_reference": null,
       "issue_number": 2,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/2"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/2",
+      "design_source_commit": "20f3fd6545f979c9677e64ec55179ab3dcc7b609",
+      "review_version": "5091f6c9e74eaccb72cf62569e5f708bc697601570415c400ab83e88cd0ef370"
     },
     {
       "key": "page-256",
@@ -34,12 +36,14 @@
       "parent": 0,
       "modified": "2026-11-15T16:50:37",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-256/8c0d805e1f02192716d2ddff6b7175d322ce3882/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-256/9db5e626daecf0acc32d3eb20ab9c11224e83d4a/index.html",
       "approved_commit": null,
-      "reviewed_commit": "8c0d805e1f02192716d2ddff6b7175d322ce3882",
+      "reviewed_commit": "9db5e626daecf0acc32d3eb20ab9c11224e83d4a",
       "approval_reference": null,
       "issue_number": 3,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/3"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/3",
+      "design_source_commit": "8c0d805e1f02192716d2ddff6b7175d322ce3882",
+      "review_version": "ca31fcf7d0761e002f081c64edc65b0425e3be357396b763ec41be9e8f50a5a9"
     },
     {
       "key": "page-258",
@@ -51,12 +55,14 @@
       "parent": 0,
       "modified": "2026-09-09T10:14:21",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-258/2e158a807a15a7d10456ba210af7efbca42b4d9a/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-258/bc5bea0be9c4159e17b63aa94d774c773f2d8e52/index.html",
       "approved_commit": null,
-      "reviewed_commit": "2e158a807a15a7d10456ba210af7efbca42b4d9a",
+      "reviewed_commit": "bc5bea0be9c4159e17b63aa94d774c773f2d8e52",
       "approval_reference": null,
       "issue_number": 4,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/4"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/4",
+      "design_source_commit": "2e158a807a15a7d10456ba210af7efbca42b4d9a",
+      "review_version": "5154ec304b609872b3db3df97ae11fc10a999751738fc899516d8c8c5defdb1d"
     },
     {
       "key": "page-260",
@@ -68,12 +74,14 @@
       "parent": 0,
       "modified": "2026-11-25T22:00:13",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-260/55d4cf770a9ad0890499613d7c23d39a364c363f/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-260/5a1ce626eb4742555692ac0712661874805541ce/index.html",
       "approved_commit": null,
-      "reviewed_commit": "55d4cf770a9ad0890499613d7c23d39a364c363f",
+      "reviewed_commit": "5a1ce626eb4742555692ac0712661874805541ce",
       "approval_reference": null,
       "issue_number": 5,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/5"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/5",
+      "design_source_commit": "55d4cf770a9ad0890499613d7c23d39a364c363f",
+      "review_version": "2eea5459dbf2907ae6cbc1c1350c18c6a15f139e5b6159dd3381cdeb221e4b1c"
     },
     {
       "key": "page-262",
@@ -85,12 +93,14 @@
       "parent": 0,
       "modified": "2026-11-25T21:40:32",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-262/6ec3e4bbbe171d1f90ec674a3120ddf37cc75556/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-262/0a5267657f13a7185ada78178f2e99992e5d48b1/index.html",
       "approved_commit": null,
-      "reviewed_commit": "6ec3e4bbbe171d1f90ec674a3120ddf37cc75556",
+      "reviewed_commit": "0a5267657f13a7185ada78178f2e99992e5d48b1",
       "approval_reference": null,
       "issue_number": 6,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/6"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/6",
+      "design_source_commit": "6ec3e4bbbe171d1f90ec674a3120ddf37cc75556",
+      "review_version": "8fcc81aba7a807936ed2b32f96b7ddc29b83c0f13a5a317191e02343047aca48"
     },
     {
       "key": "page-291",
@@ -102,12 +112,14 @@
       "parent": 0,
       "modified": "2026-08-30T16:42:34",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-291/f5d25c96aa79f31552188ca3ac5cf976ee8adb95/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-291/3bc66536f54b266d76ceea75aef27b7db9ff1f4f/index.html",
       "approved_commit": null,
-      "reviewed_commit": "f5d25c96aa79f31552188ca3ac5cf976ee8adb95",
+      "reviewed_commit": "3bc66536f54b266d76ceea75aef27b7db9ff1f4f",
       "approval_reference": null,
       "issue_number": 7,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/7"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/7",
+      "design_source_commit": "f5d25c96aa79f31552188ca3ac5cf976ee8adb95",
+      "review_version": "718ea69aa16a962f8c6b8f57e389af0f895870a9aff47a5b9fbc86e1af9643a3"
     },
     {
       "key": "page-295",
@@ -119,12 +131,14 @@
       "parent": 0,
       "modified": "2026-10-15T16:02:03",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-295/f8ca758e09850013c595dfcbe6812ae86926773a/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-295/eb6a4e6eff48479fe107ad5015233f41c62bc37d/index.html",
       "approved_commit": null,
-      "reviewed_commit": "f8ca758e09850013c595dfcbe6812ae86926773a",
+      "reviewed_commit": "eb6a4e6eff48479fe107ad5015233f41c62bc37d",
       "approval_reference": null,
       "issue_number": 8,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/8"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/8",
+      "design_source_commit": "f8ca758e09850013c595dfcbe6812ae86926773a",
+      "review_version": "c640cc9b4b328e8b6bef969aee1812c1a277b606c50e584796a49700372ec0d2"
     },
     {
       "key": "page-297",
@@ -136,12 +150,14 @@
       "parent": 0,
       "modified": "2026-10-12T18:10:35",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-297/2d1355d7db5b395a3f00841280f47808eb9b3c9f/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-297/8253630d27490f79a498cb772b3cad0361e6f5b7/index.html",
       "approved_commit": null,
-      "reviewed_commit": "2d1355d7db5b395a3f00841280f47808eb9b3c9f",
+      "reviewed_commit": "8253630d27490f79a498cb772b3cad0361e6f5b7",
       "approval_reference": null,
       "issue_number": 9,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/9"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/9",
+      "design_source_commit": "2d1355d7db5b395a3f00841280f47808eb9b3c9f",
+      "review_version": "da41ddad8d22be6fdeed18de8ae72bd6bd93e16253f8a1691afb3cf189cf398e"
     },
     {
       "key": "page-304",
@@ -153,12 +169,14 @@
       "parent": 0,
       "modified": "2026-11-09T19:07:20",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-304/4777b344d3ab4ebda06cd917367bb9327a01c4b7/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-304/605c3b7312040957a1ce87836ff711946699c369/index.html",
       "approved_commit": null,
-      "reviewed_commit": "4777b344d3ab4ebda06cd917367bb9327a01c4b7",
+      "reviewed_commit": "605c3b7312040957a1ce87836ff711946699c369",
       "approval_reference": null,
       "issue_number": 10,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/10"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/10",
+      "design_source_commit": "4777b344d3ab4ebda06cd917367bb9327a01c4b7",
+      "review_version": "5d0e3cb847e756ebc87c7fda003767ef3fe03dc57f1d1d186283ddcc1bec5ca2"
     },
     {
       "key": "page-306",
@@ -170,12 +188,14 @@
       "parent": 0,
       "modified": "2026-09-04T15:48:09",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-306/2f6dc5540f5036e8aed5f4c52066102e5f510816/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-306/9f3eb988979deb01936892527070ae8446a09703/index.html",
       "approved_commit": null,
-      "reviewed_commit": "2f6dc5540f5036e8aed5f4c52066102e5f510816",
+      "reviewed_commit": "9f3eb988979deb01936892527070ae8446a09703",
       "approval_reference": null,
       "issue_number": 11,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/11"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/11",
+      "design_source_commit": "2f6dc5540f5036e8aed5f4c52066102e5f510816",
+      "review_version": "a147e434bc9b807439801bf5801c03d5b1be24b2f062d823dd7f870141cba769"
     },
     {
       "key": "page-308",
@@ -187,12 +207,14 @@
       "parent": 0,
       "modified": "2026-11-29T17:52:17",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-308/5bcf047aed89bcca52408d52851f3243b1858628/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-308/d00384026ec34471546ef425c785915c7614f94f/index.html",
       "approved_commit": null,
-      "reviewed_commit": "5bcf047aed89bcca52408d52851f3243b1858628",
+      "reviewed_commit": "d00384026ec34471546ef425c785915c7614f94f",
       "approval_reference": null,
       "issue_number": 12,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/12"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/12",
+      "design_source_commit": "5bcf047aed89bcca52408d52851f3243b1858628",
+      "review_version": "1ce9fb4a8981cfb70e83b9d1f5db72dbcc7b9221f73f2be6587bb42c9cf67eac"
     },
     {
       "key": "page-316",
@@ -204,12 +226,14 @@
       "parent": 0,
       "modified": "2026-10-21T20:20:29",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-316/9cc61e668599e7c28cf633f98378f029e2960222/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-316/4895ae78b087dbd0e00cdddf59d1a1904ac030c4/index.html",
       "approved_commit": null,
-      "reviewed_commit": "9cc61e668599e7c28cf633f98378f029e2960222",
+      "reviewed_commit": "4895ae78b087dbd0e00cdddf59d1a1904ac030c4",
       "approval_reference": null,
       "issue_number": 13,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/13"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/13",
+      "design_source_commit": "9cc61e668599e7c28cf633f98378f029e2960222",
+      "review_version": "5a7d591857c1d0fc18cd67a4ef726adf826fde49f4b09134540ac39bfc39ded9"
     },
     {
       "key": "page-318",
@@ -221,12 +245,14 @@
       "parent": 0,
       "modified": "2025-03-21T11:46:14",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-318/7e83fb9a1cd7dccb6eab2e41c96d7b747bab1420/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-318/1b9b28358e3c11500dd36d5cc9216ecb660ed421/index.html",
       "approved_commit": null,
-      "reviewed_commit": "7e83fb9a1cd7dccb6eab2e41c96d7b747bab1420",
+      "reviewed_commit": "1b9b28358e3c11500dd36d5cc9216ecb660ed421",
       "approval_reference": null,
       "issue_number": 14,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/14"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/14",
+      "design_source_commit": "7e83fb9a1cd7dccb6eab2e41c96d7b747bab1420",
+      "review_version": "5fe92d33548d5bd5e6791e37426d5f2cd90a71bcafc4e1c19633719baf9a41e4"
     },
     {
       "key": "page-498",
@@ -238,12 +264,14 @@
       "parent": 0,
       "modified": "2024-10-26T16:02:34",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-498/78f07b2c16f73169bb659ac800ac72c3f65c7ec3/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-498/7969c349747f91d8841b3a7a8e871c5ef8e07b5c/index.html",
       "approved_commit": null,
-      "reviewed_commit": "78f07b2c16f73169bb659ac800ac72c3f65c7ec3",
+      "reviewed_commit": "7969c349747f91d8841b3a7a8e871c5ef8e07b5c",
       "approval_reference": null,
       "issue_number": 15,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/15"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/15",
+      "design_source_commit": "78f07b2c16f73169bb659ac800ac72c3f65c7ec3",
+      "review_version": "639873aef33be0e4f0c79cec49b76f52cc601589ba6c00bb421f60716d62c2dd"
     },
     {
       "key": "page-503",
@@ -255,12 +283,14 @@
       "parent": 0,
       "modified": "2024-10-26T16:05:24",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-503/33b7c235bb5ca070f2859fcee0afd71217465e26/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-503/34b00c9621a91828586c27ba4bb4969a7f8a3e98/index.html",
       "approved_commit": null,
-      "reviewed_commit": "33b7c235bb5ca070f2859fcee0afd71217465e26",
+      "reviewed_commit": "34b00c9621a91828586c27ba4bb4969a7f8a3e98",
       "approval_reference": null,
       "issue_number": 16,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/16"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/16",
+      "design_source_commit": "33b7c235bb5ca070f2859fcee0afd71217465e26",
+      "review_version": "8393947f004fa926f43001332a8396076faff5b9a935d733ced9bb515321a4af"
     },
     {
       "key": "page-1749",
@@ -272,12 +302,14 @@
       "parent": 0,
       "modified": "2026-10-15T10:46:59",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-1749/acbf6760c09f16ba4114f208b6a483fa217c9c43/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-1749/f4d52f33bdefa624cdc6c5ea41020b7505e776b9/index.html",
       "approved_commit": null,
-      "reviewed_commit": "acbf6760c09f16ba4114f208b6a483fa217c9c43",
+      "reviewed_commit": "f4d52f33bdefa624cdc6c5ea41020b7505e776b9",
       "approval_reference": null,
       "issue_number": 17,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/17"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/17",
+      "design_source_commit": "acbf6760c09f16ba4114f208b6a483fa217c9c43",
+      "review_version": "bc6f01cd7f3d5824aab64cbc74eb0f519386486541437221f2fe90ef32ac2942"
     },
     {
       "key": "page-2537",
@@ -289,12 +321,14 @@
       "parent": 0,
       "modified": "2026-05-09T16:30:19",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2537/f0a6ab5ac56851d0628d807fe779c8ef1492e8a5/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2537/9197b57b6f635932149459b9647547f085f9ee1e/index.html",
       "approved_commit": null,
-      "reviewed_commit": "f0a6ab5ac56851d0628d807fe779c8ef1492e8a5",
+      "reviewed_commit": "9197b57b6f635932149459b9647547f085f9ee1e",
       "approval_reference": null,
       "issue_number": 18,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/18"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/18",
+      "design_source_commit": "f0a6ab5ac56851d0628d807fe779c8ef1492e8a5",
+      "review_version": "a2206c77dce23f4e2969b4db99f7eb22cfe6aff8dd2e7ebdbc16e44a2a6f4fbe"
     },
     {
       "key": "page-2775",
@@ -306,12 +340,14 @@
       "parent": 0,
       "modified": "2026-11-02T10:08:49",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2775/40086a2c4a353f0a55920747f7fa598ecffbc883/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2775/794078a066846b8b0724a7a84239e0bc1818ba86/index.html",
       "approved_commit": null,
-      "reviewed_commit": "40086a2c4a353f0a55920747f7fa598ecffbc883",
+      "reviewed_commit": "794078a066846b8b0724a7a84239e0bc1818ba86",
       "approval_reference": null,
       "issue_number": 19,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/19"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/19",
+      "design_source_commit": "40086a2c4a353f0a55920747f7fa598ecffbc883",
+      "review_version": "3727bb142627b70904e9c64ce3a076e606cccc572b06c7ad4325acb3e1b98da2"
     },
     {
       "key": "page-2803",
@@ -323,12 +359,14 @@
       "parent": 0,
       "modified": "2026-03-22T15:20:32",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2803/7d3929fad476ac86d1bf2a8c76fbd76d502fbac1/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2803/56423b056a292603898e2d53f9937c42de1f48d8/index.html",
       "approved_commit": null,
-      "reviewed_commit": "7d3929fad476ac86d1bf2a8c76fbd76d502fbac1",
+      "reviewed_commit": "56423b056a292603898e2d53f9937c42de1f48d8",
       "approval_reference": null,
       "issue_number": 20,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/20"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/20",
+      "design_source_commit": "7d3929fad476ac86d1bf2a8c76fbd76d502fbac1",
+      "review_version": "03cb93df47de27a1f7b3e746edc37a4889ffc32560f5e80bf067197c9226ec3d"
     },
     {
       "key": "page-2889",
@@ -340,12 +378,14 @@
       "parent": 0,
       "modified": "2026-09-01T16:40:38",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2889/263f2301e51a261b55999f3bb722c7616853cf5e/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2889/e248b6d07de59f00b87fb7644501ebe329c48306/index.html",
       "approved_commit": null,
-      "reviewed_commit": "263f2301e51a261b55999f3bb722c7616853cf5e",
+      "reviewed_commit": "e248b6d07de59f00b87fb7644501ebe329c48306",
       "approval_reference": null,
       "issue_number": 21,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/21"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/21",
+      "design_source_commit": "263f2301e51a261b55999f3bb722c7616853cf5e",
+      "review_version": "b14ffdf33a19081e383f2085168ce6d18225385b7f739b739ae332f3c903bcb1"
     },
     {
       "key": "page-2906",
@@ -357,12 +397,14 @@
       "parent": 0,
       "modified": "2026-11-10T08:16:32",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2906/fe7f4a2df99867b634597e897f93cb40b93f493a/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-2906/afbfa099b22998a27bb9e9407648ddcb7c4f4ffa/index.html",
       "approved_commit": null,
-      "reviewed_commit": "fe7f4a2df99867b634597e897f93cb40b93f493a",
+      "reviewed_commit": "afbfa099b22998a27bb9e9407648ddcb7c4f4ffa",
       "approval_reference": null,
       "issue_number": 22,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/22"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/22",
+      "design_source_commit": "fe7f4a2df99867b634597e897f93cb40b93f493a",
+      "review_version": "b3bb8610bc6600a03fb5d37738efdd9da7d3a68ca8453a3aec9af5864d6535ed"
     },
     {
       "key": "page-3042",
@@ -374,12 +416,14 @@
       "parent": 0,
       "modified": "2026-09-02T18:55:36",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3042/f3d58b0c50863903f513361e5f4381cac494c04b/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3042/c2c95bfb4cbe963d0f1b62672aee5d37ff4a48d7/index.html",
       "approved_commit": null,
-      "reviewed_commit": "f3d58b0c50863903f513361e5f4381cac494c04b",
+      "reviewed_commit": "c2c95bfb4cbe963d0f1b62672aee5d37ff4a48d7",
       "approval_reference": null,
       "issue_number": 23,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/23"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/23",
+      "design_source_commit": "f3d58b0c50863903f513361e5f4381cac494c04b",
+      "review_version": "68f92226e1df3109ae972a6644dfdde0e367fabd809238c56a105f672d235101"
     },
     {
       "key": "page-3052",
@@ -391,12 +435,14 @@
       "parent": 0,
       "modified": "2026-06-21T16:55:35",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3052/8b6997ce822144d0e1e263ab61741577242fec8e/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3052/b67c56fe38b81d6a1e8620fb9bccebc218db2d5b/index.html",
       "approved_commit": null,
-      "reviewed_commit": "8b6997ce822144d0e1e263ab61741577242fec8e",
+      "reviewed_commit": "b67c56fe38b81d6a1e8620fb9bccebc218db2d5b",
       "approval_reference": null,
       "issue_number": 24,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/24"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/24",
+      "design_source_commit": "8b6997ce822144d0e1e263ab61741577242fec8e",
+      "review_version": "4eb885fd8c009e65a8bef90637d97589d03e96301d0c747e69824d2719143a7f"
     },
     {
       "key": "page-3458",
@@ -408,12 +454,14 @@
       "parent": 0,
       "modified": "2026-08-31T17:40:19",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3458/f05ec10fc34642a3ce87a21e29a6ecafc1feff89/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3458/e70be294811e48911c9038aa096bcb9954ebb068/index.html",
       "approved_commit": null,
-      "reviewed_commit": "f05ec10fc34642a3ce87a21e29a6ecafc1feff89",
+      "reviewed_commit": "e70be294811e48911c9038aa096bcb9954ebb068",
       "approval_reference": null,
       "issue_number": 25,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/25"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/25",
+      "design_source_commit": "f05ec10fc34642a3ce87a21e29a6ecafc1feff89",
+      "review_version": "1dcda09d9ed598ece63640656bfb15199f15f3dc8b08a02c8f350a56690aed6a"
     },
     {
       "key": "page-3467",
@@ -425,12 +473,14 @@
       "parent": 0,
       "modified": "2026-05-21T12:36:52",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3467/54edd58bc40f12757158e10c3b0dcb4a04dd8320/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3467/a13a7c1888e8bf9b7649c9fcf04b71d33aa6aa62/index.html",
       "approved_commit": null,
-      "reviewed_commit": "54edd58bc40f12757158e10c3b0dcb4a04dd8320",
+      "reviewed_commit": "a13a7c1888e8bf9b7649c9fcf04b71d33aa6aa62",
       "approval_reference": null,
       "issue_number": 26,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/26"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/26",
+      "design_source_commit": "54edd58bc40f12757158e10c3b0dcb4a04dd8320",
+      "review_version": "ddde0db12382e4c532f9f91c4eb96b547f06631e9917d0c50d3f1829605940a5"
     },
     {
       "key": "page-3520",
@@ -442,12 +492,14 @@
       "parent": 0,
       "modified": "2026-11-27T16:14:39",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3520/095706058db34e8c5349d2b83d3db7ea31cbd7e6/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-3520/5cc8151ce22433013d7f2fcdd52e34d5357e6034/index.html",
       "approved_commit": null,
-      "reviewed_commit": "095706058db34e8c5349d2b83d3db7ea31cbd7e6",
+      "reviewed_commit": "5cc8151ce22433013d7f2fcdd52e34d5357e6034",
       "approval_reference": null,
       "issue_number": 27,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/27"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/27",
+      "design_source_commit": "095706058db34e8c5349d2b83d3db7ea31cbd7e6",
+      "review_version": "ecc0827fbd48e138f853bfa683db1d6bd3b327fce138579f6ff038f092229488"
     },
     {
       "key": "page-13211",
@@ -459,12 +511,14 @@
       "parent": 0,
       "modified": "2026-09-09T21:28:39",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-13211/a442c455127844d92480e8d42cba2b99dbb0e72b/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-13211/af63880640eddb2afa81f265ee38f97160b99249/index.html",
       "approved_commit": null,
-      "reviewed_commit": "a442c455127844d92480e8d42cba2b99dbb0e72b",
+      "reviewed_commit": "af63880640eddb2afa81f265ee38f97160b99249",
       "approval_reference": null,
       "issue_number": 28,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/28"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/28",
+      "design_source_commit": "a442c455127844d92480e8d42cba2b99dbb0e72b",
+      "review_version": "e14dfe39d958858f2b1496522c1b2f7aac312d521a6bd06cd01323597992229c"
     },
     {
       "key": "page-23255",
@@ -476,12 +530,14 @@
       "parent": 0,
       "modified": "2026-05-21T12:54:14",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-23255/35a0f120af8293202647bf3096759b94691492fa/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-23255/77219096befc04960c437268cef36463cd941b57/index.html",
       "approved_commit": null,
-      "reviewed_commit": "35a0f120af8293202647bf3096759b94691492fa",
+      "reviewed_commit": "77219096befc04960c437268cef36463cd941b57",
       "approval_reference": null,
       "issue_number": 29,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/29"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/29",
+      "design_source_commit": "35a0f120af8293202647bf3096759b94691492fa",
+      "review_version": "cebbe0c1fc8e5370edd529cf72c812a9551d42e76a94b13f3ab8d4a10aae6e1a"
     },
     {
       "key": "page-23259",
@@ -493,12 +549,14 @@
       "parent": 0,
       "modified": "2026-11-27T15:48:15",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-23259/a11f17cbeef1e52c92c1e0eb61a77b12d151a123/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-23259/a2425ea669cc670e5abffe05f1ac2d0087567cec/index.html",
       "approved_commit": null,
-      "reviewed_commit": "a11f17cbeef1e52c92c1e0eb61a77b12d151a123",
+      "reviewed_commit": "a2425ea669cc670e5abffe05f1ac2d0087567cec",
       "approval_reference": null,
       "issue_number": 30,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/30"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/30",
+      "design_source_commit": "a11f17cbeef1e52c92c1e0eb61a77b12d151a123",
+      "review_version": "3e607d1e30b5a261a25e5a6a7684f1699c031052e7796270bb693c1275e79af0"
     },
     {
       "key": "page-25858",
@@ -510,12 +568,14 @@
       "parent": 0,
       "modified": "2025-04-10T08:14:42",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-25858/8840e4ccd6474d08dae0cb7704c970e3ae3a3899/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-25858/ecb1bf8b65631e65fa686fc87ea75c4fae0677f0/index.html",
       "approved_commit": null,
-      "reviewed_commit": "8840e4ccd6474d08dae0cb7704c970e3ae3a3899",
+      "reviewed_commit": "ecb1bf8b65631e65fa686fc87ea75c4fae0677f0",
       "approval_reference": null,
       "issue_number": 31,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/31"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/31",
+      "design_source_commit": "8840e4ccd6474d08dae0cb7704c970e3ae3a3899",
+      "review_version": "c5488e547d14d84be603ead49c33907e78ccd22f663a4d94ff6ed125e6d81625"
     },
     {
       "key": "post-351",
@@ -527,12 +587,14 @@
       "parent": null,
       "modified": "2026-11-29T17:48:14",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-351/66844b600b9a177b88c6a8504d93ecb4330309c6/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-351/ccf1e18837eba80ab4f308c931181ebaf5b96670/index.html",
       "approved_commit": null,
-      "reviewed_commit": "66844b600b9a177b88c6a8504d93ecb4330309c6",
+      "reviewed_commit": "ccf1e18837eba80ab4f308c931181ebaf5b96670",
       "approval_reference": null,
       "issue_number": 32,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/32"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/32",
+      "design_source_commit": "66844b600b9a177b88c6a8504d93ecb4330309c6",
+      "review_version": "d5f09900047cdcc633cbb6bde151c0ce12b2438895f121fe6c5a766abc3611b6"
     },
     {
       "key": "post-492",
@@ -544,12 +606,14 @@
       "parent": null,
       "modified": "2026-11-18T16:38:10",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-492/9094317dba2a74cdace9ce72271b3c8f7a7df919/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-492/61c96cf552166d8d8d3c0fb61e117276ee25dabe/index.html",
       "approved_commit": null,
-      "reviewed_commit": "9094317dba2a74cdace9ce72271b3c8f7a7df919",
+      "reviewed_commit": "61c96cf552166d8d8d3c0fb61e117276ee25dabe",
       "approval_reference": null,
       "issue_number": 33,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/33"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/33",
+      "design_source_commit": "9094317dba2a74cdace9ce72271b3c8f7a7df919",
+      "review_version": "494f43b9808d24df6f77a0140fbbdc17d22434c89bbe0bcc63143a384452f7ae"
     },
     {
       "key": "post-494",
@@ -561,12 +625,14 @@
       "parent": null,
       "modified": "2026-11-25T22:02:29",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-494/63c98a4d27785cb552db4af91ff637025351a9b6/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-494/c5fdea652aeeb401e8576901510636df9a49ce2a/index.html",
       "approved_commit": null,
-      "reviewed_commit": "63c98a4d27785cb552db4af91ff637025351a9b6",
+      "reviewed_commit": "c5fdea652aeeb401e8576901510636df9a49ce2a",
       "approval_reference": null,
       "issue_number": 34,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/34"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/34",
+      "design_source_commit": "63c98a4d27785cb552db4af91ff637025351a9b6",
+      "review_version": "e7c70c47a2530b70df0e20de6c202bc17b18e99c5f6c17aecc6d660a90413a9d"
     },
     {
       "key": "post-689",
@@ -578,12 +644,14 @@
       "parent": null,
       "modified": "2026-11-23T17:03:57",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-689/80c8b4e9fbcd515dafcbdd6ebedfc2aa210f2d14/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-689/30884a1517139644f9f6c00e8cef6e3bf55516f3/index.html",
       "approved_commit": null,
-      "reviewed_commit": "80c8b4e9fbcd515dafcbdd6ebedfc2aa210f2d14",
+      "reviewed_commit": "30884a1517139644f9f6c00e8cef6e3bf55516f3",
       "approval_reference": null,
       "issue_number": 35,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/35"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/35",
+      "design_source_commit": "80c8b4e9fbcd515dafcbdd6ebedfc2aa210f2d14",
+      "review_version": "3052bceec8dbac1121933102cbd6c16970439c56539195bb800585e65c799b3a"
     },
     {
       "key": "post-695",
@@ -595,12 +663,14 @@
       "parent": null,
       "modified": "2026-10-21T20:23:41",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-695/7f81995399ff68a757acc5b8c60513231995ac02/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-695/7e584786a2916c4f53c334398cf86c02769842d5/index.html",
       "approved_commit": null,
-      "reviewed_commit": "7f81995399ff68a757acc5b8c60513231995ac02",
+      "reviewed_commit": "7e584786a2916c4f53c334398cf86c02769842d5",
       "approval_reference": null,
       "issue_number": 36,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/36"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/36",
+      "design_source_commit": "7f81995399ff68a757acc5b8c60513231995ac02",
+      "review_version": "8b51d22b92999e9c56587db98e9a4dfd2044498e574729432deecf8147344644"
     },
     {
       "key": "post-705",
@@ -612,12 +682,14 @@
       "parent": null,
       "modified": "2026-10-29T21:17:01",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-705/018ec8accdc57686017aaecc90f463f20be3a939/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-705/e12f5155c93aebcf8f0c3dae7b7dbab414167d1b/index.html",
       "approved_commit": null,
-      "reviewed_commit": "018ec8accdc57686017aaecc90f463f20be3a939",
+      "reviewed_commit": "e12f5155c93aebcf8f0c3dae7b7dbab414167d1b",
       "approval_reference": null,
       "issue_number": 37,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/37"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/37",
+      "design_source_commit": "018ec8accdc57686017aaecc90f463f20be3a939",
+      "review_version": "7788e7c6f547508ed5c1c693e33f296afdc67e756d2b4a80bb5723ae4c6e5a99"
     },
     {
       "key": "post-2396",
@@ -629,12 +701,14 @@
       "parent": null,
       "modified": "2026-11-25T22:07:30",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2396/29b7c84430683bc249833707d4b633dff2294594/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2396/014a5cf9abcbc54dd61217a447a76c183fe9bdfe/index.html",
       "approved_commit": null,
-      "reviewed_commit": "29b7c84430683bc249833707d4b633dff2294594",
+      "reviewed_commit": "014a5cf9abcbc54dd61217a447a76c183fe9bdfe",
       "approval_reference": null,
       "issue_number": 38,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/38"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/38",
+      "design_source_commit": "29b7c84430683bc249833707d4b633dff2294594",
+      "review_version": "204a5cb08a00923120b0e7a7cb7cbc2518d5d2d2794abc8c0b40b7db4c7e104c"
     },
     {
       "key": "post-2496",
@@ -646,12 +720,14 @@
       "parent": null,
       "modified": "2026-10-28T16:22:24",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2496/f0333b1def17dba6a398876ca239b1d8c05856c9/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2496/705b54efde5b920203cd9cc5d0a082e4f2668b27/index.html",
       "approved_commit": null,
-      "reviewed_commit": "f0333b1def17dba6a398876ca239b1d8c05856c9",
+      "reviewed_commit": "705b54efde5b920203cd9cc5d0a082e4f2668b27",
       "approval_reference": null,
       "issue_number": 39,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/39"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/39",
+      "design_source_commit": "f0333b1def17dba6a398876ca239b1d8c05856c9",
+      "review_version": "31f8605c03a3bef12b666a1841190f46b5387a311ed6679c8bb7b3043455146a"
     },
     {
       "key": "post-2504",
@@ -663,12 +739,14 @@
       "parent": null,
       "modified": "2026-09-09T21:45:42",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2504/155d7023b9d6bd56738d0105fe1227d42af408bd/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2504/93417bcb6bf061d1aa82f9a4d2335db587a4d86e/index.html",
       "approved_commit": null,
-      "reviewed_commit": "155d7023b9d6bd56738d0105fe1227d42af408bd",
+      "reviewed_commit": "93417bcb6bf061d1aa82f9a4d2335db587a4d86e",
       "approval_reference": null,
       "issue_number": 40,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/40"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/40",
+      "design_source_commit": "155d7023b9d6bd56738d0105fe1227d42af408bd",
+      "review_version": "f44a5b1bbc82a690bf6020ea66edff710ab9b60bafdfa074fd885649154838f0"
     },
     {
       "key": "post-2524",
@@ -680,12 +758,14 @@
       "parent": null,
       "modified": "2026-11-14T16:21:00",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2524/7139879ce934931e4367ccfe511270ed8aaf8986/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-2524/d07dd81366e20e39acf7bc4964504adc7618c0f7/index.html",
       "approved_commit": null,
-      "reviewed_commit": "7139879ce934931e4367ccfe511270ed8aaf8986",
+      "reviewed_commit": "d07dd81366e20e39acf7bc4964504adc7618c0f7",
       "approval_reference": null,
       "issue_number": 41,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/41"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/41",
+      "design_source_commit": "7139879ce934931e4367ccfe511270ed8aaf8986",
+      "review_version": "0dd883f22f0f2d6408c12536e6de156342709c9694a2ea23593077cba487cf6e"
     },
     {
       "key": "post-3078",
@@ -697,12 +777,14 @@
       "parent": null,
       "modified": "2024-10-26T16:51:45",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-3078/bce4a87a813c7e29e44cbbeca0c23af7051db4e3/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-3078/3a3114847fc53cffe0c6107c20d318db1f609180/index.html",
       "approved_commit": null,
-      "reviewed_commit": "bce4a87a813c7e29e44cbbeca0c23af7051db4e3",
+      "reviewed_commit": "3a3114847fc53cffe0c6107c20d318db1f609180",
       "approval_reference": null,
       "issue_number": 42,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/42"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/42",
+      "design_source_commit": "bce4a87a813c7e29e44cbbeca0c23af7051db4e3",
+      "review_version": "401b5c76d7179269b92c87db7f87b2186e4b5bffe3d01a2bfc7a1e341d37c246"
     },
     {
       "key": "post-3463",
@@ -714,12 +796,14 @@
       "parent": null,
       "modified": "2026-06-21T06:57:37",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-3463/de97edd09e0f252478b6f8fae5323bef12a1ff8e/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-3463/a4da19e1051499a4929f800c564c161e0834a9e0/index.html",
       "approved_commit": null,
-      "reviewed_commit": "de97edd09e0f252478b6f8fae5323bef12a1ff8e",
+      "reviewed_commit": "a4da19e1051499a4929f800c564c161e0834a9e0",
       "approval_reference": null,
       "issue_number": 43,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/43"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/43",
+      "design_source_commit": "de97edd09e0f252478b6f8fae5323bef12a1ff8e",
+      "review_version": "05f8cced58b17b0a30f8216e02a67b9da7fc6a425893eae3e5e220db1a9cfb65"
     },
     {
       "key": "post-23120",
@@ -731,12 +815,14 @@
       "parent": null,
       "modified": "2026-11-29T17:49:55",
       "workflow_status": "in_review",
-      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-23120/255f1e5aefc2c962db5b8004ebb57cd3a713b5a1/index.html",
+      "review_url": "https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/post-23120/698ee332d65f2e3fdd9d048031711786a86bbb85/index.html",
       "approved_commit": null,
-      "reviewed_commit": "255f1e5aefc2c962db5b8004ebb57cd3a713b5a1",
+      "reviewed_commit": "698ee332d65f2e3fdd9d048031711786a86bbb85",
       "approval_reference": null,
       "issue_number": 44,
-      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/44"
+      "issue_url": "https://github.com/dobrestronynl-hub/ZSP6/issues/44",
+      "design_source_commit": "255f1e5aefc2c962db5b8004ebb57cd3a713b5a1",
+      "review_version": "da860ad6d83f91e1ba70d3010fd5e2d801ba757c3e60be9b55d1bc13b796acab"
     }
   ]
 }

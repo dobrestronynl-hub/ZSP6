@@ -4,23 +4,24 @@ from hashlib import sha256
 from html import escape, unescape
 import json
 from pathlib import Path
-import posixpath
 import re
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 from chrome_school import header, footer
-from safe_content import for_public_preview
 
 HERE = Path(__file__).resolve().parent
 SCHOOL_HOSTS = {"zsp6tom.pl", "www.zsp6tom.pl"}
 PAGES_HOST = "dobrestronynl-hub.github.io"
 HOME = "page-13211"
 CONTACT = "page-318"
+PUBLIC = "/ZSP6/szkola/"
+VERSION_TOKEN = "__ZSP6_REVIEW_VERSION__"
 TAG_LINK = re.compile(r'<a\b[^>]*\shref=(?P<quote>["\'])(?P<href>.*?)(?P=quote)[^>]*>', re.I | re.S)
 ASSET = re.compile(r'(?P<attr>href|src)="assets/(?P<name>[\w.-]+)"')
 MAIN = re.compile(r'<main\b[^>]*>.*?</main>', re.S | re.I)
 DIALOG = re.compile(r'<dialog\b[^>]*>.*?</dialog>', re.S | re.I)
+RESTRICTED_SOURCE_KEYS = {"page-295", "page-306", "page-498", "post-492", "post-689"}
 
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -29,9 +30,14 @@ def save(path, data):
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
 
-def relative(folder, target, directory=True):
-    path = posixpath.relpath(target or ".", folder or ".")
-    return path + "/" if directory else path
+def pinned_asset(assets, name, data):
+    stem, ext = name.rsplit(".",1)
+    label = f"{stem}-{sha256(data).hexdigest()[:16]}.{ext}"
+    destination = assets/label
+    if destination.exists() and destination.read_bytes() != data:
+        raise ValueError(f"Asset name collision: {label}")
+    save(destination,data)
+    return label
 
 def get_routes(root, items):
     bundle = root/"projekt/materialy/zsp6-materialy-wordpress.zip"
@@ -91,6 +97,61 @@ def rewrite_links(markup, key, items, url_for):
         return tag[:start] + escape(dest,quote=True) + tag[end:]
     return TAG_LINK.sub(rewrite, markup)
 
+def remove_unredacted_source_links(markup, key):
+    """Remove only these reviewed records' links to their unredacted WP copies.
+
+    Keep documents, other destinations and meaningful surrounding content. Empty
+    containers belonging solely to a removed source link are omitted, while their
+    existing IDs remain as anchors. No original sensitive values are stored here.
+    """
+    if key not in RESTRICTED_SOURCE_KEYS:
+        return markup
+    from support_content import _Tree
+    tree = _Tree(markup)
+    field = "page_id" if key.startswith("page-") else "p"
+    identity = key.split("-", 1)[1]
+    links = []
+    for node in tree.nodes:
+        if node.tag != "a":
+            continue
+        address = urlsplit(unescape(node.attrs.get("href", "")))
+        if (address.scheme in {"http", "https"} and address.hostname in SCHOOL_HOSTS
+                and address.path.rstrip("/") in {"", "/index.php"}
+                and parse_qs(address.query) == {field: [identity]}):
+            links.append(node)
+    link_starts = {node.start for node in links}
+    def empty_after_removal(node):
+        if node.start in link_starts:
+            return True
+        if node.tag not in {"p", "div", "nav", "footer", "section", "span"}:
+            return False
+        closing = markup.rfind("</", node.opening_end, node.end)
+        if closing < node.opening_end:
+            return False
+        remaining = markup[node.opening_end:closing]
+        children = [child for child in tree.descendants(node) if child.parent is node]
+        for child in reversed(children):
+            if not empty_after_removal(child):
+                return False
+            start, end = child.start-node.opening_end, child.end-node.opening_end
+            remaining = remaining[:start] + remaining[end:]
+        return not re.sub(r"<!--[\s\S]*?-->", "", remaining).strip()
+    removals = []
+    for link in links:
+        container = link
+        while container.parent and empty_after_removal(container.parent):
+            container = container.parent
+        removals.append(container)
+    outer = {node.start: node for node in removals if not any(
+        other.start < node.start and node.end <= other.end for other in removals)}
+    for node in sorted(outer.values(), key=lambda n: n.start, reverse=True):
+        identifiers = dict.fromkeys(child.attrs["id"] for child in [node] + tree.descendants(node)
+                                    if "id" in child.attrs)
+        aliases = "".join('<span id="' + escape(ident, quote=True) + '"></span>'
+                          for ident in identifiers)
+        markup = markup[:node.start] + aliases + markup[node.end:]
+    return markup
+
 def contact_asset(name, data, url_for):
     paths = {i: url_for("page-"+str(i)) for i in (2537, 3042, 2906, 226)}
     paths[318] = "#adres"
@@ -130,22 +191,26 @@ def contact_asset(name, data, url_for):
   });""" + text[end:]
     return text.encode()
 
-def build(root, output):
+def build(root, output, only=None, prepare_review=False):
     items = {i["key"]:i for i in json.loads((root/"content/inventory.json").read_text(encoding="utf-8-sig"))["items"]}
     routes = get_routes(root, items)
     assets = output/"assets"
-    save(assets/"logo.webp",(root/"assets/logo.webp").read_bytes())
+    shared = {"logo.webp": pinned_asset(assets,"logo.webp",(root/"assets/logo.webp").read_bytes())}
     for name in ("navigation.css", "navigation.js"):
-        save(assets/name,(HERE/name).read_text(encoding="utf-8"))
+        shared[name] = pinned_asset(assets,name,(HERE/name).read_text(encoding="utf-8").encode("utf-8"))
+    versions = {}
+    if only and not set(only).issubset(items):
+        raise ValueError("Unknown review item")
     for key,item in items.items():
+        if only and key not in only:
+            continue
         folder = routes[key]
         def url_for(other):
-            return relative(folder,routes[other])
+            return PUBLIC + (routes[other]+"/" if routes[other] else "")
         def asset_url(name):
-            return relative(folder,"assets/"+name,False)
-        sha = item["reviewed_commit"]
-        expected_path = f"/ZSP6/projekt/podglady/{key}/{sha}/index.html"
-        if not re.fullmatch(r"[a-f0-9]{40}",sha or "") or urlsplit(item["review_url"]).path != expected_path:
+            return PUBLIC+"assets/"+shared.get(name,name)
+        sha = item.get("design_source_commit") or item["reviewed_commit"]
+        if not re.fullmatch(r"[a-f0-9]{40}",sha or ""):
             raise ValueError(f"Missing immutable review for {key}")
         source = root/"projekt"/"podglady"/key/sha
         html = (source/"index.html").read_text(encoding="utf-8-sig")
@@ -156,9 +221,7 @@ def build(root, output):
             data = path.read_text(encoding="utf-8").encode("utf-8") if path.suffix in (".css", ".js") else path.read_bytes()
             if key == CONTACT:
                 data = contact_asset(name,data,url_for)
-            stem, ext = name.rsplit(".",1)
-            label = f"{stem}-{sha256(data).hexdigest()[:16]}.{ext}"
-            save(assets/label,data)
+            label = pinned_asset(assets,name,data)
             return match["attr"]+'="'+escape(asset_url(label),quote=True)+'"'
         head = ASSET.sub(asset,head)
         matches = MAIN.findall(html)
@@ -173,16 +236,29 @@ def build(root, output):
         content = new_tag + content[len(tag):]
         if key == HOME and 'id="na-co-dzien"' not in content:
             content = content.replace('<nav class="wrap home-shortcuts"', '<nav id="na-co-dzien" class="wrap home-shortcuts"')
-        content = for_public_preview(key,content,url_for)
+        if key in {"page-297", "page-316", "page-295", "page-306"}:
+            from support_content import redact_support
+            content = redact_support(key,content,url_for)
+        if key in {"page-3042", "page-2906"}:
+            from student_content import redact_student
+            content = redact_student(key,content,url_for)
+        if key in {"page-304", "post-695"}:
+            from participation import redact_participation
+            content = redact_participation(key,content)
+        if key in {"page-498", "post-492", "post-689"}:
+            from group_reports import redact_group_reports
+            content = redact_group_reports(key,content)
+        content = remove_unredacted_source_links(content,key)
         dialogs = "\n".join(DIALOG.findall(html))
         content = rewrite_links(content+"\n"+dialogs,key,items,url_for).replace('href="#'+old_id+'"','href="#school-main"')
         content = ASSET.sub(asset,content)
         chrome_head = header(key,url_for,asset_url)
-        chrome_foot = footer(key,url_for,item["review_url"],item["issue_url"])
+        review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"
+        chrome_foot = footer(key,url_for,review_link,item["issue_url"])
         page = f'''<!doctype html>
 <html lang="pl"><head>{head}
 <meta name="zsp6-item" content="{key}">
-<meta name="zsp6-reviewed-commit" content="{sha}">
+<meta name="zsp6-review-version" content="{VERSION_TOKEN}">
 <link rel="stylesheet" href="{asset_url("navigation.css")}">
 <script defer src="{asset_url("navigation.js")}"></script>
 </head><body>
@@ -191,13 +267,35 @@ def build(root, output):
 {chrome_foot}
 </body></html>
 '''
-        save(output/folder/"index.html", page)
-    print(f"Built {len(items)} student routes at {output}")
+        version = sha256(page.encode("utf-8")).hexdigest()
+        registered = item.get("review_version")
+        if registered and registered != version and not prepare_review:
+            raise ValueError(f"{key}: changed view requires --prepare-review and a new individual revision")
+        page = page.replace(VERSION_TOKEN,version)
+        versions[key] = version
+        save(output/folder/"index.html",page)
+        frozen = root/"projekt"/"wersje"/key/version/"index.html"
+        if frozen.exists() and frozen.read_bytes() != page.encode("utf-8"):
+            raise ValueError(f"Immutable review file changed: {key}")
+        save(frozen,page)
+        if registered == version:
+            reviewed = item["reviewed_commit"]
+            address = f"/ZSP6/projekt/podglady/{key}/{reviewed}/index.html"
+            if not re.fullmatch(r"[a-f0-9]{40}", reviewed) or urlsplit(item["review_url"]).path != address:
+                raise ValueError(f"{key}: review URL disagrees with commit")
+            snapshot = root/address.removeprefix("/ZSP6/")
+            if snapshot.exists() and snapshot.read_bytes() != page.encode("utf-8"):
+                raise ValueError(f"{key}: existing commit snapshot differs")
+            save(snapshot,page)
+    print(f"Built {len(versions)} student routes at {output}")
+    return versions
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=HERE.parents[1], help="Checkout with the review catalog and public exports")
     parser.add_argument("--output", type=Path, help="Defaults to szkola/ under the selected checkout")
+    parser.add_argument("--item", action="append", help="Render a specific inventory item; repeat to build several")
+    parser.add_argument("--prepare-review", action="store_true", help="Prepare a changed document for a new individual commit")
     args = parser.parse_args()
-    build(args.root,args.output or args.root/"szkola")
+    build(args.root,args.output or args.root/"szkola",args.item,args.prepare_review)
 

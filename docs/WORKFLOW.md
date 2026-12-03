@@ -77,6 +77,14 @@ Właściciel repozytorium nie może wystawić formalnego GitHub „Approve” w�
 
 Nowy commit w PR unieważnia dotychczasową akceptację tego PR. Wycofujemy bieżący status `approved` i aktywne powiązanie zgody z nową wersją; historyczny zapis decyzji pozostaje w zadaniu. Zgodę zapisujemy w komentarzu/zadaniu, a rejestr aktualizujemy odrębnie, aby jej udokumentowanie nie wymagało kolejnego commitu do zaakceptowanej gałęzi. Po scaleniu zachowujemy powiązanie zaakceptowanego SHA z SHA scalenia. Rozwiązanie konfliktu lub późniejsza zmiana wpływająca na treść, wygląd czy działanie wymaga ponownej oceny dotkniętej pozycji.
 
+## Którą wersję ocenia szkoła
+
+Pod adresem `szkola/` oraz w indywidualnym projekcie otwiera się ten sam plik HTML z tym samym menu, treścią i wersjonowanymi zasobami. „Stały link do tej wersji” w stopce zachowuje oceniany widok. „Zgłoś uwagi lub akceptację” otwiera zadanie konkretnej pozycji.
+
+Rejestr wskazuje commit projektu w `reviewed_commit`, jego niezmienny eksport w `review_url` i identyfikator widoku w `review_version`. Identyfikator obejmuje dokument oraz wersje używanych stylów, skryptów i logo. Akceptacja dotyczy jednej pozycji i wskazanej wersji. Po zmianie ocenianego widoku przygotowujemy nową wersję. Poprzedni adres nadal pozwala odtworzyć wcześniejszy widok.
+
+Przy budowaniu `python scripts/student-preview/build.py` odczytuje materiał bazowy wskazany w `design_source_commit`, odtwarza wersje po korekcie danych i składa wspólną nawigację. Po zarejestrowaniu nowych commitów `python scripts/student-preview/check.py` porównuje gotowe dokumenty w witrynie i pod oboma stałymi adresami oraz sprawdza ich zasoby. Pakiet integracyjny powstaje z tych samych ocenianych stron.
+
 ## Kontrola pojedynczego podglądu
 
 W PR zapisujemy **wynik, testowany SHA i ewentualne ograniczenia**, a nie samą listę planowanych testów:
@@ -106,3 +114,4 @@ Dla niepublicznych materiałów i testów integracji przygotujemy osobną, chron
 6. W jednym uzgodnionym wdrożeniu włącz finalny motyw i zakończ używanie przejściowego adaptera zapowiedzi. Sprawdź witrynę anonimowo oraz w panelu, odśwież właściwy cache i dopiero wtedy oznacz pozycje jako `published`. Zapisz datę, wersję, SHA i wyniki sprawdzenia produkcji.
 
 Zmiana zakresu lub etapowe publikowanie pojedynczych pozycji wymaga nowej decyzji użytkownika. Do tego czasu obowiązuje model: indywidualna akceptacja projektów, wspólne wdrożenie całej witryny.
+
