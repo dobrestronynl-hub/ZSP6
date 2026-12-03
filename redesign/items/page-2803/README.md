@@ -7,13 +7,15 @@
 
 ## Kompozycja
 
-Trzy odnośniki do wydawców, numerowany indeks archiwalnych wycinków i ramka na przyszły zatwierdzony materiał.
+Dwa odnośniki do wydawcy i jeden zapis bibliograficzny, numerowany indeks archiwalnych wycinków i ramka na przyszły zatwierdzony materiał.
 
 ## Integracja i treść
 
 Fragment content.html zawiera jeden H1 i jeden element main. Wczytać wspólny base.css, a następnie lokalny style.css. Nie wymaga JavaScriptu. Usunięto style i dekoracje WordPressa, skrypty, osadzone media oraz zdjęcia; źródłowe dokumenty zachowano jako odnośniki.
 
-Zachowano indeks wszystkich 39 nagłówków materiałów i 3 bezpośrednie odnośniki do zewnętrznych artykułów. Nie wykonano OCR 50 źródłowych obrazów ani nie skopiowano skanów, wizerunków czy danych uczniów. Cztery tytuły zawierające nazwiska lub imiona uczniów/dziecka zastąpiono neutralnym określeniem. Nie dopisano wydawców i dat tam, gdzie nie podano ich w tekście źródła. Treści samych skanów wymagają osobnego opracowania i zgody na publikację; projekt jasno pokazuje ten zakres.
+Zachowano indeks wszystkich 39 nagłówków materiałów i 2 bezpośrednie odnośniki do zewnętrznych artykułów oraz bibliograficzny zapis trzeciego. Nie wykonano OCR 50 źródłowych obrazów ani nie skopiowano skanów, wizerunków czy danych uczniów. Cztery tytuły zawierające nazwiska lub imiona uczniów/dziecka zastąpiono neutralnym określeniem. Nie dopisano wydawców i dat tam, gdzie nie podano ich w tekście źródła. Treści samych skanów wymagają osobnego opracowania i zgody na publikację; projekt jasno pokazuje ten zakres.
+
+Kontrola zespołu wykazała błąd certyfikatu domeny format3a.pl. Odnośnik do „Murali ze starych fotografii na budynkach Tomaszowa” nie jest aktywny; zachowano tytuł i nazwę źródła. Nie odnaleziono potwierdzonego zamiennika. Źródłowy adres: https://format3a.pl/murale-ze-starych-fotografii-na-budynkach-tomaszowa/
 
 ## Pliki do integracji
 
