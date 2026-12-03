@@ -41,3 +41,11 @@
 @media(max-width:680px){.z6 .wrap{width:calc(100% - 40px)}.z6 .archive-top{padding-block:35px 20px}.z6 h1{font-size:clamp(2.6rem,10vw,4.2rem)}.z6 .lead{font-size:1.05rem}.z6 .archive-nav{gap:0 23px;margin-top:26px}.z6 .archive-section{padding-block:32px}.z6 .a-grid,.z6 .a-three,.z6 .a-feature{grid-template-columns:1fr;gap:28px}.z6 .a-feature .story h3{font-size:2.4rem}.z6 .archive-photo>div{min-height:300px;padding:25px 20px}.z6 .archive-photo strong{font-size:1.9rem}.z6 .archive-band{padding-block:38px;margin-block:15px}.z6 .a-list .story{display:block;padding-block:24px}.z6 .a-list .story-meta{margin:0 0 12px}.z6 .facts{grid-template-columns:1fr;gap:24px}.z6 .facts strong{font-size:3.3rem}.z6 .archive-access{padding-block:32px 45px}.z6 .a-three .story{padding:23px}.z6 .archive-heading{margin-bottom:26px}}
 @media(max-width:360px){.z6 .wrap{width:calc(100% - 32px)}.z6 h1{font-size:2.55rem}.z6 .button{padding-inline:15px}}
 
+
+.z6,.z6 *,.z6 *::before,.z6 *::after{box-sizing:border-box}.z6 .archive-photo{display:block;padding:0;background:transparent;border:0;min-height:0;aspect-ratio:auto}.z6 .archive-band p:not(.story-meta){color:#f7f5ef}
+
+/* Keep the placeholder's aspect ratio from imposing a 450px minimum width on phones. */
+.z6 .archive-photo{width:100%;max-width:100%;min-width:0}
+.z6 .archive-photo>div{width:100%;max-width:100%;min-width:0}
+.z6 .archive-photo>div>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:680px){.z6 .archive-photo>div{aspect-ratio:auto}}
