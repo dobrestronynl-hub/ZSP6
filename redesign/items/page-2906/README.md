@@ -7,7 +7,7 @@
 
 ## Kompozycja
 
-Centrum dokumentów z nawigacją do sekcji, tabelami terminów, godzinami lekcji i wydzieloną informacją Rady Rodziców.
+Dokumenty źródłowe w pełnych tematycznych sekcjach, harmonogramy i instrukcje. Nawigacja wewnętrzna i tabele przewijane na małym ekranie.
 
 ## Integracja i treść
 
