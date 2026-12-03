@@ -2,6 +2,11 @@
 
 Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #42](https://github.com/dobrestronynl-hub/ZSP6/issues/42).
 
-[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/post-3078/ca364473fe7bd4c5c99a0a1ea2299663190d2124cd3a60884a92ece8458bfee7/index.html)
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/post-3078/c4763e753d95535fd3e4d5b64f20e801dcf548084eb80164515e7184145c2cd7/index.html)
 
-Identyfikator treści, nawigacji i zasobów: `ca364473fe7bd4c5c99a0a1ea2299663190d2124cd3a60884a92ece8458bfee7`. Rekord WordPressa: `post-3078`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
+Identyfikator treści, nawigacji i zasobów: `c4763e753d95535fd3e4d5b64f20e801dcf548084eb80164515e7184145c2cd7`. Rekord WordPressa: `post-3078`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
+
+
+## Zakres sprawdzenia tej wersji
+
+Sprawdzono rzeczywisty HTML archiwum biblioteki od nagłówka do stopki, tekst, podpisy i odsyłacze. Siedem kart opisuje zakup 1035 woluminów. Finansowanie wyniosło 12 000 zł plus 3 000 zł, a koszt zakupu 15 034,17 zł. Treść dotyczy programu i biblioteki. Nie ma imion i nazwisk uczniów lub pracowników, prywatnych kontaktów ani zdjęć osób. Odnośnik do zewnętrznego archiwum wskazuje wyłącznie publiczny wpis szkoły. Sprawdzona wersja dokumentu c4763e753d95535fd3e4d5b64f20e801dcf548084eb80164515e7184145c2cd7.
