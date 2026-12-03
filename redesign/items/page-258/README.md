@@ -1,33 +1,21 @@
-# page-258 — GRAFIK
+# page-258 — Galeria grafiki i poligrafii
 
-Zgłoszenie: [#4](https://github.com/dobrestronynl-hub/ZSP6/issues/4) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [GRAFIK](https://zsp6tom.pl/?page_id=258).
+Osobny zbiór realizacji, [zgłoszenie #4](https://github.com/dobrestronynl-hub/ZSP6/issues/4). Oferta zawodu pozostaje pod page-3520. `content.html` do `<main class="z6">`, `style.css` po bazowym arkuszu. Brak JS, osadzeń i zewnętrznych fontów.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `258`; typ: `page`; slug: `grafik`.
-- Gałąź robocza: `codex/page-258`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+Źródło: [GRAFIK](https://zsp6tom.pl/?page_id=258), `dist/series/sources/page-258.json`; odczyt 3 grudnia 2026, modyfikacja 9 września 2026. Około 11,7 tys. znaków tekstu i 54 nagłówki. Wybór obejmuje kaligrafię, monogramy, typograficzną interpretację „Żuka”, schematy produkcji opakowania i książki, grafiki na przedmiotach i modelowanie 3D.
 
-## Brief do uzupełnienia podczas pracy
+Nie cytowano wiersza, nazwisk uczniów i niezatwierdzonych prac. Nie nadawano dat niedatowanym ćwiczeniom. Relacja Wall Pen ma w źródle błędny rok `20204`; nie poprawiano go domysłem i nie użyto go jako datowanego przykładu. Fotografie: litera na papierze/ekranie oraz zatwierdzone produkty graficzne, 2400 × 1600 px.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+## Integracja i archiwum
 
-## Warunki ukończenia
+- Zachować ID 258, slug `grafik` oraz odrębność od page-3520.
+- Przed podmianą zachować wszystkie dotychczasowe bloki i galerie w trwałym archiwum WP. Utrzymać historyczne opisy, powiązania mediów i daty tylko tam, gdzie źródło je jednoznacznie podaje; usunąć bieżące wezwania z dawnych konkursów z nowych zestawień.
+- Gdy materiały są dzielone na wpisy, utworzyć mapę bloków i adresów oraz sprawdzić kompletność. Datę Wall Pen wyjaśnić ze szkołą. Zdjęcia i autorstwo osobno zatwierdzić.
+- Link do pełnej dotychczasowej galerii jest teraz źródłowym WP. Przed jego zastąpieniem ustawić zatwierdzony adres archiwum; nie pozostawiać pętli na nowej stronie.
+- Fragment wymaga osobnego podglądu, testów i akceptacji. Nie zmieniano WordPressa.
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+## Pliki do integracji
 
-## Uwagi
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#4](https://github.com/dobrestronynl-hub/ZSP6/issues/4).
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- Istnieje także powiązana starsza/nowsza strona kierunku: `page-3520`. Zachować oba rekordy do świadomej decyzji o ich rolach; nie scalać i nie usuwać automatycznie.
-
+Powiązanie z obecną witryną to `page-258` i slug `grafik`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
