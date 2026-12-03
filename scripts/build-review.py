@@ -14,7 +14,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist" / "review"
-EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2"}
+EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico", ".woff", ".woff2", ".ics"}
 PUBLIC_VERSIONS = "https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/"
 
 
@@ -79,6 +79,8 @@ def build():
         if not source.resolve().is_relative_to(ROOT.resolve()):
             raise ValueError("Source assets are outside the checkout")
         for path in source.rglob("*"):
+            if path.relative_to(ROOT).parts[:2] in {("projekt", "wersje"), ("projekt", "podglady")}:
+                continue
             if path.is_file() and not path.is_symlink() and path.suffix.lower() in EXTENSIONS:
                 if any(part.startswith(".") for part in path.relative_to(source).parts):
                     continue
@@ -100,7 +102,7 @@ def build():
         '<p>Spis projektów połączonej witryny otwiera niezmienne, indywidualne podglądy publiczne. '
         'Do ich wyświetlenia potrzebne jest połączenie z internetem. Pliki źródłowe HTML, CSS i JavaScript '
         'pozostają w archiwum; nie stanowią wersji działającej offline. Starsze projekty otwierają swój lokalny plik.</p>'
-        '<p><a href="projekt/index.html">Panel 43 treści</a></p>'
+        '<p><a href="https://dobrestronynl-hub.github.io/ZSP6/projekt/">Panel 43 treści</a></p>'
         '<p><a href="zapowiedz/index.html">Źródłowy podgląd obecnej zapowiedzi</a></p>'
         '<h2>Projekty dostępne w tej wersji</h2>'
         + ('<ul>' + ''.join(links) + '</ul>' if links else '<p>Projekty poszczególnych treści są jeszcze do przygotowania.</p>')
