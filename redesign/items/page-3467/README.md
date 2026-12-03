@@ -1,33 +1,21 @@
-# page-3467 — PLASTYK – LSP
+# page-3467 — Plastyk / Liceum Sztuk Plastycznych
 
-Zgłoszenie: [#26](https://github.com/dobrestronynl-hub/ZSP6/issues/26) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [PLASTYK – LSP](https://zsp6tom.pl/?page_id=3467).
+Projekt osobnej strony oferty. Zgłoszenie [#26](https://github.com/dobrestronynl-hub/ZSP6/issues/26). Fragment `content.html` do wspólnego `<main class="z6">`; `style.css` po wspólnym `base.css`. Bez JavaScript i zewnętrznych fontów.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `3467`; typ: `page`; slug: `technikum-nr-5`.
-- Gałąź robocza: `codex/page-3467`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+Źródło: [obecna oferta LSP](https://zsp6tom.pl/?page_id=3467), rekord `dist/series/sources/page-3467.json`, odczyt 3 grudnia 2026, modyfikacja WP 21 maja 2026. Fakty: 5 lat, tytuł plastyka, wybór specjalności w klasie drugiej, dwie specjalizacje, przedmioty artystyczne, rozszerzenia, języki, przedmioty punktowane, egzamin praktyczny i ustny. Status zamkniętego naboru 2026/27 pochodzi z audytu projektu Rekrutacja (page-2537).
 
-## Brief do uzupełnienia podczas pracy
+Zachowano odrębność oferty page-3467 i galerii page-256. Nie przeniesiono nazwisk uczniów i niezatwierdzonych zdjęć. Ramka: praca w pracowni, 2400 × 1600 px. Nie powtarzamy bez ponownego potwierdzenia deklaracji o liczbie licencji Adobe, gwarancji praktyk zagranicznych ani telefonów burs.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+## Integracja
 
-## Warunki ukończenia
+- Zachować ID 3467 i dotychczasowe adresy; slug `technikum-nr-5` jest mylący, ale nie zmieniać go automatycznie.
+- **Przed zastąpieniem treści** zachować pełny obecny opis wraz z historią, informacjami o praktykach, bursach i galeriami w zatwierdzonym archiwum. Link „Pełny dotychczasowy opis” prowadzi teraz do żywego WP; przy wdrożeniu zastąpić go zatwierdzonym adresem archiwum. Nie pozostawiać pętli do tej samej nowej strony.
+- Do docelowej aktualnej oferty włączyć sprawdzone informacje o bursach i licencjach po potwierdzeniu szkoły. Zdjęcia dopiero po wyborze materiałów i zgód; teksty alternatywne zależne od rzeczywistego kadru.
+- Nie traktować listy przedmiotów jako potwierdzenia warunków przyszłego naboru. Aktualizacja wymaga dokumentów na właściwy rok.
+- Projekt wymaga osobnego podglądu, testów responsywnych i akceptacji konkretnej wersji; brak zmian w WordPressie.
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+## Pliki do integracji
 
-## Uwagi
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#26](https://github.com/dobrestronynl-hub/ZSP6/issues/26).
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- Istnieje także powiązana starsza/nowsza strona kierunku: `page-256`. Zachować oba rekordy do świadomej decyzji o ich rolach; nie scalać i nie usuwać automatycznie.
-
+Powiązanie z obecną witryną to `page-3467` i slug `technikum-nr-5`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
