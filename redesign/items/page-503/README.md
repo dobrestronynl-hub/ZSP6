@@ -7,7 +7,7 @@
 
 ## Kompozycja
 
-Historyczny wynik w układzie redakcyjnym z trzema metrykami i bezpośrednimi linkami do edycji2022.
+Historyczny wynik w układzie redakcyjnym z trzema metrykami i bezpośrednimi linkami do edycji 2022.
 
 ## Integracja i treść
 
