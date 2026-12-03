@@ -1,33 +1,30 @@
-# page-13211 — ZSP nr 6 Tomaszów Maz.
+# page-13211 — Docelowa strona główna
 
-Zgłoszenie: [#28](https://github.com/dobrestronynl-hub/ZSP6/issues/28) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [ZSP nr 6 Tomaszów Maz.](https://zsp6tom.pl/).
+Projekt pełnego wydania, [zgłoszenie #28](https://github.com/dobrestronynl-hub/ZSP6/issues/28). **Nie zastępuje obecnej zapowiedzi i nie jest zgodą na wdrożenie.** `content.html` do `<main class="z6">`, `style.css` po `base.css`, bez JS i pop-upu. Ankieta obecnej zapowiedzi nie została automatycznie przeniesiona do przyszłego homepage.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `13211`; typ: `page`; slug: `aktualnosci`.
-- Gałąź robocza: `codex/page-13211`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+Źródła odczytane 3 grudnia 2026:
 
-## Brief do uzupełnienia podczas pracy
+- [Homepage](https://zsp6tom.pl/), `dist/series/sources/page-13211.json` (modyfikacja 9 września 2026): dwie szkoły, motto, adres i cztery kierunki.
+- Rekordy ofert page-3467,3520,23255,23259: specjalizacje, kwalifikacje, social media i profil kosmetyczny.
+- [Aktualności](https://zsp6tom.pl/?p=23120), `dist/series/sources/post-23120.json`: rozstrzygnięcie „Portret bez twarzy” **24 listopada 2026** i konkurs „Akcja Kreacja” **23 listopada 2026**. Linki prowadzą do rzeczywistych galerii zawierających prace/relację, nie fikcyjnych nowych newsów.
+- `content/inventory.json`: istniejące adresy działów dla ucznia, rodzica, maturzysty, biblioteki i wsparcia.
+- Audyt Rekrutacji page-2537: oferta 2026/27 i zakończony nabór.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+Układ: motto i wejście w ofertę → codzienne sprawy ucznia → cztery kierunki → dwie rzeczywiste wiadomości → galerie → kontakt i wsparcie. Pomarańcz #e76415; motto i końcowy nagłówek bez kropek. Dwie ramki po 2400 × 1600 px. Brak nazwisk uczniów, fotografii, niezweryfikowanych rankingów, faxu i gwarancji stypendiów. „Młodzi zawodowcy” oraz wzmianki historyczne z dotychczasowego homepage pozostają w źródle do dalszej redakcji, nie są zastępowane nowymi obietnicami.
 
-## Warunki ukończenia
+## Integracja
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+1. Zachować ID 13211 i adres `/`. Mylący slug `aktualnosci` nie zmienia faktu, że rejestr przypisuje ten rekord do homepage. Aktualności są osobnym **post-23120**, z adresem `?p=23120`, nie `?page_id=23120`.
+2. Wszystkie linki prototypu kierują dziś do istniejącego WP. Docelowe przyjazne ścieżki wymagają zatwierdzonej mapy i przekierowań; żadnych fikcyjnych URL tutaj nie ma.
+3. Wiadomości są redakcyjnym snapshotem do projektu, nie automatycznym feedem. Integracja musi uzgodnić model aktualności: obecny wpis 23120 zawiera wiele relacji. Nie da się bez migracji udawać, że każda jest już osobnym wpisem. Zachować pełny zbiór i nadać zaakceptowanym relacjom trwałe adresy przed podłączeniem dynamicznej listy. Data modyfikacji zbioru nie jest datą wydarzenia.
+4. Bieżące ogłoszenia powinny być uzupełnione z aktualnego WP tuż przed produkcją. Odświeżyć status rekrutacji, nie przenosić automatycznie roku 2026/27 do przyszłego naboru.
+5. Zachować dotychczasową treść homepage w archiwum redakcyjnym przed podmianą. Ocenić osobno przydatność informacji o stypendiach, rankingach i social media na podstawie aktualnych potwierdzeń szkoły.
+6. Obecna zapowiedź, adapter i ankieta działają do uzgodnionego wspólnego wydania. Nie wyłączać ich przy publikacji podglądu. Konieczne wspólne testy wszystkich zaakceptowanych pozycji i osobna zgoda na produkcję.
 
-## Uwagi
+Wymagane sprawdzenie wrappera, 320 px/desktop, klawiatury i wszystkich odsyłaczy oraz osobna akceptacja tej wersji.
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- Zapowiedź homepage 0.3.0 jest już publiczna przez adapter. Ten rekord dotyczy przyszłej pełnej strony głównej; jej projekt i akceptacja nadal są do wykonania. Nie zastępować obecnej zapowiedzi w ramach tego zgłoszenia bez decyzji o wydaniu.
+## Pliki do integracji
 
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#28](https://github.com/dobrestronynl-hub/ZSP6/issues/28).
+
+Powiązanie z obecną witryną to `page-13211` i slug `aktualnosci`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
