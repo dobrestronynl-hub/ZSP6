@@ -1,4 +1,4 @@
-# Pracownicy szkoły
+# Ludzie szkoły
 
 - Źródło: https://zsp6tom.pl/?page_id=295
 - Publiczny REST: https://zsp6tom.pl/?rest_route=/wp/v2/pages/295
@@ -7,13 +7,13 @@
 
 ## Kompozycja
 
-Katalog podzielony na radę pedagogiczną, administrację i obsługę; nazwiska wraz z przedmiotami w responsywnej siatce.
+Trzy odrębne katalogi zespołu ze spisem treści, pełnymi funkcjami i przedmiotami.
 
 ## Integracja i treść
 
 Fragment content.html zawiera jeden H1 i jeden element main. Wczytać wspólny base.css, a następnie lokalny style.css. Nie wymaga JavaScriptu. Usunięto style i dekoracje WordPressa, skrypty, osadzone media oraz zdjęcia; źródłowe dokumenty zachowano jako odnośniki.
 
-Pełen publiczny wykaz pracowników i zakresy zajęć zachowane. Nie dodano informacji osobowych spoza źródła ani godzin dostępności. Nazwiska dotyczą pracowników, nie uczniów.
+Zachowano 50 pozycji rady pedagogicznej oraz 5 pracowników administracji i 5 pracowników obsługi. Nie dodano nieopublikowanych kontaktów ani godzin dostępności. Funkcje dyrekcji pozostają przy nazwiskach w wykazie; odrębna strona Dyrekcja przedstawia je w kartach.
 
 ## Pliki do integracji
 
