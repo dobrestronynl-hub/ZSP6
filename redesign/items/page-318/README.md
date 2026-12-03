@@ -17,14 +17,38 @@ Jasny układ rozwija zatwierdzony kierunek wizualny: papierowe tło, ciemna ziel
 pomarańcz `#e76415`, czytelna typografia i motto „Atmosfera Rozwój Pasja”.
 
 1. Nagłówek szkoły i oznaczenie, że oglądany jest projekt do akceptacji.
-2. Wyraźny kontakt z sekretariatem: telefon i e-mail.
+2. Telefon i e-mail zasłonięte przyciskami otwierającymi demonstrację pomocy przed kontaktem.
 3. Adres szkoły, odnośnik do wyznaczenia trasy oraz ramka na fotografię wejścia.
 4. Adres do e-Doręczeń i odsyłacze do istniejących informacji szkoły.
 5. Stopka z nazwami szkół w zespole i odnośnikami informacyjnymi.
 
 Linki prowadzą do rzeczywistych, obecnych adresów. Projekt nie udaje działającego
-formularza wysyłającego wiadomości. Wybranie telefonu lub e-maila otwiera właściwą
-aplikację użytkownika; nie wykonywano połączeń ani nie wysyłano wiadomości podczas testów.
+formularza wysyłającego wiadomości. Otwarcie pomocy ani ujawnienie kontaktu nie uruchamia
+telefonu lub poczty. Dopiero osobne wybranie ujawnionego odnośnika otwiera właściwą
+aplikację użytkownika; nie wykonujemy połączeń ani nie wysyłamy wiadomości podczas testów.
+
+## Demonstracja pomocy przed kontaktem
+
+Na prośbę użytkownika z 3 grudnia 2026 telefon i e-mail otwierają okno z lupką,
+wyszukiwaniem i przykładowymi tematami. Można wybrać pytanie i zobaczyć demonstracyjną
+odpowiedź. W każdej chwili dostępne jest ujawnienie kontaktu, bez konieczności szukania
+lub wyboru pytania. Nie jest to blokada kontaktu ani ochrona danych przed pobraniem.
+
+Treści są oznaczone jako demonstracyjne. Lista właściwych pytań i zatwierdzone odpowiedzi
+zostaną dostarczone później. Nie wymyślamy terminów, opłat, godzin ani procedur szkoły.
+Wyszukiwanie działa lokalnie w przeglądarce; nie wysyła zapytań i niczego nie zapisuje.
+
+Docelowo każde pytanie otrzyma słowa kluczowe, krótką zatwierdzoną odpowiedź oraz
+powiązanie z istniejącym WP ID przygotowanej podstrony zawierającej obszerniejsze
+wyjaśnienie. Podpięcie tych treści nastąpi po ich osobnej akceptacji. Demonstracja nie
+wymaga instalowania wtyczki i nie przeszukuje jeszcze automatycznie całej witryny.
+
+Dane demonstracyjne są oddzielone od interfejsu w `assets/contact-help.js`.
+Wpis ma `id`, `title`, `keywords`, `answer` oraz opcjonalne `link` z polami
+`label`, `url`, `wp_id`. `contact.js` odpowiada za wyszukiwanie i okno pomocy.
+Obecne linki prowadzą do istniejących stron szkoły i są tak opisane. Przed produkcją
+zastąpimy próbki zatwierdzonymi odpowiedziami oraz adresami przygotowanych podstron;
+wdrożenie wymaga też usunięcia oznaczeń demo i dostosowania trybu danych.
 
 ## Dane i materiały
 

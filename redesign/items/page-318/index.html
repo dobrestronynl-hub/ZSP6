@@ -8,6 +8,7 @@
   <meta name="description" content="Kontakt z ZSP nr 6 w Tomaszowie Mazowieckim: sekretariat, e-mail, adres szkoły i e-Doręczenia. Projekt do akceptacji.">
   <title>Kontakt — ZSP nr 6 w Tomaszowie Mazowieckim</title>
   <link rel="stylesheet" href="assets/contact.css">
+  <script src="assets/contact-help.js" defer></script>
   <script src="assets/contact.js" defer></script>
 </head>
 <body>
@@ -29,8 +30,8 @@
       <div class="hero-grid">
         <div class="hero-heading"><p class="eyebrow">Zespół Szkół Ponadpodstawowych nr 6</p><h1 id="hero-title">Jesteśmy<br><span>w kontakcie</span></h1><p class="hero-copy">Masz pytanie dotyczące szkoły?<br>Zadzwoń lub napisz do sekretariatu.</p></div>
         <div class="direct-contact">
-          <div class="contact-line"><h2>Sekretariat</h2><a class="phone" href="tel:+48447237719" aria-label="Zadzwoń do sekretariatu: 44 723 77 19">44 723 77 19</a><p>Porozmawiajmy o Twojej sprawie</p></div>
-          <div class="contact-line email-line"><h2>Napisz do nas</h2><a class="email" href="mailto:zsp6tomaszow@wp.pl">zsp6tomaszow@wp.pl</a><p>W temacie wiadomości krótko opisz, czego dotyczy pytanie</p></div>
+          <div class="contact-line"><h2>Sekretariat</h2><a class="phone" href="tel:+48447237719" aria-label="Zadzwoń do sekretariatu: 44 723 77 19" data-contact-fallback="phone">44 723 77 19</a><button class="contact-trigger" type="button" data-contact-open="phone" aria-haspopup="dialog" aria-controls="contact-help-dialog" hidden><span class="masked-value masked-phone" aria-hidden="true">•• ••• •• ••</span><span class="trigger-caption">Pomoc i numer telefonu</span></button><p>Porozmawiajmy o Twojej sprawie</p></div>
+          <div class="contact-line email-line"><h2>Napisz do nas</h2><a class="email" href="mailto:zsp6tomaszow@wp.pl" data-contact-fallback="email">zsp6tomaszow@wp.pl</a><button class="contact-trigger" type="button" data-contact-open="email" aria-haspopup="dialog" aria-controls="contact-help-dialog" hidden><span class="masked-value masked-email" aria-hidden="true">••••••••••@••.••</span><span class="trigger-caption">Pomoc i adres e-mail</span></button><p>W temacie wiadomości krótko opisz, czego dotyczy pytanie</p></div>
         </div>
       </div>
       <div class="hero-bottom"><span>Szkoła otwarta na rozmowę</span><a href="#adres">Adres i dojazd</a></div>
@@ -51,5 +52,16 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><span>ZSP nr 6 · Atmosfera Rozwój Pasja</span><nav aria-label="Informacje o witrynie"><a href="https://zsp6tom.pl/?page_id=226">Deklaracja dostępności</a><a href="https://zsp6tom.pl/?page_id=25858">Informacja administratora</a></nav></div></footer>
+  <dialog class="help-dialog" id="contact-help-dialog" aria-labelledby="help-title" aria-describedby="help-description">
+    <header class="help-header"><div><p class="eyebrow">Pomoc przed kontaktem</p><h2 id="help-title">Może odpowiedź jest tutaj</h2></div><button class="help-close" type="button" data-help-close aria-label="Zamknij okno pomocy">Zamknij <span aria-hidden="true">×</span></button><p id="help-description">Sprawdź temat lub od razu odkryj telefon albo e-mail.</p><p class="demo-notice"><strong>Demonstracja</strong> Przykładowa baza do zatwierdzenia przez szkołę.</p></header>
+    <div class="help-body">
+      <div class="help-search"><label for="help-query">Czego szukasz?</label><div class="search-control"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.4 15.4 5 5" fill="none" stroke="currentColor" stroke-width="1.7"></path></svg><input id="help-query" type="search" placeholder="Np. rekrutacja, dokumenty, dojazd" autocomplete="off" maxlength="120"><button type="button" class="search-clear" data-help-clear hidden>Wyczyść</button></div></div>
+      <section class="help-answer" id="help-answer-panel" data-help-answer hidden aria-labelledby="help-answer-title"><p class="answer-label">Przykładowa odpowiedź</p><h3 id="help-answer-title" tabindex="-1"></h3><p data-help-answer-text></p><a data-help-answer-link hidden></a></section>
+      <p class="help-result-count" data-help-count role="status" aria-live="polite"></p>
+      <ul class="help-questions" data-help-questions aria-label="Przykładowe pytania"></ul>
+      <div class="help-empty" data-help-empty hidden><h3>Nie ma takiego tematu w demonstracji</h3><p>Spróbuj krótszego hasła albo odkryj poniżej telefon lub e-mail. Nie musisz wybierać pytania, aby się skontaktować.</p><button class="empty-clear" type="button" data-help-reset>Pokaż wszystkie pytania</button></div>
+    </div>
+    <footer class="help-footer"><p data-help-contact-intro>Wolisz skontaktować się z sekretariatem?</p><div class="help-contact-options"><div><button class="help-reveal" type="button" data-help-reveal="phone">Pokaż numer</button><a class="help-contact-value" data-help-value="phone" href="tel:+48447237719" hidden><strong>44 723 77 19</strong><span>Zadzwoń do sekretariatu</span></a></div><div><button class="help-reveal" type="button" data-help-reveal="email">Pokaż e-mail</button><a class="help-contact-value" data-help-value="email" href="mailto:zsp6tomaszow@wp.pl" hidden><strong>zsp6tomaszow@wp.pl</strong><span>Napisz wiadomość</span></a></div></div><p class="help-reveal-note" data-help-reveal-note role="status" aria-live="polite">Odkrycie danych nie rozpoczyna połączenia ani nie otwiera poczty.</p></footer>
+  </dialog>
 </body>
 </html>
