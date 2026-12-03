@@ -1,22 +1,7 @@
 # Informacja administratora
 
-- Źródło: https://zsp6tom.pl/?page_id=25858
-- Publiczny REST: https://zsp6tom.pl/?rest_route=/wp/v2/pages/25858
-- Stan materiałów: 3 grudnia 2026; modyfikacja WP: 2025-04-10T08:14:42.
-- Projekt do osobnej akceptacji. Bez publikacji w WordPressie.
+Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #31](https://github.com/dobrestronynl-hub/ZSP6/issues/31).
 
-## Kompozycja
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/page-25858/c5488e547d14d84be603ead49c33907e78ccd22f663a4d94ff6ed125e6d81625/index.html)
 
-Numerowany dokument prawny z zachowaniem kolejności i treści wszystkich klauzul.
-
-## Integracja i treść
-
-Fragment content.html zawiera jeden H1 i jeden element main. Wczytać wspólny base.css, a następnie lokalny style.css. Nie wymaga JavaScriptu. Usunięto style i dekoracje WordPressa, skrypty, osadzone media oraz zdjęcia; źródłowe dokumenty zachowano jako odnośniki.
-
-Zachowano podstawę prawną i10punktów bez merytorycznej zmiany. Brak URL „Ochrona danych osobowych” jawnie odnotowano; nie wymyślono danych IOD. Przed wspólnym wdrożeniem szkoła powinna zweryfikować zgodność oświadczeń z finalnymi usługami zewnętrznymi.
-
-## Pliki do integracji
-
-Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#31](https://github.com/dobrestronynl-hub/ZSP6/issues/31).
-
-Powiązanie z obecną witryną to `page-25858` i slug `informacja-administratora`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
+Identyfikator treści, nawigacji i zasobów: `c5488e547d14d84be603ead49c33907e78ccd22f663a4d94ff6ed125e6d81625`. Rekord WordPressa: `page-25858`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
