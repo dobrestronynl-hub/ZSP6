@@ -1,33 +1,20 @@
-# page-23255 — FRYZJER – TUF
+# page-23255 — Technik usług fryzjerskich
 
-Zgłoszenie: [#29](https://github.com/dobrestronynl-hub/ZSP6/issues/29) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [FRYZJER – TUF](https://zsp6tom.pl/?page_id=23255).
+Osobna oferta profilu kosmetycznego, [zgłoszenie #29](https://github.com/dobrestronynl-hub/ZSP6/issues/29). `content.html` we wspólnym `<main class="z6">`, własny arkusz po `base.css`. Bez JS.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `23255`; typ: `page`; slug: `fryzjer-tuf`.
-- Gałąź robocza: `codex/page-23255`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+Źródło: [obecny opis kierunku](https://zsp6tom.pl/?page_id=23255), `dist/series/sources/page-23255.json`; odczyt 3 grudnia 2026, modyfikacja WP 21 maja 2026. Fakty: 5 lat, profil kosmetyczny, FRK.01/FRK.03, praktyki u lokalnych pracodawców w klasach 3–4, dodatkowa kosmetyka 2 godziny tygodniowo w klasach 1–3, przedmioty i języki. Ostatni nabór 2026/27 jest zakończony według audytu Rekrutacji.
 
-## Brief do uzupełnienia podczas pracy
+Relacje z życia kierunku pozostają pod page-262. Brak nazwisk uczniów, porad zabiegowych i niezatwierdzonych zdjęć. Ramka: praca na główce treningowej, 2400 × 1600 px.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+## Integracja
 
-## Warunki ukończenia
+- Zachować ID 23255, slug `fryzjer-tuf` i adresy. Nie łączyć automatycznie z galerią page-262.
+- Przed zmianą WP zachować pełny opis, zdjęcia, film konkursowy, relacje z praktyk i informacje o bursach w zatwierdzonym archiwum. Link „Pełny opis kierunku…” obecnie kieruje do starego WP; podmienić go na zatwierdzony adres archiwum przed wdrożeniem, bez odsyłania do tej samej nowej strony.
+- Potwierdzić godziny kosmetyki, organizację praktyk i wymagania dla nowego naboru przed publikacją kolejnej oferty. Nie obiecywać uczestnictwa każdego ucznia w praktykach zagranicznych.
+- Test responsywny i akceptacja konkretnej wersji są osobnymi etapami. Nie wykonano żadnych zmian produkcji.
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+## Pliki do integracji
 
-## Uwagi
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#29](https://github.com/dobrestronynl-hub/ZSP6/issues/29).
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- Istnieje także powiązana starsza/nowsza strona kierunku: `page-262`. Zachować oba rekordy do świadomej decyzji o ich rolach; nie scalać i nie usuwać automatycznie.
-
+Powiązanie z obecną witryną to `page-23255` i slug `fryzjer-tuf`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
