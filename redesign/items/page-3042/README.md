@@ -7,7 +7,7 @@
 
 ## Kompozycja
 
-Instrukcje podzielone na osobne sprawy, z kompletnymi dokumentami i tabelą roku szkolnego; wyjątki i starsze zasady oznaczone przy odpowiedniej sekcji.
+Dokumenty źródłowe w pełnych tematycznych sekcjach, harmonogramy i instrukcje. Nawigacja wewnętrzna i tabele przewijane na małym ekranie.
 
 ## Integracja i treść
 
