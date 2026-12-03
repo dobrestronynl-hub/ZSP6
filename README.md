@@ -1,4 +1,46 @@
-# ZSP6 — dwie wizualizacje strony szkoły
+# ZSP6 — projekt nowej strony
+
+[Panel postępu i podglądów](https://dobrestronynl-hub.github.io/ZSP6/projekt/) ·
+[Zadanie całego wydania](https://github.com/dobrestronynl-hub/ZSP6/issues/1) ·
+[Rejestr 43 treści](content/README.md) · [Zasady pracy i akceptacji](docs/WORKFLOW.md)
+
+Przygotowujemy osobno **30 stron i 13 wpisów** istniejącego WordPressa. Każda pozycja
+ma własne zadanie oraz katalog `redesign/items/<key>/`. Projekt otrzyma osobny podgląd
+i akceptację konkretnej wersji; następnie składamy zatwierdzone części na gałęzi
+`codex/redesign`. Publikacja całej witryny nastąpi po wspólnych testach i końcowej zgodzie.
+
+**Stan początkowy: 43 zadania do przygotowania, 0 zatwierdzonych projektów finalnej witryny.**
+Publiczna zapowiedź na [zsp6tom.pl](https://zsp6tom.pl/) działa niezależnie.
+Jej źródła są w `zapowiedz/`, a przejściowy adapter w `wordpress/zsp6-zapowiedz/`.
+Nie skonfigurowano automatycznego wdrażania do WordPressa.
+
+## Praca nad jedną treścią
+
+1. Wybierz zadanie z panelu. Otwórz jego brief i źródłowy adres WordPressa.
+2. Utwórz z `codex/redesign` gałąź `codex/page-ID` lub `codex/post-ID`.
+3. Przygotuj projekt, osobny podgląd i PR do `codex/redesign`.
+4. Zapisz uwagi i rzeczywistą akceptację dokładnego SHA. Dopiero wtedy scal projekt.
+5. Po połączeniu wszystkich pozycji sprawdź całość na kopii WordPressa i przedstaw wydanie do końcowej akceptacji.
+
+GitHub Pages pokazuje publiczne podglądy; nie uruchamia PHP. Wpisy WordPressa obejmują
+zbiorcze działy, a starsze i nowsze strony kierunków pozostają osobne do decyzji redakcyjnej.
+Kopie bazy, dane dostępowe i niepubliczne materiały nie trafiają do repozytorium.
+
+## Narzędzia projektu
+
+```bash
+python scripts/build-project.py   # odświeża panel po zmianie content/inventory.json
+python scripts/check-project.py   # rejestr, statusy, akceptacje i zgodność wygenerowanych plików
+python scripts/build-review.py    # statyczny artefakt dist/review/, bez wdrożenia
+python scripts/package-homepage.py # ZIP obecnej zapowiedzi, bez instalowania
+```
+
+CI sprawdza rejestr i tworzy artefakt do pobrania. Linki do rzeczywistych podglądów
+pojawią się w panelu po przygotowaniu poszczególnych projektów. Akceptacje są ręczne;
+walidacja pól nie potwierdza tożsamości osoby ani treści jej decyzji.
+
+<!-- existing-visualizations -->
+## Zatwierdzone wizualizacje i wcześniejsze demonstracje
 
 Nieoficjalny projekt koncepcyjny dla Zespołu Szkół Ponadpodstawowych nr 6 im. Stanisława Wyspiańskiego w Tomaszowie Mazowieckim. Dwie odrębne kompozycje korzystają z rzeczywistych informacji, oryginalnego logo oraz materiałów opublikowanych przez szkołę.
 

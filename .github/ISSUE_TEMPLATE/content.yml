@@ -1,0 +1,101 @@
+name: Podstrona lub wpis
+description: Jedna pozycja treści — osobny projekt, podgląd, PR i akceptacja.
+title: "[treść] page/post ID — nazwa"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Jedno zadanie dotyczy jednej istniejącej strony lub jednego wpisu WordPressa.
+        Projekty składamy w gałęzi `codex/redesign`; obecna zapowiedź pozostaje na produkcji.
+        Statusy: `content/inventory.json`. Kod pozycji: `redesign/items/page-ID/` albo `redesign/items/post-ID/`.
+        Podgląd GitHub Pages jest publiczny. Nie dodawaj danych dostępowych ani niepublicznych materiałów.
+  - type: dropdown
+    id: content_type
+    attributes:
+      label: Typ treści
+      options:
+        - page — strona
+        - post — wpis
+    validations:
+      required: true
+  - type: input
+    id: wordpress_id
+    attributes:
+      label: Istniejący WordPress ID
+      description: ID istniejącej pozycji, a nie nowy numer projektu.
+      placeholder: "318"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Publiczny adres źródłowy
+      placeholder: "https://zsp6tom.pl/?page_id=318"
+    validations:
+      required: true
+  - type: input
+    id: source_checked_at
+    attributes:
+      label: Data sprawdzenia źródła
+      placeholder: "RRRR-MM-DD"
+    validations:
+      required: true
+  - type: textarea
+    id: brief
+    attributes:
+      label: Cel i zakres projektu
+      description: Dla kogo jest ta pozycja, co ma ułatwiać i jakie treści muszą pozostać?
+      placeholder: |
+        Odbiorcy i główne zadanie:
+        Treści, daty, dokumenty i odsyłacze do zachowania:
+        Potrzebne funkcje:
+    validations:
+      required: true
+  - type: textarea
+    id: materials
+    attributes:
+      label: Materiały i otwarte decyzje
+      description: Wskaż publiczne źródła, brakujące fotografie i pytania do rozstrzygnięcia. Dla zdjęć opisz kadr oraz rozdzielczość.
+      placeholder: |
+        Dostępne materiały:
+        Brakujące zdjęcia / dokumenty:
+        Pytania przed akceptacją:
+  - type: textarea
+    id: delivery
+    attributes:
+      label: Gałąź, podgląd i PR
+      description: Uzupełniane podczas pracy. Baza PR to codex/redesign; eksport podglądu trafia osobno na main, bez innych nieukończonych projektów.
+      value: |
+        Gałąź: codex/page-ID-slug lub codex/post-ID-slug
+        URL podglądu: projekt/podglady/<klucz>/<pełny SHA>/index.html
+        Pełny SHA przedstawiony w podglądzie:
+        PR:
+        Wyniki kontroli / ograniczenia:
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: Aktualizuj wraz z rejestrem treści. Approved wymaga osobnego zapisu zgody; wybór wartości nie jest akceptacją.
+      default: 0
+      options:
+        - todo
+        - in_progress
+        - in_review
+        - changes_requested
+        - approved
+        - integrated
+        - published
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Zapis akceptacji i integracji
+      description: Uzupełnij dopiero po jawnej zgodzie użytkownika na dokładny commit. Nowy commit wymaga nowej akceptacji.
+      placeholder: |
+        Decyzja użytkownika:
+        Osoba, data i godzina ze strefą:
+        Link do komentarza lub zapisu zgody w rozmowie:
+        Zaakceptowany pełny SHA i URL podglądu:
+        SHA scalenia do codex/redesign:
+        Wspólne wydanie produkcyjne / wynik kontroli adresu:
