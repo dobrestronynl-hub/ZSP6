@@ -18,7 +18,7 @@
 | `page-306` | Samorząd uczniowski | [Podstrona](https://zsp6tom.pl/?page_id=306) | Do przygotowania | [#11](https://github.com/dobrestronynl-hub/ZSP6/issues/11) | Jeszcze nieprzygotowany |
 | `page-308` | Patron | [Podstrona](https://zsp6tom.pl/?page_id=308) | Do przygotowania | [#12](https://github.com/dobrestronynl-hub/ZSP6/issues/12) | Jeszcze nieprzygotowany |
 | `page-316` | Psycholog szkolny | [Podstrona](https://zsp6tom.pl/?page_id=316) | Do przygotowania | [#13](https://github.com/dobrestronynl-hub/ZSP6/issues/13) | Jeszcze nieprzygotowany |
-| `page-318` | Kontakt | [Podstrona](https://zsp6tom.pl/?page_id=318) | Do akceptacji | [#14](https://github.com/dobrestronynl-hub/ZSP6/issues/14) | [Podgląd](https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-318/2d825b2a18543e6032e022c5969687ea6526d460/index.html) |
+| `page-318` | Kontakt | [Podstrona](https://zsp6tom.pl/?page_id=318) | Do akceptacji | [#14](https://github.com/dobrestronynl-hub/ZSP6/issues/14) | [Podgląd](https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/page-318/7e83fb9a1cd7dccb6eab2e41c96d7b747bab1420/index.html) |
 | `page-498` | Projekty unijne | [Podstrona](https://zsp6tom.pl/?page_id=498) | Do przygotowania | [#15](https://github.com/dobrestronynl-hub/ZSP6/issues/15) | Jeszcze nieprzygotowany |
 | `page-503` | Srebrna tarcza dla Technikum nr 5 w ZSP nr 6 | [Podstrona](https://zsp6tom.pl/?page_id=503) | Do przygotowania | [#16](https://github.com/dobrestronynl-hub/ZSP6/issues/16) | Jeszcze nieprzygotowany |
 | `page-1749` | FUNDUSZE EUROPEJSKIE | [Podstrona](https://zsp6tom.pl/?page_id=1749) | Do przygotowania | [#17](https://github.com/dobrestronynl-hub/ZSP6/issues/17) | Jeszcze nieprzygotowany |
