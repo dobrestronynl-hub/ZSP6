@@ -1,32 +1,22 @@
-# page-3458 — Wychowawcy
+# Wychowawcy
 
-Zgłoszenie: [#25](https://github.com/dobrestronynl-hub/ZSP6/issues/25) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [Wychowawcy](https://zsp6tom.pl/?page_id=3458).
+- Źródło: https://zsp6tom.pl/?page_id=3458
+- Publiczny REST: https://zsp6tom.pl/?rest_route=/wp/v2/pages/3458
+- Stan materiałów: 3 grudnia 2026; modyfikacja WP: 2026-08-31T17:40:19.
+- Projekt do osobnej akceptacji. Bez publikacji w WordPressie.
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `3458`; typ: `page`; slug: `wychowawcy`.
-- Gałąź robocza: `codex/page-3458`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+## Kompozycja
 
-## Brief do uzupełnienia podczas pracy
+Dwie czytelne tabele z nagłówkami kolumn i oznaczeniem klasy jako nagłówka wiersza.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
+## Integracja i treść
 
-## Warunki ukończenia
+Fragment content.html zawiera jeden H1 i jeden element main. Wczytać wspólny base.css, a następnie lokalny style.css. Nie wymaga JavaScriptu. Usunięto style i dekoracje WordPressa, skrypty, osadzone media oraz zdjęcia; źródłowe dokumenty zachowano jako odnośniki.
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
+Zachowano wszystkie18 wierszy:7LSP i11Technikum; puste wiersze dekoracyjne usunięto. Nie podawano danych uczniów.
 
-## Uwagi
+## Pliki do integracji
 
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
+Treść dla WordPressa znajduje się w pliku `content.html`. Plik `index.html` służy do przeglądu na GitHub Pages. Wersję do wdrożenia wyznacza osobna akceptacja w zadaniu [#25](https://github.com/dobrestronynl-hub/ZSP6/issues/25).
 
+Powiązanie z obecną witryną to `page-3458` i slug `wychowawcy`. Przy integracji motyw ładuje style w kolejności base.css, style.css. Nagłówek, stopka i pasek recenzji podglądu nie należą do treści edytora. Pełne archiwa, dokumenty oraz stare adresy wymagają sprawdzenia na kopii szkoły przed podmianą.
