@@ -43,3 +43,9 @@
 
 .z6 .health-follow{margin-top:42px}.z6 .topic-details{border-top:1px solid #9fa894}.z6 .topic-details details{border-bottom:1px solid #c8ccc1}.z6 .topic-details summary{cursor:pointer;min-height:60px;padding:20px 8px;font-size:1.2rem;font-weight:600;line-height:1.5}.z6 .topic-details details>p{max-width:920px;margin:0;padding:0 8px 26px}.z6 .topic-details details[open] summary{color:#202821;text-decoration:underline;text-decoration-color:#e76415;text-underline-offset:7px}
 .z6,.z6 *,.z6 *::before,.z6 *::after{box-sizing:border-box}.z6 .archive-photo{display:block;padding:0;background:transparent;border:0;min-height:0;aspect-ratio:auto}.z6 .archive-band p:not(.story-meta){color:#f7f5ef}
+
+/* Keep the placeholder's aspect ratio from imposing a 450px minimum width on phones. */
+.z6 .archive-photo{width:100%;max-width:100%;min-width:0}
+.z6 .archive-photo>div{width:100%;max-width:100%;min-width:0}
+.z6 .archive-photo>div>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:680px){.z6 .archive-photo>div{aspect-ratio:auto}}
