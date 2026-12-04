@@ -42,7 +42,7 @@
   if (link) {
     const target = new URL(link.href, location.href);
     if (target.origin === "https://dobrestronynl-hub.github.io" &&
-        /^\/ZSP6\/projekt\/podglady\/(?:page-[1-9]\d*|post-[1-9]\d*|galeria-prac)\/[a-f0-9]{40}\/index\.html$/.test(target.pathname) &&
+/^\/ZSP6\/projekt\/podglady\/(?:page-[1-9]\d*|post-[1-9]\d*|galeria-prac|pedagog-i-psycholog-szkolny)\/[a-f0-9]{40}\/index\.html$/.test(target.pathname) &&
         !target.search && !target.hash) {
       location.replace(target.href);
       return;

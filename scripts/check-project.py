@@ -61,15 +61,17 @@ class EditorialText(HTMLParser):
             self.inspect(value)
 
 
-def check_editorial(data, gallery, rendered):
+def check_editorial(data, gallery, rendered, support=None):
     assert not EditorialText(rendered).problems, "Przeredaguj widoczne etykiety panelu zamiast usuwać znaki z danych"
-    jump = builder.render_jump(data, gallery)
+    jump = builder.render_jump(data, gallery, support)
     assert (ROOT / "projekt/przejdz/index.html").read_text(encoding="utf-8") == jump, "Wygeneruj aktualną listę przejścia do projektów"
     assert not EditorialText(jump).problems, "Lista przejścia zawiera widoczny myślnik lub łącznik"
     assert 'src="../assets/project.js"' in jump and "otworz.js" not in jump
     expected_links = [item["review_url"] for item in data["items"] if item.get("review_url")]
     if gallery is not None:
         expected_links.append(gallery["review_url"])
+    if support is not None:
+        expected_links.append(support["review_url"])
     for link in expected_links:
         assert builder.esc(link) in jump, "Zmieniono adres podglądu w liście przejścia"
     assert jump.count('data-project-key="') == len(expected_links)
@@ -133,7 +135,7 @@ def check_optional_gallery(data, gallery, rendered):
     assert rendered.count(marker) == int(gallery is not None), "Nieprawidłowa liczba dodatkowych projektów"
     if gallery is not None:
         builder.validate_gallery(gallery)
-        extra = builder.gallery_card(gallery)
+        extra = builder.additional_card(builder.GALLERY_KEY, gallery)
         assert extra in rendered and '<article class="item"' not in extra
         assert rendered.index(extra) > rendered.index('class="empty-state"'), "Galeria weszła do filtrowanej listy WP"
         assert gallery["review_url"] in extra and gallery["issue_url"] in extra
@@ -208,12 +210,15 @@ def main():
         assert (ROOT / name).is_file(), f"Brak zasobu: {name}"
     assert (ROOT / "assets/logo.webp").is_file() or (ROOT / "zapowiedz/assets/logo.webp").is_file(), "Brak logo źródłowego"
     gallery = builder.load_gallery()
-    rendered = builder.render(data, gallery)
+    support = builder.load_gallery(ROOT/"content"/(builder.SUPPORT_KEY+".json"), builder.SUPPORT_KEY)
+    rendered = builder.render(data, gallery, support)
+    if support:
+        assert builder.additional_card(builder.SUPPORT_KEY, support) in rendered
     assert (ROOT / "projekt/index.html").read_text(encoding="utf-8") == rendered, "Uruchom scripts/build-project.py: katalog nie odpowiada rejestrowi"
     assert (ROOT / "content/README.md").read_text(encoding="utf-8") == builder.render_register(data), "Wygeneruj aktualny rejestr Markdown"
     assert 'content="noindex,nofollow"' in rendered
     assert rendered.count('<article class="item"') == 43
-    check_editorial(data, gallery, rendered)
+    check_editorial(data, gallery, rendered, support)
     check_optional_gallery(data, gallery, rendered)
     for status in ("approved", "integrated", "published"):
         invalid = copy.deepcopy(data)

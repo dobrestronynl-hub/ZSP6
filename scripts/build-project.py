@@ -26,6 +26,8 @@ KINDS = {"page": "Podstrona", "post": "Wpis"}
 REPO = "https://github.com/dobrestronynl-hub/ZSP6"
 GALLERY_KEY = "galeria-prac"
 GALLERY_ISSUE = REPO + "/issues/89"
+SUPPORT_KEY = "pedagog-i-psycholog-szkolny"
+EXTRA_ISSUES = {GALLERY_KEY: GALLERY_ISSUE, SUPPORT_KEY: REPO + "/issues/91"}
 ACCEPTED_STATUSES = {"approved", "integrated", "published"}
 DISPLAY_TITLES = {
     "Pracownicy szkoły": "Grono pedagogiczne",
@@ -134,7 +136,7 @@ def display_date(value: str) -> str:
     return f"{observed.day} {MONTHS[observed.month - 1]} {observed.year}"
 
 
-def validate_gallery(data: dict) -> None:
+def validate_gallery(data: dict, key=GALLERY_KEY) -> None:
     """The additional project has its own identity and never expands the WP list.
 
     Approval follows the existing exact SHA rule. Checking the metadata cannot
@@ -153,10 +155,10 @@ def validate_gallery(data: dict) -> None:
     if not isinstance(version, str) or not re.fullmatch(r"[a-f0-9]{64}", version):
         raise ValueError("Galeria wymaga pełnej wersji ocenianego widoku")
     review = safe_url(data["review_url"], "review")
-    expected = f"https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/{GALLERY_KEY}/{reviewed}/index.html"
+    expected = f"https://dobrestronynl-hub.github.io/ZSP6/projekt/podglady/{key}/{reviewed}/index.html"
     if review != expected:
         raise ValueError("Podgląd galerii nie odpowiada jej tożsamości i SHA")
-    if safe_url(data["issue_url"], "issue") != GALLERY_ISSUE:
+    if safe_url(data["issue_url"], "issue") != EXTRA_ISSUES[key]:
         raise ValueError("Galeria musi wskazywać jej osobne zadanie GitHub")
     status = data["workflow_status"]
     if status not in STATUSES:
@@ -171,28 +173,38 @@ def validate_gallery(data: dict) -> None:
         raise ValueError("Galeria bez statusu zatwierdzenia nie może zachować aktywnej akceptacji")
 
 
-def load_gallery(path: Path | None = None) -> dict | None:
+def load_gallery(path: Path | None = None, key=GALLERY_KEY) -> dict | None:
     """Old branches without the optional metadata keep their original output."""
     source = GALLERY if path is None else path
     if not source.exists():
         return None
     data = json.loads(source.read_text(encoding="utf-8-sig"))
-    validate_gallery(data)
+    validate_gallery(data, key)
     return data
 
 
 def gallery_card(data: dict) -> str:
-    validate_gallery(data)
+    return additional_section([(GALLERY_KEY, data)])
+
+
+def additional_section(projects) -> str:
+    if not projects:
+        return ""
+    return ('    <section class="catalog wrap additional-projects" id="nowe-projekty" aria-labelledby="additional-projects-title">'
+            '<div class="section-heading"><h2 id="additional-projects-title">Nowe projekty</h2><p>Osobna ocena i akceptacja</p></div>'
+            '<p class="scope-note">Dodatkowe propozycje poza rejestrem 43 treści WordPressa.</p>'
+            + "".join(additional_card(key, data) for key, data in projects) + '</section>\n')
+
+
+def additional_card(key, data):
+    validate_gallery(data, key)
     status = data["workflow_status"]
     issue_number = urlsplit(data["issue_url"]).path.rsplit("/", 1)[-1]
     approval = (f'<p class="approval">Zaakceptowana wersja <code>{esc(data["approved_commit"][:12])}</code></p>'
                 if status in ACCEPTED_STATUSES else '')
     # Do not use .item: the existing filters and their 43 item counter only
     # describe WordPress records. This additional card remains independently visible.
-    return f'''    <section class="catalog wrap additional-projects" id="nowe-projekty" aria-labelledby="additional-projects-title">
-      <div class="section-heading"><h2 id="additional-projects-title">Nowe projekty</h2><p>Osobna ocena i akceptacja</p></div>
-      <p class="scope-note">Dodatkowe propozycje poza rejestrem 43 treści WordPressa.</p>
-      <article class="additional-project" id="galeria-prac" data-extra-project="galeria-prac" data-status="{esc(status)}">
+    return f'''      <article class="additional-project" id="{key}" data-extra-project="{key}" data-status="{esc(status)}">
         <div class="additional-project-copy">
           <div class="item-meta"><span>Nowy projekt bez ID WordPressa</span><span class="status status-{esc(status)}">{esc(STATUSES[status])}</span></div>
           <h3>{esc(data['title'])}</h3>
@@ -205,7 +217,6 @@ def gallery_card(data: dict) -> str:
           <p class="approval">Commit podglądu <code>{esc(data['reviewed_commit'][:12])}</code></p>{approval}
         </div>
       </article>
-    </section>
 '''
 
 
@@ -242,7 +253,7 @@ def card(item: dict) -> str:
 </article>'''
 
 
-def render(data: dict, gallery: dict | None = None) -> str:
+def render(data: dict, gallery: dict | None = None, support: dict | None = None) -> str:
     validate(data)
     items = sorted(data["items"], key=lambda item: (item["type"] != "page", display_title(item["title"]).casefold(), item["wp_id"]))
     approved = sum(item["workflow_status"] in {"approved", "integrated", "published"} for item in items)
@@ -293,10 +304,11 @@ def render(data: dict, gallery: dict | None = None) -> str:
 </body>
 </html>
 '''
-    if gallery is not None:
+    projects = [(key, item) for key, item in ((GALLERY_KEY, gallery), (SUPPORT_KEY, support)) if item is not None]
+    if projects:
         page = page.replace('</head>', GALLERY_CSS + '</head>', 1)
         page = page.replace('    <section class="process">',
-                            gallery_card(gallery) + '    <section class="process">', 1)
+                            additional_section(projects) + '    <section class="process">', 1)
     return page
 
 
@@ -318,7 +330,7 @@ def render_register(data: dict) -> str:
     ) + '\n'.join(rows) + '\n'
 
 
-def render_jump(data: dict, gallery: dict | None = None) -> str:
+def render_jump(data: dict, gallery: dict | None = None, support: dict | None = None) -> str:
     """Keep the old ID based entrance usable with the same friendly labels."""
     validate(data)
     rows = []
@@ -331,11 +343,13 @@ def render_jump(data: dict, gallery: dict | None = None) -> str:
         else:
             rows.append(f'<li>{title} <span class="muted">Projekt jest w przygotowaniu</span></li>')
     extra = ''
-    if gallery is not None:
-        validate_gallery(gallery)
-        extra = ('<section aria-labelledby="jump-gallery-title"><h2 id="jump-gallery-title">Nowe projekty</h2>'
-                 '<ul><li><a id="galeria-prac" data-project-key="galeria-prac" href="'
-                 + esc(gallery["review_url"]) + '">' + esc(gallery["title"]) + '</a></li></ul></section>')
+    links = []
+    for key, project in ((GALLERY_KEY, gallery), (SUPPORT_KEY, support)):
+        if project is not None:
+            validate_gallery(project, key)
+            links.append(f'<li><a id="{key}" data-project-key="{key}" href="{esc(project["review_url"])}">{esc(project["title"])}</a></li>')
+    if links:
+        extra = '<section><h2>Nowe projekty</h2><ul>' + ''.join(links) + '</ul></section>'
     return ('<!doctype html><html lang="pl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../assets/project.css">'
@@ -348,14 +362,14 @@ def render_jump(data: dict, gallery: dict | None = None) -> str:
 def build() -> None:
     data = json.loads(INVENTORY.read_text(encoding="utf-8-sig"))
     gallery = load_gallery()
-    page, register = render(data, gallery), render_register(data)
+    support = load_gallery(ROOT/"content"/(SUPPORT_KEY+".json"), SUPPORT_KEY)
+    page, register = render(data, gallery, support), render_register(data)
     (ROOT / "projekt").mkdir(exist_ok=True)
     (ROOT / "projekt" / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (ROOT / "content" / "README.md").write_text(register, encoding="utf-8", newline="\n")
     (ROOT / "projekt" / "przejdz").mkdir(exist_ok=True)
-    (ROOT / "projekt" / "przejdz" / "index.html").write_text(render_jump(data, gallery), encoding="utf-8", newline="\n")
-    extra = "; one additional gallery project" if gallery is not None else ""
-    print(f"Prepared project catalog and content register: 30 pages + 13 posts{extra}; no deployment.")
+    (ROOT / "projekt" / "przejdz" / "index.html").write_text(render_jump(data, gallery, support), encoding="utf-8", newline="\n")
+    print(f"Prepared 43 WordPress records and {sum(p is not None for p in (gallery, support))} additional projects for review.")
 
 
 if __name__ == "__main__":

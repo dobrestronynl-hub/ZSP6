@@ -72,6 +72,10 @@ def check(root, site):
     gallery_record = root/"content/galeria-prac.json"
     if gallery_record.is_file():
         items[gallery_key] = json.loads(gallery_record.read_text(encoding="utf-8"))
+    support_key = "pedagog-i-psycholog-szkolny"
+    support_file = root/"content"/(support_key+".json")
+    if support_file.is_file():
+        items[support_key] = json.loads(support_file.read_text(encoding="utf-8"))
     pages={}
     by_key={}
     for path in site.rglob("index.html"):
@@ -93,7 +97,7 @@ def check(root, site):
         assert snapshot.read_bytes()==markup==(root/alias.removeprefix("/ZSP6/")).read_bytes(),key
         urls={a["href"] for a in doc.links}
         bulletin = "https://zsp6tomaszow.bip.wikom.pl/"
-        has_bulletin = key == gallery_key or item.get("official_navigation") is True
+        has_bulletin = key in {gallery_key, support_key} or item.get("official_navigation") is True
         assert doc.header_links.count(bulletin)==int(has_bulletin) and doc.footer_links.count(bulletin)==int(has_bulletin),key
         assert any("/gov-emblem-" in src for src in doc.assets) == (has_bulletin and key=="page-13211"),key
         assert item["issue_url"] in urls and alias in urls,key

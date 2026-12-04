@@ -124,8 +124,9 @@ def _wp_link(value, base, items, routes):
     target = None
     if parsed.path.startswith(PREFIX):
         path = parsed.path.removesuffix("index.html")
-        if path == PREFIX + "galerie/" and not parsed.query and not parsed.fragment:
-            return "/galerie/"
+        for extra in ("galerie/", "pedagog-i-psycholog-szkolny/"):
+            if path == PREFIX + extra and not parsed.query and not parsed.fragment:
+                return "/" + extra
         lookup = {PREFIX + route.lstrip("/"): key for key, route in routes.items()}
         target = lookup.get(path if path.endswith("/") else path + "/")
         if not target:

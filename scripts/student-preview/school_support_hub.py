@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 from school_icons import icon
 from support_content import _Tree
+from support_schedule import KEY as SCHEDULE_KEY
 
 
 HUB_KEY = "page-3042"
@@ -62,7 +63,8 @@ def _hub(url_for):
         f'<p class="school-support-kicker">{icon("community")} Wsparcie w szkole</p>'
         f'<h2 id="school-support-title">{HUB_TITLE}</h2>'
         '<p>Potrzebujesz rozmowy lub wsparcia? Tutaj znajdziesz obie strony '
-        'oraz odsyłacze do godzin pracy w szkole.</p></header>'
+        'oraz odsyłacze do godzin pracy w szkole.</p>'
+        f'<a href="{_url(url_for, SCHEDULE_KEY)}">Godziny obu specjalistów</a></header>'
         '<div class="school-support-cards">' + ''.join(cards) + '</div>'
         '<p class="school-support-contact">W sprawach organizacyjnych: '
         f'<a href="{_url(url_for, "page-318")}">Kontakt ze szkołą</a>.</p></section>'
@@ -74,8 +76,8 @@ def _parents(url_for):
         '<aside class="wrap school-support-parent" data-support-hub="parents" '
         'aria-label="Wsparcie w szkole">'
         '<p><strong>Wsparcie dla ucznia</strong> Informacje o pedagogu i psychologu '
-        'oraz odsyłacze do godzin ich pracy znajdziesz we wspólnej sekcji.</p>'
-        f'<a href="{_url(url_for, HUB_KEY, HUB_ANCHOR)}">{HUB_TITLE}</a></aside>'
+        'oraz godziny ich pracy znajdziesz na wspólnej stronie.</p>'
+        f'<a href="{_url(url_for, SCHEDULE_KEY)}">{HUB_TITLE}</a></aside>'
     )
 
 

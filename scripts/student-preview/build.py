@@ -15,6 +15,7 @@ from school_shortcuts import CSS as SHORTCUTS_CSS, JS as SHORTCUTS_JS, SOCIAL_MA
 from school_help import CSS as HELP_CSS, JS as HELP_JS, add_help
 from school_staff import CSS as STAFF_CSS, add_staff
 from school_support_hub import CSS as SUPPORT_HUB_CSS, add_support_hub
+from support_schedule import KEY as SUPPORT, TITLE as SUPPORT_TITLE, CSS as SCHEDULE_CSS, render as render_schedule
 from search_topics import search_items
 from polish_copy import clean_html
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
@@ -213,6 +214,10 @@ def build(root, output, only=None, prepare_review=False):
     if gallery_file.is_file():
         routes[GALLERY] = "galerie"
         items[GALLERY] = json.loads(gallery_file.read_text(encoding="utf-8"))
+    support_file = root / "content" / (SUPPORT + ".json")
+    if support_file.is_file():
+        routes[SUPPORT] = SUPPORT
+        items[SUPPORT] = json.loads(support_file.read_text(encoding="utf-8"))
     assets = output/"assets"
     shared = {"logo.webp": pinned_asset(assets,"logo.webp",(root/"assets/logo.webp").read_bytes())}
     for name in ("navigation.css", "navigation.js", "school_accents.css"):
@@ -236,7 +241,7 @@ def build(root, output, only=None, prepare_review=False):
         if only and key not in only:
             continue
         folder = routes[key]
-        if key != GALLERY and not prepare_review and item.get("official_navigation") is not True and item.get("review_version"):
+        if key not in {GALLERY, SUPPORT} and not prepare_review and item.get("official_navigation") is not True and item.get("review_version"):
             # A staged rollout keeps any item awaiting editorial permission at its
             # last reviewed HTML. Validate the frozen bytes before restoring it.
             previous = root / "projekt" / "podglady" / key / item["reviewed_commit"] / "index.html"
@@ -255,6 +260,10 @@ def build(root, output, only=None, prepare_review=False):
             html = ('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                     '<meta name="robots" content="noindex,nofollow"><title>Galeria prac uczniów | ZSP nr 6</title></head>'
                     + render_gallery(url_for))
+        elif key == SUPPORT:
+            html = ('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                    f'<meta name="robots" content="noindex,nofollow"><title>{SUPPORT_TITLE} | ZSP nr 6</title></head>'
+                    + render_schedule(root, items, url_for))
         else:
             sha = item.get("design_source_commit") or item["reviewed_commit"]
             if not re.fullmatch(r"[a-f0-9]{40}",sha or ""):
@@ -339,6 +348,9 @@ def build(root, output, only=None, prepare_review=False):
             content = render_news(content, url_for, gallery_url=url_for(GALLERY) if GALLERY in routes else None)
             news_sheet = pinned_asset(assets, "survey-news.css", NEWS_CSS.encode("utf-8"))
             survey_resources = f'<link rel="stylesheet" href="{asset_url(news_sheet)}">'
+        elif key == SUPPORT:
+            sheet = pinned_asset(assets, "dyzury.css", SCHEDULE_CSS.encode("utf-8"))
+            survey_resources = f'<link rel="stylesheet" href="{asset_url(sheet)}">'
         elif key == GALLERY:
             sheet = pinned_asset(assets, "student-gallery.css", GALLERY_CSS.encode("utf-8"))
             survey_resources = f'<link rel="stylesheet" href="{asset_url(sheet)}">'
@@ -363,7 +375,7 @@ def build(root, output, only=None, prepare_review=False):
             survey_resources += f'\n<script defer src="{asset_url(map_script)}"></script>'
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
-                             tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k != GALLERY})) if is_home else "",
+                             tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k not in {GALLERY, SUPPORT}})) if is_home else "",
                              coat_of_arms=emblem(asset_url("gov-emblem.png")) if is_home else "",
                              bulletin=bip_link(bulletin_url))
         review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"

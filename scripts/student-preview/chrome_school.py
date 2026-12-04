@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from school_help import FAQ_ANCHOR
 from school_shortcuts import SOCIAL_PROFILES, social_mark
-from school_support_hub import HUB_ANCHOR, HUB_KEY, HUB_TITLE
+from support_schedule import KEY as SUPPORT, TITLE as HUB_TITLE
 
 URLFor = Callable[[str], str]
 
@@ -125,7 +125,7 @@ def _link(destination: str, current: str, url_for: URLFor, label: str | None = N
 
 
 def _check_key(key: str) -> None:
-    if key not in TITLES and key != "galeria-prac":
+    if key not in TITLES and key not in {"galeria-prac", SUPPORT}:
         raise ValueError(f"Unknown school page key: {key!r}")
 
 
@@ -147,7 +147,7 @@ def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coa
     _check_key(key)
     groups = []
     for group_id, label, sections in MENU_GROUPS:
-        is_current = any(key in keys for _, keys in sections)
+        is_current = any(key in keys for _, keys in sections) or (key == SUPPORT and group_id == "uczen")
         group_class = "school-menu-group is-current-group" if is_current else "school-menu-group"
         current_hint = '<span class="school-sr-only"> — bieżący dział</span>' if is_current else ""
         panels = []
@@ -155,8 +155,7 @@ def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coa
             label_id = f"school-menu-{group_id}-{index}"
             links = "".join(f"<li>{_link(destination, key, url_for)}</li>" for destination in destinations)
             if group_id == "uczen" and section_label == "Wsparcie":
-                hub = _relative_href(url_for(HUB_KEY) + "#" + HUB_ANCHOR)
-                links = f'<li><a href="{hub}">{escape(HUB_TITLE)}</a></li>' + links
+                links = f'<li>{_link(SUPPORT, key, url_for, HUB_TITLE)}</li>' + links
             panels.append(
                 f'<div class="school-menu-column" role="group" aria-labelledby="{label_id}">'
                 f'<p class="school-menu-label" id="{label_id}">{escape(section_label)}</p>'
