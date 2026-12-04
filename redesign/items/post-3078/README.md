@@ -1,33 +1,12 @@
-# post-3078 — Narodowy Program Rozwoju Czytelnictwa
+# Narodowy Program Rozwoju Czytelnictwa
 
-Zgłoszenie: [#42](https://github.com/dobrestronynl-hub/ZSP6/issues/42) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [Narodowy Program Rozwoju Czytelnictwa](https://zsp6tom.pl/?p=3078).
+Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #42](https://github.com/dobrestronynl-hub/ZSP6/issues/42).
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `3078`; typ: `post`; slug: `narodowy-program-rozwoju-czytelnictwa`.
-- Gałąź robocza: `codex/post-3078`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/post-3078/6d6a0f2877fda3983c835909d79c2ea190dd1f52245c56198f24242d07281284/index.html)
 
-## Brief do uzupełnienia podczas pracy
+Identyfikator treści, nawigacji i zasobów: `6d6a0f2877fda3983c835909d79c2ea190dd1f52245c56198f24242d07281284`. Rekord WordPressa: `post-3078`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
 
-## Warunki ukończenia
+## Zakres sprawdzenia tej wersji
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
-
-## Uwagi
-
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- To zbiorczy dział treści zapisany jako wpis WordPressa. Najpierw zbadać sposób redagowania i archiwum; nie przekształcać automatycznie w pojedynczy news ani nie dzielić bez decyzji.
-
+Sprawdzono rzeczywisty HTML archiwum biblioteki od nagłówka do stopki, tekst, podpisy i odsyłacze. Siedem kart opisuje zakup 1035 woluminów. Finansowanie wyniosło 12 000 zł plus 3 000 zł, a koszt zakupu 15 034,17 zł. Treść dotyczy programu i biblioteki. Nie ma imion i nazwisk uczniów lub pracowników, prywatnych kontaktów ani zdjęć osób. Odnośnik do zewnętrznego archiwum wskazuje wyłącznie publiczny wpis szkoły. Sprawdzona wersja dokumentu 6d6a0f2877fda3983c835909d79c2ea190dd1f52245c56198f24242d07281284.
