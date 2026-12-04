@@ -1,0 +1,17 @@
+
+body:has(.support-week){margin:0;color:#183d35;background:#f7f5ef;font-family:Arial,Helvetica,sans-serif}
+.support-week{padding:clamp(1.25rem,3vw,2.7rem) 0 3rem}
+.support-week .school-wrap{max-width:62rem}
+.support-week h1{margin:0 0 .65rem;font:400 clamp(1.8rem,4vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.025em}
+.support-week table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;background:#fff;font-size:clamp(.875rem,2vw,1.08rem)}
+.support-week caption{text-align:left;padding:.3rem 0 1.1rem;background:#f7f5ef;font-weight:600}
+.support-week th,.support-week td{padding:.75rem 1rem;border-bottom:1px solid #d5ddd8;vertical-align:top}
+.support-week thead{color:#fff;background:#183d35;border-top:4px solid #e76415}
+.support-week thead th:first-child{width:25%}
+.support-week tbody tr:nth-child(even){background:#f0f3ed}
+.support-week td span{display:block;line-height:1.55;font-variant-numeric:tabular-nums}
+.support-week p{line-height:1.5}
+.support-week nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.support-week nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:bold;text-underline-offset:.2em}
+.support-week a:focus-visible{outline:3px solid #e76415;outline-offset:3px}
+@media(max-width:36rem){.support-week .school-wrap{width:calc(100% - 1.5rem)}.support-week th,.support-week td{padding:.55rem .32rem}.support-week thead th:first-child{width:26%}.support-week td span{line-height:1.38}.support-week td span+span{margin-top:.25rem}}
