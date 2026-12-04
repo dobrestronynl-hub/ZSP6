@@ -1,0 +1,7 @@
+
+.home-bip-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:112px; min-height:48px; padding:6px 8px; border:1px solid #c5ccbf; background:#fff; box-sizing:border-box; }
+.home-bip-link img { display:block; width:96px; max-width:100%; height:auto; max-height:44px; object-fit:contain; }
+.home-bip-link:focus-visible { outline:3px solid #e76415; outline-offset:4px; }
+.school-brand-row { flex-wrap:wrap; }
+.school-footer-quick .home-bip-link { margin-top:.7rem; }
+@media(max-width:52rem) { .school-brand-row .home-bip-link { width:92px; min-height:44px; padding:5px 7px; } .school-brand-row .home-bip-link img { width:76px; } }
