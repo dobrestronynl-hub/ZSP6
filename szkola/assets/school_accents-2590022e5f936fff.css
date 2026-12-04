@@ -1,0 +1,51 @@
+/* School orange is an accent and a background for dark, readable type. */
+:root { --zsp-orange: #e76415; --zsp-orange-paper: #fff0e4; --zsp-ink: #202821; }
+.school-icon { display: inline-block; flex: none; width: 1.45rem; height: 1.45rem; vertical-align: middle; color: inherit; }
+.school-icon-detail { stroke: var(--zsp-orange); }
+.school-navigation .school-nav-contact > a { background: var(--zsp-orange); color: var(--zsp-ink); border-radius: .3rem; padding-inline: 1.15rem; }
+.school-navigation .school-menu-group[open] > summary { background: var(--zsp-orange-paper); color: var(--zsp-ink); }
+.school-navigation .school-menu-group > summary:hover, .school-nav-direct > a:hover,
+.school-footer .school-funding a:hover, .school-footer .school-footer-quick a:hover { text-decoration: none; }
+.school-menu-column li a:hover, .school-menu-column li a:focus-visible { background: var(--zsp-orange-paper); color: var(--zsp-ink); text-decoration: none; }
+.school-footer .school-funding h2 { display: flex; align-items: center; gap: .65rem; }
+.school-footer .school-funding h2::before { content: ""; width: .43rem; height: 1.18em; border-radius: .15rem; background: var(--zsp-orange); }
+.school-footer .school-funding a:hover { border-color: var(--zsp-orange); background: #fff8f2; }
+.school-footer .school-footer-quick a, .school-footer .school-review a { text-decoration: none; }
+.school-footer .school-footer-quick a:hover, .school-footer .school-review a:hover { color: #ffb078; }
+.school-footer .school-review a { border: 1px solid #728271; border-radius: .3rem; padding-inline: .75rem; }
+.school-footer .school-review nav { gap: .5rem; }
+.school-footer .school-footer-quick a:focus-visible, .school-footer .school-review a:focus-visible { outline: 3px solid #ffb078; }
+.z6 .survey-quick-links a { gap: .5rem; justify-content: flex-start; background: #fff8f1; border-color: #e4c4ae; }
+.z6 .survey-quick-links a:hover { background: #ffdfc5; text-decoration: none; }
+.z6 .survey-home-agenda { border-top-width: 6px; }
+.z6 .survey-services li, .z6 .survey-services li:nth-child(n) { border-top-color: var(--zsp-orange); }
+.z6 .survey-services li { display: flex; align-items: center; gap: .45rem; }
+.z6 .survey-services a { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; text-decoration: none; color: #722e08; }
+.z6 .survey-services a:hover { text-decoration: underline; }
+.z6 .survey-services .school-icon { width: 1.2rem; height: 1.2rem; }
+.z6 .survey-all-dates, .z6 .survey-agenda .survey-event-download { text-decoration: none; }
+.z6 .survey-all-dates:hover, .z6 .survey-agenda .survey-event-download:hover { text-decoration: underline; }
+.z6 .home-actions a:first-child, .school-recruitment .hero-actions .button:not(.button-outline) { background: var(--zsp-orange); border-color: var(--zsp-orange); color: var(--zsp-ink); text-decoration: none; }
+.z6 .home-actions a:first-child:hover, .school-recruitment .hero-actions .button:not(.button-outline):hover { background: #ffab6e; }
+.school-header a:focus-visible, body main a:focus-visible { outline: 3px solid #925018; outline-offset: 3px; }
+@media (max-width: 52rem) {
+  .school-navigation .school-nav-contact > a { margin-top: .35rem; }
+}
+@media (max-width: 35rem) {
+  .z6 .survey-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .7rem; }
+  .z6 .survey-services li { flex-direction: row; align-items: center; padding-top: .45rem; }
+  .z6 .survey-services li[data-service="journal"] { grid-column: 1 / -1; grid-row: 1; padding: 0; border-top: 0; }
+  .z6 .survey-services li[data-service="journal"] a { width: 100%; padding: .5rem .85rem; border-radius: .3rem; background: var(--zsp-orange); color: var(--zsp-ink); }
+  .z6 .survey-services li[data-service="journal"] .school-icon-detail { stroke: currentColor; }
+  .z6 .survey-services strong { overflow-wrap: normal; word-break: normal; }
+  .z6 .survey-quick-links a > span { flex: 0 1 auto; }
+  .z6 .survey-quick-links a { flex-wrap: wrap; }
+  .z6 .survey-quick-links .school-icon { width: 1.1rem; height: 1.1rem; }
+  .z6 .survey-quick-links a > span:last-child { display: inline; }
+}
+html[data-home-contrast="high"] .school-icon-detail { stroke: currentColor!important; }
+@media (forced-colors: active) {
+  .school-icon-detail { stroke: currentColor; }
+  .school-navigation .school-nav-contact > a, .school-footer .school-review a { border: 1px solid ButtonText; }
+}
+
