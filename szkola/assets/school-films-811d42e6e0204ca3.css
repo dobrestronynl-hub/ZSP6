@@ -1,0 +1,37 @@
+
+main .school-films { padding: clamp(32px, 5vw, 64px) 0; border-top: 1px solid #aeb8a4; background: #f7f5ef; color: #202821; }
+main .school-films-wrap { width: min(76rem, calc(100% - clamp(2rem, 8vw, 8rem))); margin-inline: auto; }
+main .school-films-heading { margin-bottom: 24px; }
+main .school-films-heading h2 { margin: 0 0 12px; font-family: Georgia, serif; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.15; }
+main .school-films-heading p { max-width: 62ch; margin: 0; font-size: 1rem; line-height: 1.65; }
+main .school-film { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 50px); align-items: center; padding: 24px 0; border-top: 2px solid #202821; }
+main .school-film > * { min-width: 0; }
+main .school-film-media { position: relative; width: 100%; max-width: 100%; min-width: 0; aspect-ratio: 16 / 9; min-height: 200px; overflow: hidden; background: #202821; }
+main .school-film-poster { display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; border: 0; }
+main .school-film-load { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 0; border: 0; border-radius: 0; padding: 16px; background: rgb(0 0 0 / .32); color: #fff; font: 600 1rem/1.5 Arial, sans-serif; text-transform: none; cursor: pointer; }
+main .school-film-load svg { width: 58px; height: 58px; padding: 13px; border-radius: 50%; background: #e76415; color: #172019; box-sizing: border-box; }
+main .school-film-load span { padding: 7px 12px; background: #202821; }
+main .school-film-load:hover { background: rgb(0 0 0 / .45); color: #fff; }
+main .school-film-load:focus-visible { outline: 4px solid #fff; outline-offset: -7px; }
+main .school-film-player, main .school-film-player iframe { width: 100%; height: 100%; margin: 0; padding: 0; border: 0; }
+main .school-film-player iframe { display: block; }
+main .school-film-kicker { margin: 0 0 10px; font-size: .875rem; line-height: 1.5; font-weight: 700; }
+main .school-film h3 { margin: 0 0 14px; font: 400 clamp(1.6rem, 2.5vw, 2.35rem)/1.2 Georgia, serif; overflow-wrap: anywhere; }
+main .school-film-description { margin: 0 0 14px; font-size: 1rem; line-height: 1.65; }
+main .school-film-meta { display: flex; flex-wrap: wrap; gap: 3px 20px; margin: 0 0 12px; color: #485241; font-size: .875rem; line-height: 1.6; }
+main .school-film-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+main .school-film-external { display: inline-flex; align-items: center; min-height: 44px; color: #202821; font: 600 .9375rem/1.5 Arial, sans-serif; text-decoration: underline; text-underline-offset: .23em; }
+main .school-film-close { min-height: 44px; margin: 0; border: 1px solid #485241; border-radius: 0; padding: 8px 12px; background: #f7f5ef; color: #202821; font: 400 .9375rem/1.5 Arial, sans-serif; text-transform: none; cursor: pointer; }
+main .school-film-close:hover { background: #e9ede3; color: #202821; }
+main .school-film-external:focus-visible, main .school-film-close:focus-visible { outline: 3px solid #202821; outline-offset: 3px; }
+main .school-film-status { margin: 8px 0 0; font-size: .875rem; line-height: 1.6; }
+main .school-film-status:empty { margin: 0; }
+main .school-films-privacy { max-width: 80ch; margin: 15px 0 0; font-size: .875rem; line-height: 1.6; color: #485241; }
+main .school-film-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+main .school-films [hidden] { display: none !important; }
+@media (max-width: 48rem) {
+ main .school-film { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+ main .school-film h3 { font-size: clamp(1.7rem, 6vw, 2.2rem); }
+ main .school-films-heading { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { main .school-films * { scroll-behavior: auto; } }
