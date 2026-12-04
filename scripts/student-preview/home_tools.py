@@ -55,7 +55,7 @@ def toolbar(url_for, items, *, sitemap_url="#school-sitemap", administrator_url=
     results = []
     for anchor, label, words in topics:
         target = _url(url_for("page-3042") + "#" + anchor)
-        detail = "<small>Adresy usług czekają na potwierdzenie szkoły</small>" if anchor == "student-daily" else "<small>Dla uczniów</small>"
+        detail = "<small>Dziennik jest dostępny. Plan lekcji i zastępstwa czekają na potwierdzenie szkoły.</small>" if anchor == "student-daily" else "<small>Dla uczniów</small>"
         results.append('<li hidden data-home-topic data-home-search-text="' + escape(label + " " + words, quote=True)
                        + '"><a href="' + target + '"><span>' + escape(label) + '</span>' + detail + '</a></li>')
     for item in entries:
