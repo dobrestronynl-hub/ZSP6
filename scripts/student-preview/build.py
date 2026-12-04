@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from chrome_school import FUNDING, footer, funding_links, header
 from career_paths import CSS as CAREER_CSS, add_career_paths
 from school_films import FILM_POSTERS, FILMS_CSS, FILMS_JS, PAGE_FILMS, add_school_films
-from school_shortcuts import CSS as SHORTCUTS_CSS, JS as SHORTCUTS_JS, render_shortcuts
+from school_shortcuts import CSS as SHORTCUTS_CSS, JS as SHORTCUTS_JS, SOCIAL_MARK_DIR, SOCIAL_MARKS, render_shortcuts
 from search_topics import search_items
 from polish_copy import clean_html
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
@@ -219,6 +219,8 @@ def build(root, output, only=None, prepare_review=False):
     for name, source in (("bulletin.css", BIP_CSS), ("display-settings.css", PREFERENCE_CSS),
                          ("display-settings.js", PREFERENCE_JS), ("home-tools.css", HOME_CSS), ("home-tools.js", HOME_JS)):
         shared[name] = pinned_asset(assets, name, source.encode("utf-8"))
+    for name in SOCIAL_MARKS.values():
+        shared["social-" + name] = pinned_asset(assets, "social-" + name, (SOCIAL_MARK_DIR / name).read_bytes())
     for name, file in FILM_POSTERS.items():
         shared[name] = pinned_asset(assets, name, file.read_bytes())
     for name, data in (("quick-links.css", SHORTCUTS_CSS), ("quick-links.js", SHORTCUTS_JS),
@@ -375,7 +377,7 @@ def build(root, output, only=None, prepare_review=False):
 {chrome_head}
 {content}
 {chrome_foot}
-{render_shortcuts(url_for)}
+{render_shortcuts(url_for, asset_url)}
 </body></html>
 '''
         page = clean_html(page, key)

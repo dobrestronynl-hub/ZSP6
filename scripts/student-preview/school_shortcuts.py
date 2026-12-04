@@ -1,6 +1,6 @@
 """Shared, opt-in quick links. No embedded services, tracking or persistence.
 
-API: render_shortcuts(url_for), CSS, JS, JOURNAL_URL. Load the two assets once
+API: render_shortcuts(url_for, asset_url=None), CSS, JS, JOURNAL_URL. Load the two assets once
 after the shared navigation assets and render the fragment once outside main.
 The disclosure works without JavaScript; JS adds Escape and outside dismissal.
 
@@ -33,11 +33,22 @@ script, request, prefetch, cookie or storage call is added by this module.
 """
 
 from html import escape
+from pathlib import Path
 from urllib.parse import urlsplit
 
 
 JOURNAL_URL = "https://uonetplus.vulcan.net.pl/powiattomaszowski"
 VERIFIED_DATE = "2026-12-04"
+# Facebook and Instagram use the school's original media files. TikTok and
+# YouTube use their official digital icon kits (TikTok developer design
+# guidelines and brand.youtube/youtube-icon). PNGs retain their color and ratio.
+SOCIAL_MARKS = {
+    "facebook": "facebook.png",
+    "instagram": "instagram.png",
+    "tiktok": "tiktok-color.png",
+    "youtube": "youtube-color.png",
+}
+SOCIAL_MARK_DIR = Path(__file__).resolve().with_name("social-marks")
 FACEBOOK_URL = "https://www.facebook.com/zsp6tom"
 INSTAGRAM_URL = "https://www.instagram.com/zsp6tm/"
 TIKTOK_URL = "https://www.tiktok.com/@zsp6tm_wyspianski"
@@ -57,13 +68,20 @@ def _href(value):
     return escape(value, quote=True)
 
 
-def render_shortcuts(url_for):
+def render_shortcuts(url_for, asset_url=None):
     """Return one closed, keyboard-operable disclosure with confirmed links."""
     from school_icons import icon
 
     def link(key, label, href, symbol, hint):
+        if key in SOCIAL_MARKS:
+            name = SOCIAL_MARKS[key]
+            src = asset_url("social-" + name) if asset_url else "/ZSP6/scripts/student-preview/social-marks/" + name
+            graphic = (f'<img class="school-social-mark" src="{_href(src)}" width="24" height="24" '
+                       'alt="" aria-hidden="true" loading="lazy" decoding="async">')
+        else:
+            graphic = icon(symbol)
         return (f'<li><a data-school-shortcut="{key}" href="{_href(href)}">'
-                f'{icon(symbol)}<span><strong>{escape(label)}</strong>'
+                f'{graphic}<span><strong>{escape(label)}</strong>'
                 f'<small>{escape(hint)}</small></span></a></li>')
 
     def pending(key, label, symbol):
@@ -80,10 +98,10 @@ def render_shortcuts(url_for):
         pending("changes", "Zastępstwa", "changes"),
     )
     media = (
-        link("facebook", "Facebook", FACEBOOK_URL, "community", "Profil szkoły"),
-        link("tiktok", "TikTok", TIKTOK_URL, "film", "Profil szkoły"),
-        link("instagram", "Instagram", INSTAGRAM_URL, "camera", "Profil szkoły"),
-        link("youtube", "YouTube", YOUTUBE_URL, "play", "Kanał szkoły"),
+        link("facebook", "Facebook", FACEBOOK_URL, None, "Profil szkoły"),
+        link("tiktok", "TikTok", TIKTOK_URL, None, "Profil szkoły"),
+        link("instagram", "Instagram", INSTAGRAM_URL, None, "Profil szkoły"),
+        link("youtube", "YouTube", YOUTUBE_URL, None, "Kanał szkoły"),
     )
     projects = (
         link("eu-projects", "Projekty unijne", url_for("page-498"), "project", "Szkolne działania"),
@@ -131,6 +149,9 @@ CSS = r"""
 .school-shortcuts strong{display:block;margin:0;font:inherit;font-size:.95rem;font-weight:750;color:inherit}
 .school-shortcuts small{display:block;margin:.1rem 0 0;font:inherit;font-size:.8rem;color:#50665c}
 .school-shortcuts svg{display:block;width:24px;height:24px;flex:0 0 24px;color:inherit}
+.school-shortcuts .school-social-mark{display:block;flex:0 0 24px;width:24px;height:24px;object-fit:contain;forced-color-adjust:none}
+/* The YouTube asset includes its transparent clear space inside the PNG. */
+.school-shortcuts [data-school-shortcut="youtube"] .school-social-mark{transform:scale(1.5)}
 .school-shortcuts .school-shortcuts-group li.school-shortcuts-pending{background:#f5f5f1;color:#58665e}
 @media(max-width:360px){.school-shortcuts{right:.75rem;bottom:.75rem}.school-shortcuts-panel{width:calc(100vw - 1.5rem);padding:.8rem}}
 @media(forced-colors:active){.school-shortcuts>summary,.school-shortcuts-panel{border-color:ButtonText}.school-shortcuts>summary{background:ButtonFace;color:ButtonText}.school-shortcuts a{color:LinkText}}
