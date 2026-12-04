@@ -9,6 +9,9 @@ from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 from chrome_school import FUNDING, footer, funding_links, header
+from career_paths import CSS as CAREER_CSS, add_career_paths
+from school_films import FILM_POSTERS, FILMS_CSS, FILMS_JS, PAGE_FILMS, add_school_films
+from school_shortcuts import CSS as SHORTCUTS_CSS, JS as SHORTCUTS_JS, render_shortcuts
 from search_topics import search_items
 from polish_copy import clean_html
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
@@ -209,13 +212,18 @@ def build(root, output, only=None, prepare_review=False):
         items[GALLERY] = json.loads(gallery_file.read_text(encoding="utf-8"))
     assets = output/"assets"
     shared = {"logo.webp": pinned_asset(assets,"logo.webp",(root/"assets/logo.webp").read_bytes())}
-    for name in ("navigation.css", "navigation.js"):
+    for name in ("navigation.css", "navigation.js", "school_accents.css"):
         shared[name] = pinned_asset(assets,name,(HERE/name).read_text(encoding="utf-8").encode("utf-8"))
     for name in ("bip-mark.png", "gov-emblem.png", *(entry[1] for entry in FUNDING)):
         shared[name] = pinned_asset(assets, name, (HERE/name).read_bytes())
     for name, source in (("bulletin.css", BIP_CSS), ("display-settings.css", PREFERENCE_CSS),
                          ("display-settings.js", PREFERENCE_JS), ("home-tools.css", HOME_CSS), ("home-tools.js", HOME_JS)):
         shared[name] = pinned_asset(assets, name, source.encode("utf-8"))
+    for name, file in FILM_POSTERS.items():
+        shared[name] = pinned_asset(assets, name, file.read_bytes())
+    for name, data in (("quick-links.css", SHORTCUTS_CSS), ("quick-links.js", SHORTCUTS_JS),
+                       ("career-paths.css", CAREER_CSS), ("school-films.css", FILMS_CSS), ("school-films.js", FILMS_JS)):
+        shared[name] = pinned_asset(assets, name, data.encode("utf-8"))
     versions = {}
     if only and not set(only).issubset(items):
         raise ValueError("Unknown review item")
@@ -327,6 +335,14 @@ def build(root, output, only=None, prepare_review=False):
         elif key == GALLERY:
             sheet = pinned_asset(assets, "student-gallery.css", GALLERY_CSS.encode("utf-8"))
             survey_resources = f'<link rel="stylesheet" href="{asset_url(sheet)}">'
+        careers = add_career_paths(key, content)
+        if careers != content:
+            content = careers
+            survey_resources += f'\n<link rel="stylesheet" href="{asset_url("career-paths.css")}">'
+        if key in PAGE_FILMS:
+            content = add_school_films(key, content, asset_url)
+            survey_resources += (f'\n<link rel="stylesheet" href="{asset_url("school-films.css")}">'
+                                 f'\n<script defer src="{asset_url("school-films.js")}"></script>')
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
                              tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k != GALLERY})) if is_home else "",
@@ -352,10 +368,14 @@ def build(root, output, only=None, prepare_review=False):
 <script defer src="{asset_url("navigation.js")}"></script>
 <script defer src="{asset_url("display-settings.js")}"></script>
 {home_resources}
+<link rel="stylesheet" href="{asset_url("school_accents.css")}">
+<link rel="stylesheet" href="{asset_url("quick-links.css")}">
+<script defer src="{asset_url("quick-links.js")}"></script>
 </head><body>
 {chrome_head}
 {content}
 {chrome_foot}
+{render_shortcuts(url_for)}
 </body></html>
 '''
         page = clean_html(page, key)

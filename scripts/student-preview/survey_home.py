@@ -6,6 +6,8 @@ Load CSS after the original homepage stylesheet and the shared agenda stylesheet
 """
 
 from html import escape
+from school_icons import icon
+from school_shortcuts import JOURNAL_URL
 from urllib.parse import urlsplit
 import re
 
@@ -26,7 +28,7 @@ def render_home(markup, url_for, agenda_html):
 
     ``agenda_html`` must be trusted output from survey_agenda.render_agenda(),
     not user input. The calendar module supplies dates and downloadable files.
-    The three unconfirmed school services deliberately have no URL or control.
+    The school publishes the journal URL. Unconfirmed services remain text.
     """
     if not isinstance(markup, str) or not isinstance(agenda_html, str):
         raise TypeError("Homepage and agenda markup must be strings")
@@ -72,15 +74,15 @@ def render_home(markup, url_for, agenda_html):
       <p class="eyebrow">ZSP nr 6 · Dla uczniów</p>
       <h1 id="survey-home-title">Szkoła na co dzień</h1>
       <ul class="survey-services" aria-describedby="survey-pending-note">
-        <li data-survey-pending="plan"><strong>Plan lekcji</strong></li>
-        <li data-survey-pending="zastepstwa"><strong>Zastępstwa</strong></li>
-        <li data-survey-pending="dziennik"><strong>E-dziennik</strong></li>
+        <li data-survey-pending="plan">{icon("timetable")}<strong>Plan lekcji</strong></li>
+        <li data-survey-pending="zastepstwa">{icon("changes")}<strong>Zastępstwa</strong></li>
+        <li data-service="journal"><a href="{escape(JOURNAL_URL, quote=True)}">{icon("journal")}<strong>Dziennik elektroniczny</strong></a></li>
       </ul>
-      <p id="survey-pending-note">Te trzy linki czekają na potwierdzenie przez szkołę</p>
+      <p id="survey-pending-note">Plan lekcji i zastępstwa udostępnimy po potwierdzeniu adresów przez szkołę</p>
       <nav class="survey-quick-links" aria-label="Skróty dla uczniów">
-        <a data-survey-shortcut="calendar" href="{calendar}"><span>Kalendarz</span><span aria-hidden="true">↗</span></a>
-        <a data-survey-shortcut="practice" href="{practice}"><span>Praktyki</span><span aria-hidden="true">↗</span></a>
-        <a data-survey-shortcut="news" href="{news}"><span>Aktualności</span><span aria-hidden="true">↗</span></a>
+        <a data-survey-shortcut="calendar" href="{calendar}">{icon("calendar")}<span>Kalendarz</span></a>
+        <a data-survey-shortcut="practice" href="{practice}">{icon("work")}<span>Praktyki</span></a>
+        <a data-survey-shortcut="news" href="{news}">{icon("news")}<span>Aktualności</span></a>
       </nav>
     </div>
     <section class="survey-home-agenda" aria-labelledby="survey-home-agenda-title">
@@ -155,7 +157,7 @@ CSS = """
 }
 @media (max-width: 22rem) {
   .z6 .survey-quick-links a { justify-content: center; padding-inline: 5px; }
-  .z6 .survey-quick-links a > span:last-child { display: none; }
+  .z6 .survey-quick-links a > span[aria-hidden="true"] { display: none; }
   html[data-home-size]:not([data-home-size="100"]) .z6 .survey-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html[data-home-size]:not([data-home-size="100"]) .z6 .survey-services li:last-child { grid-column: 1 / -1; }
 }

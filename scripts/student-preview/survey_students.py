@@ -11,6 +11,8 @@ The two statute URLs are the documents linked from the reviewed page-2906.
 """
 
 from html import escape
+from school_icons import icon
+from school_shortcuts import JOURNAL_URL
 import re
 from urllib.parse import urlsplit
 
@@ -157,9 +159,11 @@ def render_students(markup, url_for, agenda_html):
         for value, service, title in (
             ("plan", "timetable", "Plan lekcji"),
             ("zastepstwa", "substitutions", "Zastępstwa"),
-            ("dziennik", "journal", "E-dziennik"),
+
         )
     )
+    services += ('<article class="student-service" data-service="journal" data-status="published">'
+                 f'<h3><a href="{escape(JOURNAL_URL, quote=True)}">{icon("journal")} Dziennik elektroniczny</a></h3></article>')
     new_intro = (
         '<header class="student-shell student-intro">'
         '<h1>Dla uczniów</h1><p class="lead">Terminy, dokumenty i sprawy do załatwienia w szkole.</p>'
@@ -172,7 +176,7 @@ def render_students(markup, url_for, agenda_html):
         'Nie włącza automatycznych aktualizacji.</p></section>'
         '<section id="student-daily" class="student-daily" aria-labelledby="student-daily-title">'
         '<h2 id="student-daily-title">Na co dzień</h2><p id="student-daily-status" class="student-service-note">'
-        'Adresy tych trzech usług czekają na potwierdzenie szkoły.</p>'
+        'Adresy planu lekcji i zastępstw czekają na potwierdzenie szkoły.</p>'
         '<div class="student-services" aria-describedby="student-daily-status">'
         + services + '</div></section></div>'
     )
