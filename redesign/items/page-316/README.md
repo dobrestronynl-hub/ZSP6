@@ -1,32 +1,9 @@
-# page-316 — Psycholog szkolny
+# Psycholog szkolny
 
-Zgłoszenie: [#13](https://github.com/dobrestronynl-hub/ZSP6/issues/13) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [Psycholog szkolny](https://zsp6tom.pl/?page_id=316).
+Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #13](https://github.com/dobrestronynl-hub/ZSP6/issues/13).
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `316`; typ: `page`; slug: `psycholog-szkolny`.
-- Gałąź robocza: `codex/page-316`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/page-316/edc92e4b67ce888e9d383a0c7aac03ed8d602d71ff87064812719ae48e686741/index.html)
 
-## Brief do uzupełnienia podczas pracy
+Identyfikator treści, nawigacji i zasobów: `edc92e4b67ce888e9d383a0c7aac03ed8d602d71ff87064812719ae48e686741`. Rekord WordPressa: `page-316`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
-
-## Warunki ukończenia
-
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
-
-## Uwagi
-
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-
+Pełna tabela godzin psychologa pozostała identyczna. Usunięto dane placówek, szczegółowe zasady skierowań i medyczne kategorie uczniów. Zachowano informację organizacyjną o wsparciu. W publicznej wersji rozwinięcia archiwalne zawierają już tylko tytuły, daty i krótkie opisy. Usunięto zewnętrzne grafiki, szczegółowe porady kryzysowe i odsyłacze do takich materiałów. Jedyny rozkład godzin to dyżur szkolny.
