@@ -1,0 +1,17 @@
+
+html[data-home-contrast="high"] { color-scheme:dark; background:#000; }
+html[data-home-contrast="high"] body,
+html[data-home-contrast="high"] body *:not(img):not(svg):not(path):not(circle) { color:#fff!important; background-color:#000!important; background-image:none!important; border-color:#fff!important; box-shadow:none!important; text-shadow:none!important; }
+html[data-home-contrast="high"] :is(a,button,summary),
+html[data-home-contrast="high"] a :is(span,small,strong) { color:#ffeb3b!important; }
+html[data-home-contrast="high"] :focus-visible { outline:3px solid #ffeb3b!important; outline-offset:4px!important; }
+html[data-home-contrast="high"] img,
+html[data-home-contrast="high"] .home-bip-link,
+html[data-home-contrast="high"] .home-emblem,
+html[data-home-contrast="high"] .school-logo { background:#fff!important; }
+html[data-home-contrast="high"] button[aria-pressed="true"] { color:#000!important; background:#ffeb3b!important; }
+html[data-home-contrast="high"] button[aria-pressed="true"] span { color:#000!important; background-color:transparent!important; border-color:#000!important; }
+html[data-home-contrast="high"] button:disabled { opacity:1; border-style:dashed!important; color:#c8c8c8!important; }
+html[data-home-size]:not([data-home-size="100"]) :is(h1,h2,h3,p,a,button,summary,label) { overflow-wrap:anywhere; }
+html[data-home-size]:not([data-home-size="100"]) .school-navigation-list { flex-wrap:wrap; }
+html[data-home-size]:not([data-home-size="100"]) :is(.school-nav-direct > a,.school-menu-group > summary) { white-space:normal; }
