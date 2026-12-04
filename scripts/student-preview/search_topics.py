@@ -2,12 +2,13 @@
 TOPICS = {
     "page-226": "dostępność cyfrowa dostępności cyfrowej ułatwienia klawiatura",
     "page-291": "dyrektor wicedyrektor kierownictwo dyrekcji",
-    "page-295": "nauczyciele nauczycieli kadra pracownicy",
+    "page-295": "grono pedagogiczne nauczyciele nauczycieli kadra pracownicy przedmioty",
     "page-297": "godziny pedagoga pedagogiem gabinet dyżur dyżury konsultacje pomoc wsparcie",
     "page-304": "doradztwo zawodowe doradcy wybór zawodu",
     "page-306": "samorządu samorząd uczniów wybory",
     "page-316": "godziny psychologa psychologiem gabinet dyżur dyżury konsultacje pomoc wsparcie",
-    "page-318": "sekretariat sekretariatu telefon numer e-mail email adres dojazd kontakt",
+    "page-318": "sekretariat sekretariatu telefon numer e-mail email adres dojazd mapa trasa kontakt",
+    "page-13211": "FAQ najczęstsze pytania odpowiedzi",
     "page-498": "dofinansowanie fundusze europejskie projekty UE",
     "page-1749": "dofinansowanie funduszy europejskich projekty UE",
     "page-2537": "rekrutacji kandydat kandydaci nabór zapisy przyjęcia dokumenty",
@@ -25,5 +26,6 @@ TOPICS = {
 }
 
 def search_items(items):
-    return [dict(item, keywords=[*item.get("keywords", []), TOPICS.get(key, "")]) for key, item in items.items()]
+    return [dict(item, title="Grono pedagogiczne" if key == "page-295" else item["title"],
+                 keywords=[*item.get("keywords", []), TOPICS.get(key, "")]) for key, item in items.items()]
 

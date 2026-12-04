@@ -9,6 +9,10 @@ from html import escape
 from typing import Callable
 from urllib.parse import urlsplit
 
+from school_help import FAQ_ANCHOR
+from school_shortcuts import SOCIAL_PROFILES, social_mark
+from school_support_hub import HUB_ANCHOR, HUB_KEY, HUB_TITLE
+
 URLFor = Callable[[str], str]
 
 TITLES = {
@@ -43,7 +47,7 @@ TITLES = {
     "post-2496": "PCK, HDK i TPD",
     "post-3463": "Promocja szkoły",
     "page-291": "Dyrekcja",
-    "page-295": "Pracownicy szkoły",
+    "page-295": "Grono pedagogiczne",
     "page-3458": "Wychowawcy",
     "page-308": "Patron",
     "page-2803": "Prasa o nas",
@@ -63,7 +67,7 @@ MENU_GROUPS = (
         ("Oferta nauki", ("page-2537", "page-3467", "page-3520", "page-23259", "page-23255")),
         ("Pracownie i galerie", ("page-256", "page-258", "page-260", "page-262")),
     )),
-    ("uczen", "Uczeń i rodzic", (
+    ("uczen", "Dla uczniów i rodziców", (
         ("Sprawy szkolne", ("page-3042", "page-2906", "page-2889", "page-2775", "page-306")),
         ("Wsparcie", ("page-297", "page-316", "page-304")),
     )),
@@ -125,6 +129,19 @@ def _check_key(key: str) -> None:
         raise ValueError(f"Unknown school page key: {key!r}")
 
 
+def social_topbar(url_for: URLFor, asset_url: URLFor) -> str:
+    profiles = "".join(
+        f'<a data-social="{key}" href="{escape(address, quote=True)}" aria-label="{name}">'
+        f'{social_mark(key, asset_url)}<span aria-hidden="true">{name}</span></a>'
+        for key, name, address in SOCIAL_PROFILES
+    )
+    faq = _relative_href(url_for("page-13211") + "#" + FAQ_ANCHOR)
+    return (f'<div class="school-topbar"><div class="school-wrap school-topbar-inner">'
+            f'<a class="school-topbar-faq" href="{faq}"><b aria-hidden="true">?</b>FAQ'
+            f'<span>Najczęstsze pytania</span></a>'
+            f'<nav aria-label="Profile społecznościowe szkoły">{profiles}</nav></div></div>')
+
+
 def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coat_of_arms: str = "", bulletin: str = "") -> str:
     """Render school header, skip link and native disclosure menu groups."""
     _check_key(key)
@@ -137,6 +154,9 @@ def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coa
         for index, (section_label, destinations) in enumerate(sections):
             label_id = f"school-menu-{group_id}-{index}"
             links = "".join(f"<li>{_link(destination, key, url_for)}</li>" for destination in destinations)
+            if group_id == "uczen" and section_label == "Wsparcie":
+                hub = _relative_href(url_for(HUB_KEY) + "#" + HUB_ANCHOR)
+                links = f'<li><a href="{hub}">{escape(HUB_TITLE)}</a></li>' + links
             panels.append(
                 f'<div class="school-menu-column" role="group" aria-labelledby="{label_id}">'
                 f'<p class="school-menu-label" id="{label_id}">{escape(section_label)}</p>'
@@ -149,6 +169,7 @@ def header(key: str, url_for: URLFor, asset_url: URLFor, *, tools: str = "", coa
         )
     brand_current = ' aria-current="page"' if key == "page-13211" else ""
     return f'''<a class="school-skip" href="#school-main">Przejdź do treści</a>
+{social_topbar(url_for, asset_url)}
 {tools}
 <header class="school-header">
   <div class="school-wrap school-brand-row">

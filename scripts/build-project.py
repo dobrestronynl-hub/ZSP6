@@ -28,6 +28,7 @@ GALLERY_KEY = "galeria-prac"
 GALLERY_ISSUE = REPO + "/issues/89"
 ACCEPTED_STATUSES = {"approved", "integrated", "published"}
 DISPLAY_TITLES = {
+    "Pracownicy szkoły": "Grono pedagogiczne",
     "PLASTYK – LSP": "Liceum Sztuk Plastycznych",
     "GRAFIK – TGiPC": "Technik grafiki i poligrafii cyfrowej",
     "FRYZJER – TUF": "Technik usług fryzjerskich",

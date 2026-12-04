@@ -12,6 +12,9 @@ from chrome_school import FUNDING, footer, funding_links, header
 from career_paths import CSS as CAREER_CSS, add_career_paths
 from school_films import FILM_POSTERS, FILMS_CSS, FILMS_JS, PAGE_FILMS, add_school_films
 from school_shortcuts import CSS as SHORTCUTS_CSS, JS as SHORTCUTS_JS, SOCIAL_MARK_DIR, SOCIAL_MARKS, render_shortcuts
+from school_help import CSS as HELP_CSS, JS as HELP_JS, add_help
+from school_staff import CSS as STAFF_CSS, add_staff
+from school_support_hub import CSS as SUPPORT_HUB_CSS, add_support_hub
 from search_topics import search_items
 from polish_copy import clean_html
 from survey_agenda import AGENDA_CSS, AGENDA_JS, render_agenda
@@ -259,6 +262,8 @@ def build(root, output, only=None, prepare_review=False):
             source = root/"projekt"/"podglady"/key/sha
             html = (source/"index.html").read_text(encoding="utf-8-sig")
         head = re.search(r'<head\b[^>]*>(.*?)</head>',html,re.S | re.I)[1]
+        if key == "page-295":
+            head = re.sub(r"<title>.*?</title>", "<title>Grono pedagogiczne | ZSP nr 6</title>", head, flags=re.S)
         def asset(match):
             name = match["name"]
             if key == GALLERY:
@@ -345,6 +350,17 @@ def build(root, output, only=None, prepare_review=False):
             content = add_school_films(key, content, asset_url)
             survey_resources += (f'\n<link rel="stylesheet" href="{asset_url("school-films.css")}">'
                                  f'\n<script defer src="{asset_url("school-films.js")}"></script>')
+        for transform, name, css in ((add_staff, "grono", STAFF_CSS),
+                                     (add_support_hub, "wsparcie", SUPPORT_HUB_CSS),
+                                     (add_help, "pytania-i-dojazd", HELP_CSS)):
+            updated = transform(key, content, url_for)
+            if updated != content:
+                content = updated
+                sheet = pinned_asset(assets, name + ".css", css.encode("utf-8"))
+                survey_resources += f'\n<link rel="stylesheet" href="{asset_url(sheet)}">'
+        if key == CONTACT:
+            map_script = pinned_asset(assets, "mapa.js", HELP_JS.encode("utf-8"))
+            survey_resources += f'\n<script defer src="{asset_url(map_script)}"></script>'
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
                              tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k != GALLERY})) if is_home else "",

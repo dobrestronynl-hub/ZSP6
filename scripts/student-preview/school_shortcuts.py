@@ -68,16 +68,29 @@ def _href(value):
     return escape(value, quote=True)
 
 
+SOCIAL_PROFILES = (
+    ("facebook", "Facebook", FACEBOOK_URL),
+    ("instagram", "Instagram", INSTAGRAM_URL),
+    ("tiktok", "TikTok", TIKTOK_URL),
+    ("youtube", "YouTube", YOUTUBE_URL),
+)
+
+
+def social_mark(key, asset_url, *, lazy=False):
+    name = SOCIAL_MARKS[key]
+    src = asset_url("social-" + name) if asset_url else "/ZSP6/scripts/student-preview/social-marks/" + name
+    loading = ' loading="lazy"' if lazy else ""
+    return (f'<img class="school-social-mark" src="{_href(src)}" width="24" height="24" '
+            f'alt="" aria-hidden="true"{loading} decoding="async">')
+
+
 def render_shortcuts(url_for, asset_url=None):
     """Return one closed, keyboard-operable disclosure with confirmed links."""
     from school_icons import icon
 
     def link(key, label, href, symbol, hint):
         if key in SOCIAL_MARKS:
-            name = SOCIAL_MARKS[key]
-            src = asset_url("social-" + name) if asset_url else "/ZSP6/scripts/student-preview/social-marks/" + name
-            graphic = (f'<img class="school-social-mark" src="{_href(src)}" width="24" height="24" '
-                       'alt="" aria-hidden="true" loading="lazy" decoding="async">')
+            graphic = social_mark(key, asset_url, lazy=True)
         else:
             graphic = icon(symbol)
         return (f'<li><a data-school-shortcut="{key}" href="{_href(href)}">'
