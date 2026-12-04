@@ -1,33 +1,12 @@
-# post-3463 — Promocja
+# Promocja
 
-Zgłoszenie: [#43](https://github.com/dobrestronynl-hub/ZSP6/issues/43) · [Epic #1](https://github.com/dobrestronynl-hub/ZSP6/issues/1).
-Źródło: [Promocja](https://zsp6tom.pl/?p=3463).
+Podgląd indywidualny i strona w połączonej witrynie są tym samym dokumentem. Uwagi i decyzję szkoły zapisujemy osobno w [zadaniu #43](https://github.com/dobrestronynl-hub/ZSP6/issues/43).
 
-- Status: **Do zrobienia** (`todo`).
-- WordPress ID: `3463`; typ: `post`; slug: `promocja`.
-- Gałąź robocza: `codex/post-3463`; baza PR: `codex/redesign`.
-- Podgląd: jeszcze niegotowy (`review_url: null`).
-- Sprawdzony commit: brak (`reviewed_commit: null`).
-- Zaakceptowany commit: brak (`approved_commit: null`).
-- Odnośnik do decyzji użytkownika: brak (`approval_reference: null`).
+[Stały link do tej wersji](https://dobrestronynl-hub.github.io/ZSP6/projekt/wersje/post-3463/f8c67edb6c73dcba95b96d72cc3f331ea5d36e5a983924cbbc28b1e76372218f/index.html)
 
-## Brief do uzupełnienia podczas pracy
+Identyfikator treści, nawigacji i zasobów: `f8c67edb6c73dcba95b96d72cc3f331ea5d36e5a983924cbbc28b1e76372218f`. Rekord WordPressa: `post-3463`. Aktualny pakiet do późniejszej integracji przygotowuje się z ocenianego widoku.
 
-- Cel i odbiorcy strony.
-- Audyt źródła: aktualność informacji, struktura, dokumenty, media i zależności WordPressa.
-- Proponowany układ, sekcje, nawigacja oraz zachowane adresy.
-- Komponenty wspólnego motywu oraz funkcje wymagające testu integracji.
-- Materiały fotograficzne: puste ramki, opis tematu i zalecana rozdzielczość do czasu dostarczenia zdjęć.
-- Wyniki sprawdzenia telefonu, klawiatury, czytelności oraz linków.
-- Rzeczywisty URL podglądu i pełny 40-znakowy SHA wersji poddanej review.
-- Decyzja użytkownika dotycząca tego samego SHA oraz odnośnik do tej decyzji.
 
-## Warunki ukończenia
+## Zakres sprawdzenia tej wersji
 
-Projekt wymaga osobnego podglądu i akceptacji dokładnej wersji. Po zmianie kodu ponowić review. Scalenie zatwierdzonego PR do `codex/redesign` nie publikuje strony na WordPressie; element musi jeszcze przejść wspólny test i akceptację całego wydania.
-
-## Uwagi
-
-- Zachować istniejące ID i adres źródłowy, chyba że osobno zatwierdzono przekierowanie. Brak automatycznego wdrażania do WordPressa.
-- To zbiorczy dział treści zapisany jako wpis WordPressa. Najpierw zbadać sposób redagowania i archiwum; nie przekształcać automatycznie w pojedynczy news ani nie dzielić bez decyzji.
-
+Sprawdzono rzeczywisty HTML archiwum promocji od nagłówka do stopki, tekst, podpisy i odsyłacze. Osiem relacji przedstawia promocję szkoły, w tym trzy datowane dni otwarte oraz informacje o targach i aktywnościach. Nie ma imion i nazwisk uczniów lub pracowników, prywatnych kontaktów ani zdjęć osób. Odnośnik do zewnętrznego archiwum wskazuje wyłącznie publiczny wpis szkoły. Sprawdzona wersja dokumentu f8c67edb6c73dcba95b96d72cc3f331ea5d36e5a983924cbbc28b1e76372218f.
