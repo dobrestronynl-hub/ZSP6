@@ -1,0 +1,30 @@
+
+.school-shortcuts{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:90;color:#183d35;font-family:inherit;font-size:1rem;line-height:1.45}
+.school-shortcuts,.school-shortcuts *{box-sizing:border-box}
+.school-shortcuts>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.65rem 1rem;border:2px solid #183d35;border-radius:999px;background:#183d35;color:#fff;cursor:pointer;font:inherit;font-weight:750;box-shadow:0 3px 14px #183d3529}
+.school-shortcuts>summary::-webkit-details-marker{display:none}
+.school-shortcuts>summary:hover{background:#285247}
+.school-shortcuts>summary:focus-visible,.school-shortcuts a:focus-visible{outline:3px solid #e76415;outline-offset:3px}
+.school-shortcuts .school-shortcuts-open-label{display:none}
+.school-shortcuts[open] .school-shortcuts-open-label{display:inline}
+.school-shortcuts[open] .school-shortcuts-closed-label{display:none}
+.school-shortcuts-panel{position:absolute;right:0;bottom:calc(100% + .6rem);width:min(23rem,calc(100vw - 2rem));max-height:calc(100vh - 7rem);max-height:calc(100dvh - 7rem);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:1rem;border:2px solid #183d35;border-radius:1rem;background:#fff;box-shadow:0 12px 40px #183d352b;text-align:left}
+.school-shortcuts .school-shortcuts-intro{margin:0 0 .85rem;font:inherit;font-weight:750;color:#183d35}
+.school-shortcuts .school-shortcuts-group{margin:0;padding:0;border:0;background:transparent}
+.school-shortcuts .school-shortcuts-group+.school-shortcuts-group{margin-top:1rem;padding-top:1rem;border-top:1px solid #d5ddd8}
+.school-shortcuts .school-shortcuts-group h2{margin:0 0 .35rem;padding:0;font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#50665c}
+.school-shortcuts .school-shortcuts-group ul{display:grid;grid-template-columns:1fr;gap:.2rem;margin:0;padding:0;list-style:none}
+.school-shortcuts .school-shortcuts-group li{margin:0;padding:0;list-style:none;min-width:0}
+.school-shortcuts .school-shortcuts-group a,.school-shortcuts .school-shortcuts-group li.school-shortcuts-pending{display:flex;gap:.7rem;align-items:center;min-height:48px;padding:.6rem;border:0;border-radius:.5rem;color:#183d35;background:transparent;text-decoration:none}
+.school-shortcuts .school-shortcuts-group a:hover{background:#f4f2e9}
+.school-shortcuts .school-shortcuts-group a>span,.school-shortcuts .school-shortcuts-pending>span{display:block;min-width:0;overflow-wrap:anywhere}
+.school-shortcuts strong{display:block;margin:0;font:inherit;font-size:.95rem;font-weight:750;color:inherit}
+.school-shortcuts small{display:block;margin:.1rem 0 0;font:inherit;font-size:.8rem;color:#50665c}
+.school-shortcuts svg{display:block;width:24px;height:24px;flex:0 0 24px;color:inherit}
+.school-shortcuts .school-social-mark{display:block;flex:0 0 24px;width:24px;height:24px;object-fit:contain;forced-color-adjust:none}
+/* The YouTube asset includes its transparent clear space inside the PNG. */
+.school-shortcuts [data-school-shortcut="youtube"] .school-social-mark{transform:scale(1.5)}
+.school-shortcuts .school-shortcuts-group li.school-shortcuts-pending{background:#f5f5f1;color:#58665e}
+@media(max-width:360px){.school-shortcuts{right:.75rem;bottom:.75rem}.school-shortcuts-panel{width:calc(100vw - 1.5rem);padding:.8rem}}
+@media(forced-colors:active){.school-shortcuts>summary,.school-shortcuts-panel{border-color:ButtonText}.school-shortcuts>summary{background:ButtonFace;color:ButtonText}.school-shortcuts a{color:LinkText}}
+@media print{.school-shortcuts{display:none}}
