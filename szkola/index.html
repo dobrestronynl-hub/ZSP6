@@ -116,8 +116,9 @@
 </style>
 <style id="home-motion">
 @media screen and (prefers-reduced-motion:no-preference) {
-  .section-reveal { transition:opacity 940ms ease-in-out, translate 1050ms cubic-bezier(.24,.54,.28,1) }
-  .section-reveal.section-awaiting { opacity:.62; translate:0 16px }
+  .section-reveal { transition:opacity 1250ms ease-in-out, translate 1450ms cubic-bezier(.22,.6,.28,1) }
+  .section-reveal:focus-within { opacity:1!important; translate:none!important; transition:none!important }
+  .section-reveal.section-awaiting { opacity:.1; translate:0 18px }
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   #sprawy-ucznia .pz-disclosure[open] > .survey-student-home,
@@ -259,28 +260,59 @@ window.addEventListener('resize',fit);
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || !window.IntersectionObserver) return;
-  const groups = new Map();
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      groups.get(entry.target).forEach(node => node.classList.remove('section-awaiting'));
-      observer.unobserve(entry.target);
+  const groups = [
+    ['#sprawy-ucznia', ':scope > h1, :scope > p, .pz-disclosure > summary'],
+    ['#szkola-na-co-dzien', '.survey-home-daily > .eyebrow, #daily-heading, .survey-services li, #survey-pending-note, .survey-quick-links > a, .survey-home-agenda > h2, .survey-agenda li'],
+    ['#motto-szkoly', '.eyebrow, h2, .lead, .home-actions, figure'],
+    ['#kierunki', ':scope > .wrap > .eyebrow, #courses-title, .home-courses > article, .home-enrollment'],
+    ['#pracownia', '.studio-content > .eyebrow, #life-title, .studio-content > p:not(.eyebrow), .studio-content li, .studio-credit, figure'],
+    ['#rozmowa', 'h2, .talk-options li, .talk-hours, .talk-contact'],
+    ['#faq', 'header > *, .school-help-question']
+  ];
+  for (const [id, selector] of groups) {
+    const section = document.querySelector(id);
+    if (!section) continue;
+    const elements = [...section.querySelectorAll(selector)];
+    if (id === '#pracownia') elements.push(elements.shift());
+    const waiting = new Set(elements.filter(Boolean));
+    const visible = new Set();
+    let timer;
+    function reveal(node) {
+      waiting.delete(node);
+      visible.delete(node);
+      observer.unobserve(node);
+      node.classList.remove('section-awaiting');
     }
-  }, { rootMargin: '0px 0px -18% 0px', threshold: .35 });
-  for (const selector of ['#school-story-title', '#courses-title', '#life-title', '#contact-title', '#school-help-faq-title']) {
-    const title = document.querySelector(selector);
-    if (!title || title.getBoundingClientRect().top < innerHeight * .82) continue;
-    const label = title.previousElementSibling;
-    const nodes = label?.matches('.eyebrow,.school-help-kicker') ? [label, title] : [title];
-    groups.set(title, nodes);
-    nodes.forEach(node => node.classList.add('section-reveal', 'section-awaiting'));
-    observer.observe(title);
+    function next() {
+      timer = undefined;
+      const node = elements.find(item => visible.has(item));
+      if (!node) return;
+      reveal(node);
+      timer = setTimeout(next, 460);
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && waiting.has(entry.target)) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      if (!timer && visible.size) timer = setTimeout(next, 85);
+    }, { rootMargin: '0px 0px -9% 0px', threshold: .04 });
+    for (const node of waiting) {
+      node.classList.add('section-reveal', 'section-awaiting');
+      observer.observe(node);
+    }
+    section.addEventListener('focusin', event => {
+      for (const node of waiting) if (node.contains(event.target)) reveal(node);
+    });
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) return;
+      observer.disconnect();
+      clearTimeout(timer);
+      for (const node of elements) node.classList.remove('section-awaiting', 'section-reveal');
+      visible.clear();
+      waiting.clear();
+    });
   }
-  reduced.addEventListener('change', () => {
-    if (!reduced.matches) return;
-    observer.disconnect();
-    groups.forEach(nodes => nodes.forEach(node => node.classList.remove('section-awaiting', 'section-reveal')));
-  });
 })();
 </script>
 </body></html>
