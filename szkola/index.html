@@ -200,11 +200,11 @@
   }
   .section-reveal :is(.motto-word,#school-story-title > span,.question-label,.studio-content li > a).assembly-part { display:inline-block }
   .section-awaiting .assembly-part { translate:0 18px; transition:none }
-  .section-reveal :is(svg,img,.pz-reaching-arm).assembly-part, #pracownia .studio-landscape img.section-reveal {
+  .section-reveal :is(svg,img,.pz-reaching-arm).assembly-part {
     clip-path:inset(0);
     transition:clip-path 1100ms cubic-bezier(.22,.62,.27,1) var(--layer-delay,150ms);
   }
-  .section-awaiting :is(svg,img,.pz-reaching-arm).assembly-part, #pracownia .studio-landscape img.section-awaiting {
+  .section-awaiting :is(svg,img,.pz-reaching-arm).assembly-part {
     clip-path:inset(0 100% 0 0); translate:none; opacity:1; transition:none;
   }
   #motto-szkoly::before { clip-path:inset(0); transition:clip-path 1400ms ease-out 200ms }
@@ -224,7 +224,13 @@
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   #pracownia figure.section-awaiting { translate:clamp(-64px,-5vw,-18px) 0 }
-  #pracownia .studio-landscape img.section-awaiting { clip-path:inset(0 0 0 100%) }
+  #pracownia .studio-landscape.studio-play img {
+    animation: studio-pastel-in 1150ms cubic-bezier(.22,.62,.27,1) both;
+  }
+  @keyframes studio-pastel-in {
+    from { clip-path:inset(0 0 0 96%) }
+    to { clip-path:inset(0) }
+  }
   #pracownia .studio-content li.section-awaiting { translate:0 22px }
   #pracownia .studio-content li .assembly-part { translate:none;transition:none;opacity:1 }
   #sprawy-ucznia > h1.section-awaiting { translate:0 7px }
@@ -374,7 +380,7 @@ window.addEventListener('resize',fit);
     ['#na-co-dzien', ':scope > a'],
     ['#motto-szkoly', '.eyebrow, h2, .lead, .home-actions, figure, .hero-art-credit'],
     ['#kierunki', ':scope > .wrap > .eyebrow, #courses-title, .home-courses > article, .home-enrollment'],
-    ['#pracownia', '.studio-content > .eyebrow, #life-title, .studio-content > p:not(.eyebrow), .studio-content li, .studio-credit, figure, .studio-landscape img'],
+    ['#pracownia', '.studio-content > .eyebrow, #life-title, .studio-content > p:not(.eyebrow), .studio-content li, .studio-credit, figure'],
     ['#rozmowa', 'h2, .talk-options li, .talk-hours, .talk-contact'],
     ['#faq', 'header > *, .school-help-question'],
     ['.school-funding', 'h2, li']
