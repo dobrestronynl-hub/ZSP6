@@ -22,6 +22,18 @@
 <script defer src="/ZSP6/szkola/assets/home-tools-a4900c4974ffa98d.js"></script>
 <style>.home-tools .home-utility-links .mobile-utility-bip{display:none}@media(max-width:52rem){.school-brand-row .home-bip-link[data-placement="header"]{display:none}.home-tools .home-tools-row{row-gap:0;padding-block:.15rem}.home-tools .home-utility-links{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.68fr) minmax(0,1.26fr) auto;gap:0 .3rem;width:100%;align-items:center}.home-tools .home-utility-links>a{min-height:44px;font-size:.8125rem;line-height:1.16;padding:0;min-width:0}.home-tools .home-utility-links .mobile-utility-bip{grid-column:auto;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px}.mobile-utility-bip img{display:block;width:40px;height:auto;box-sizing:border-box;background:#fff;padding:3px;border-radius:3px}.home-tools .home-controls{gap:.15rem}.home-tools .home-controls button{padding-inline:.38rem}}</style>
 <link rel="stylesheet" href="/ZSP6/szkola/assets/footer-directory.css">
+<style id="teacher-profiles-style">
+#s0 .teacher-profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.5rem);margin:1.5rem 0 3rem}
+.teacher-profile{--tint:#f0dfc9;--line:#7f4828;background:#fffaf0;color:#25332c;padding:clamp(.65rem,1.3vw,1rem);border:1px solid #ccc2ad;min-width:0}
+.teacher-profile:nth-child(4n+2){--tint:#dce7dc;--line:#375642}.teacher-profile:nth-child(4n+3){--tint:#e2e3ef;--line:#4c506d}.teacher-profile:nth-child(4n){--tint:#efdddb;--line:#775052}
+.teacher-frame{aspect-ratio:4/5;display:grid;place-items:center;position:relative;background:var(--tint);color:var(--line);font:italic clamp(3rem,6vw,5.75rem)/1 Georgia,serif}
+.teacher-frame:before,.teacher-frame:after{content:"";position:absolute;width:18%;height:13%;border:solid currentColor;opacity:.65}
+.teacher-frame:before{top:.6rem;left:.6rem;border-width:1px 0 0 1px}.teacher-frame:after{bottom:.6rem;right:.6rem;border-width:0 1px 1px 0}
+.teacher-caption{padding:.9rem .25rem .4rem}.teacher-caption p{margin:0;line-height:1.45}.teacher-caption .teacher-field{font:700 .85rem/1.35 system-ui;color:var(--line)}.teacher-caption h3{margin:.4rem 0;font:normal clamp(1.3rem,2vw,1.75rem)/1.2 Georgia,serif}
+@media(max-width:62rem){#s0 .teacher-profiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:36rem){#s0 .teacher-profiles{grid-template-columns:1fr}.teacher-profile{display:grid;align-items:center;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1rem}}
+@media(forced-colors:active){.teacher-frame{border:1px solid CanvasText}}
+</style>
 </head><body>
 <a class="school-skip" href="#school-main">Przejdź do treści</a>
 <div class="school-topbar"><div class="school-wrap school-topbar-inner"><a class="school-topbar-faq" href="/ZSP6/szkola/#faq"><b aria-hidden="true">?</b>FAQ<span>Najczęstsze pytania</span></a><nav aria-label="Profile społecznościowe szkoły"><a data-social="facebook" href="https://www.facebook.com/zsp6tom" aria-label="Facebook"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-facebook-4c4921b37c71c4dc.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Facebook</span></a><a data-social="instagram" href="https://www.instagram.com/zsp6tm/" aria-label="Instagram"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-instagram-ded01b15e137ba5f.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Instagram</span></a><a data-social="tiktok" href="https://www.tiktok.com/@zsp6tm_wyspianski" aria-label="TikTok"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-tiktok-color-7ddca2bde716ab0a.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">TikTok</span></a><a data-social="youtube" href="https://www.youtube.com/@wyspianskitomaszowmazowiec7700" aria-label="YouTube"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-youtube-color-d90023b84b743d5e.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">YouTube</span></a></nav></div></div>
@@ -89,8 +101,22 @@
 <nav class="section-nav" aria-label="Na tej stronie"><ul><li><a href="#s0">Grono pedagogiczne</a></li><li><a href="#s1">Administracja</a></li><li><a href="#s2">Obsługa</a></li></ul></nav>
 <section class="wrap staff-section" id="s0" aria-labelledby="staff-teaching-title">
   <div class="staff-section-heading">
-    <div><p class="staff-eyebrow">Nauczyciele i wsparcie</p><h2 id="staff-teaching-title">Grono pedagogiczne</h2></div>
-    <p>Przedmioty i funkcje z wykazu szkoły. Wybierz dział, aby przejść do informacji o kontakcie i pomocy.</p>
+    <div><p class="staff-eyebrow">Nauczyciele i wsparcie</p><h2 id="staff-teaching-title">Nauczyciele</h2></div>
+    <p>Przykładowe karty. Portrety, nazwiska i opisy ról uzupełnimy po otrzymaniu materiałów od szkoły.</p>
+  </div>
+  <div class="teacher-profiles" aria-label="Karty nauczycieli">
+    <article class="teacher-profile"><div class="teacher-frame" aria-hidden="true"><span>?</span></div>
+      <div class="teacher-caption"><p class="teacher-field">Język polski</p><h3>Imię i nazwisko</h3><p>Miejsce na krótki opis zajęć i pracy z uczniami.</p></div>
+    </article>
+    <article class="teacher-profile"><div class="teacher-frame" aria-hidden="true"><span>?</span></div>
+      <div class="teacher-caption"><p class="teacher-field">Rysunek i malarstwo</p><h3>Imię i nazwisko</h3><p>Miejsce na krótki opis pracy w szkolnej pracowni.</p></div>
+    </article>
+    <article class="teacher-profile"><div class="teacher-frame" aria-hidden="true"><span>?</span></div>
+      <div class="teacher-caption"><p class="teacher-field">Fotografia i film</p><h3>Imię i nazwisko</h3><p>Miejsce na krótki opis zajęć i projektów fotograficznych.</p></div>
+    </article>
+    <article class="teacher-profile"><div class="teacher-frame" aria-hidden="true"><span>?</span></div>
+      <div class="teacher-caption"><p class="teacher-field">Wychowanie fizyczne</p><h3>Imię i nazwisko</h3><p>Miejsce na krótki opis zajęć i aktywności sportowych.</p></div>
+    </article>
   </div>
   <div class="staff-roles" aria-labelledby="staff-roles-title">
     <h3 id="staff-roles-title">Funkcje w szkole</h3>
