@@ -114,6 +114,23 @@
   #kierunki .home-courses article:nth-child(n) { clip-path: none; border-radius: 0; }
 }
 </style>
+<style id="home-motion">
+@media screen and (prefers-reduced-motion:no-preference) {
+  #sprawy-ucznia .pz-disclosure[open] > .survey-student-home,
+  #faq .school-help-question[open] > .school-help-answer {
+    animation: home-disclosure-in 210ms ease-out;
+  }
+  @keyframes home-disclosure-in {
+    from { opacity:.78; translate:0 -3px }
+    to { opacity:1; translate:0 0 }
+  }
+  #kierunki .course-print svg { transition:transform 240ms cubic-bezier(.2,.65,.3,1) }
+  #kierunki article:has(a:focus-visible) .course-print svg { transform:scale(1.025) }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  #kierunki article:hover .course-print svg { transform:scale(1.025) }
+}
+</style>
 </head><body>
 <a class="school-skip" href="#school-main">Przejdź do treści</a>
 <div class="school-topbar"><div class="school-wrap school-topbar-inner"><a class="school-topbar-faq" href="/ZSP6/szkola/#faq"><b aria-hidden="true">?</b>FAQ<span>Najczęstsze pytania</span></a><nav aria-label="Profile społecznościowe szkoły"><a data-social="facebook" href="https://www.facebook.com/zsp6tom" aria-label="Facebook"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-facebook-4c4921b37c71c4dc.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Facebook</span></a><a data-social="instagram" href="https://www.instagram.com/zsp6tm/" aria-label="Instagram"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-instagram-ded01b15e137ba5f.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Instagram</span></a><a data-social="tiktok" href="https://www.tiktok.com/@zsp6tm_wyspianski" aria-label="TikTok"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-tiktok-color-7ddca2bde716ab0a.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">TikTok</span></a><a data-social="youtube" href="https://www.youtube.com/@wyspianskitomaszowmazowiec7700" aria-label="YouTube"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-youtube-color-d90023b84b743d5e.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">YouTube</span></a></nav></div></div>
@@ -234,4 +251,32 @@ for(const node of [button,copy.parentElement,document.documentElement])observer.
 document.fonts.ready.then(fit);
 details.addEventListener('toggle',fit);
 window.addEventListener('resize',fit);
-})();</script><script>(()=>{const scene=document.querySelector('#pracownia .studio-landscape');if(!scene||!window.IntersectionObserver||!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;scene.classList.add('studio-wait');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){scene.classList.replace('studio-wait','studio-play');observer.disconnect()}},{threshold:.2});observer.observe(scene)})();</script></body></html>
+})();</script><script>(()=>{const scene=document.querySelector('#pracownia .studio-landscape');if(!scene||!window.IntersectionObserver||!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;scene.classList.add('studio-wait');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){scene.classList.replace('studio-wait','studio-play');observer.disconnect()}},{threshold:.2});observer.observe(scene)})();</script><script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+  const running = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (reduced.matches) continue;
+      const effect = entry.target.animate(
+        [{ opacity: .76, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 340, easing: 'cubic-bezier(.2,.65,.3,1)' }
+      );
+      running.add(effect);
+      effect.finished.catch(() => {}).finally(() => running.delete(effect));
+    }
+  }, { threshold: .55 });
+  document.querySelectorAll('#school-story-title, #courses-title, #life-title, #contact-title, #school-help-faq-title')
+    .forEach(heading => observer.observe(heading));
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      observer.disconnect();
+      running.forEach(effect => effect.cancel());
+    }
+  });
+})();
+</script>
+</body></html>
