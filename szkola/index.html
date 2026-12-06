@@ -160,6 +160,8 @@
     transition-delay: 1350ms;
   }
   #kierunki .home-courses article.section-awaiting > :is(h3,p) { opacity: 0; }
+  #kierunki .home-courses article.section-awaiting,
+  #kierunki .home-courses article.section-awaiting > :is(.course-print,h3,p) { transition: none; }
   #kierunki .home-courses article.section-reveal:focus-within > :is(.course-print,h3,p) {
     clip-path: none;
     opacity: 1;
