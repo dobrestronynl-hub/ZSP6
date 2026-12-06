@@ -288,9 +288,11 @@
 .faculty-controls button:not([aria-disabled=true]):hover{background:#ffb179}
 .faculty-controls button:focus-visible,.faculty-portraits:focus-visible{outline:3px solid #95400b;outline-offset:2px}
 #rada-pedagogiczna .faculty-portraits{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:.7rem}
-.faculty-portraits .faculty-portrait{flex:0 0 29%;min-width:0;scroll-snap-align:start}
+#rada-pedagogiczna .faculty-portraits{max-width:48rem;margin-inline:auto;align-items:center}
+.faculty-portraits .faculty-portrait{flex:0 0 54%;min-width:0;scroll-snap-align:center;transform:scale(var(--portrait-scale,1));transform-origin:center}
+@media(prefers-reduced-motion:reduce){.faculty-portraits .faculty-portrait{transform:none}.faculty-portrait[data-centered]{outline:2px solid #995021;outline-offset:-2px}}
 @media(max-width:48rem){.faculty-portraits .faculty-portrait{flex-basis:54%}}
-@media(max-width:32rem){.faculty-portraits .faculty-portrait{flex-basis:78%}.faculty-slider-head{align-items:flex-end}.faculty-controls{gap:.2rem}}
+@media(max-width:32rem){.faculty-portraits .faculty-portrait{flex-basis:67%}.faculty-slider-head{align-items:flex-end}.faculty-controls{gap:.2rem}}
 </style>
 <style>
 #faculty-track{position:relative}
@@ -538,13 +540,19 @@ window.addEventListener('resize',fit);
   track.prepend(...copies());
   track.append(...copies());
   const all = [...track.children];
-  function locationOf(i) { return all[i].offsetLeft - all[0].offsetLeft; }
+  function locationOf(i) { return all[i].offsetLeft + (all[i].offsetWidth - track.clientWidth) / 2; }
   function nearest() {
     return all.reduce((best, _, i) => Math.abs(locationOf(i)-track.scrollLeft) < Math.abs(locationOf(best)-track.scrollLeft) ? i : best, 0);
   }
-  function index() { return nearest() % count; }
   function display() {
-    counter.textContent = (index()+1) + ' / ' + count;
+    const centered = nearest();
+    const spacing = locationOf(1) - locationOf(0);
+    all.forEach((card, i) => {
+      const distance = Math.min(1, Math.abs(locationOf(i) - track.scrollLeft) / spacing);
+      card.style.setProperty('--portrait-scale', (1 - 0.14 * distance).toFixed(4));
+      card.toggleAttribute('data-centered', i === centered);
+    });
+    counter.textContent = (centered % count + 1) + ' / ' + count;
     toggle.textContent = enabled ? 'Pauza' : 'Wznów';
     toggle.setAttribute('aria-label',enabled?'Wstrzymaj automatyczne przewijanie':'Włącz automatyczne przewijanie');
   }
