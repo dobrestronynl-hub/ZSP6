@@ -116,6 +116,10 @@
 </style>
 <style id="home-motion">
 @media screen and (prefers-reduced-motion:no-preference) {
+  .section-reveal { transition:opacity 940ms ease-in-out, translate 1050ms cubic-bezier(.24,.54,.28,1) }
+  .section-reveal.section-awaiting { opacity:.62; translate:0 16px }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
   #sprawy-ucznia .pz-disclosure[open] > .survey-student-home,
   #faq .school-help-question[open] > .school-help-answer {
     animation: home-disclosure-in 210ms ease-out;
@@ -254,28 +258,28 @@ window.addEventListener('resize',fit);
 })();</script><script>(()=>{const scene=document.querySelector('#pracownia .studio-landscape');if(!scene||!window.IntersectionObserver||!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;scene.classList.add('studio-wait');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){scene.classList.replace('studio-wait','studio-play');observer.disconnect()}},{threshold:.2});observer.observe(scene)})();</script><script>
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
-  const running = new Set();
+  if (reduced.matches || !window.IntersectionObserver) return;
+  const groups = new Map();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
+      groups.get(entry.target).forEach(node => node.classList.remove('section-awaiting'));
       observer.unobserve(entry.target);
-      if (reduced.matches) continue;
-      const effect = entry.target.animate(
-        [{ opacity: .76, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 340, easing: 'cubic-bezier(.2,.65,.3,1)' }
-      );
-      running.add(effect);
-      effect.finished.catch(() => {}).finally(() => running.delete(effect));
     }
-  }, { threshold: .55 });
-  document.querySelectorAll('#school-story-title, #courses-title, #life-title, #contact-title, #school-help-faq-title')
-    .forEach(heading => observer.observe(heading));
+  }, { rootMargin: '0px 0px -18% 0px', threshold: .35 });
+  for (const selector of ['#school-story-title', '#courses-title', '#life-title', '#contact-title', '#school-help-faq-title']) {
+    const title = document.querySelector(selector);
+    if (!title || title.getBoundingClientRect().top < innerHeight * .82) continue;
+    const label = title.previousElementSibling;
+    const nodes = label?.matches('.eyebrow,.school-help-kicker') ? [label, title] : [title];
+    groups.set(title, nodes);
+    nodes.forEach(node => node.classList.add('section-reveal', 'section-awaiting'));
+    observer.observe(title);
+  }
   reduced.addEventListener('change', () => {
-    if (reduced.matches) {
-      observer.disconnect();
-      running.forEach(effect => effect.cancel());
-    }
+    if (!reduced.matches) return;
+    observer.disconnect();
+    groups.forEach(nodes => nodes.forEach(node => node.classList.remove('section-awaiting', 'section-reveal')));
   });
 })();
 </script>
