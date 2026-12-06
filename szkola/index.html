@@ -136,6 +136,37 @@
   #kierunki article:hover .course-print svg { transform:scale(1.025) }
 }
 </style>
+<style id="course-card-assembly">
+@media screen and (prefers-reduced-motion:no-preference) {
+  #kierunki .home-courses article.section-reveal {
+    transition: opacity 480ms ease-out, translate 620ms cubic-bezier(.2,.65,.3,1);
+  }
+  #kierunki .home-courses article.section-awaiting {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  #kierunki .home-courses article.section-reveal > .course-print {
+    clip-path: inset(0);
+    transition: clip-path 680ms cubic-bezier(.22,.62,.27,1) 480ms;
+  }
+  #kierunki .home-courses article.section-awaiting > .course-print {
+    clip-path: inset(0 100% 0 0);
+  }
+  #kierunki .home-courses article.section-reveal > :is(h3,p) {
+    opacity: 1;
+    transition: opacity 600ms ease-out 1180ms;
+  }
+  #kierunki .home-courses article.section-reveal > p:last-child {
+    transition-delay: 1350ms;
+  }
+  #kierunki .home-courses article.section-awaiting > :is(h3,p) { opacity: 0; }
+  #kierunki .home-courses article.section-reveal:focus-within > :is(.course-print,h3,p) {
+    clip-path: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+</style>
 </head><body>
 <a class="school-skip" href="#school-main">Przejdź do treści</a>
 <div class="school-topbar"><div class="school-wrap school-topbar-inner"><a class="school-topbar-faq" href="/ZSP6/szkola/#faq"><b aria-hidden="true">?</b>FAQ<span>Najczęstsze pytania</span></a><nav aria-label="Profile społecznościowe szkoły"><a data-social="facebook" href="https://www.facebook.com/zsp6tom" aria-label="Facebook"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-facebook-4c4921b37c71c4dc.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Facebook</span></a><a data-social="instagram" href="https://www.instagram.com/zsp6tm/" aria-label="Instagram"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-instagram-ded01b15e137ba5f.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Instagram</span></a><a data-social="tiktok" href="https://www.tiktok.com/@zsp6tm_wyspianski" aria-label="TikTok"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-tiktok-color-7ddca2bde716ab0a.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">TikTok</span></a><a data-social="youtube" href="https://www.youtube.com/@wyspianskitomaszowmazowiec7700" aria-label="YouTube"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-youtube-color-d90023b84b743d5e.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">YouTube</span></a></nav></div></div>
