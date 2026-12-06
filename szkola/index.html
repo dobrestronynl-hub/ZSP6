@@ -186,6 +186,37 @@
   @keyframes answer-layer { from {opacity:0;translate:0 6px} to {opacity:1;translate:0 0} }
 }
 </style>
+<style id="assembly-directions">
+@media screen and (prefers-reduced-motion:no-preference) {
+  #school-main { overflow-x:clip }
+  .assembly-frame { --entry-x:clamp(14px,4vw,48px) }
+  .assembly-frame:nth-child(odd), #pracownia .assembly-frame { --entry-x:clamp(-48px,-4vw,-14px) }
+  .assembly-frame.section-awaiting, #kierunki .home-courses article.section-awaiting {
+    translate:var(--entry-x) 0;
+  }
+  .section-reveal .assembly-part {
+    transition:translate 900ms cubic-bezier(.2,.65,.3,1) var(--layer-delay),
+      opacity 650ms ease-out var(--layer-delay);
+  }
+  .section-reveal :is(.motto-word,#school-story-title > span,.question-label,.studio-content li > a).assembly-part { display:inline-block }
+  .section-awaiting .assembly-part { translate:0 18px; transition:none }
+  .section-reveal :is(svg,img,.pz-reaching-arm).assembly-part, #pracownia .studio-landscape img.section-reveal {
+    clip-path:inset(0);
+    transition:clip-path 1100ms cubic-bezier(.22,.62,.27,1) var(--layer-delay,150ms);
+  }
+  .section-awaiting :is(svg,img,.pz-reaching-arm).assembly-part, #pracownia .studio-landscape img.section-awaiting {
+    clip-path:inset(0 100% 0 0); translate:none; opacity:1; transition:none;
+  }
+  #motto-szkoly::before { clip-path:inset(0); transition:clip-path 1400ms ease-out 200ms }
+  #motto-szkoly:has(#school-story-title.section-awaiting)::before { clip-path:inset(0 100% 0 0); transition:none }
+  #kierunki .home-courses article.section-reveal > :is(h3,p) { transition-property:opacity,translate }
+  #kierunki .home-courses article.section-awaiting > :is(h3,p) { translate:0 17px }
+  .section-reveal:focus-within .assembly-part,
+  #kierunki .home-courses article.section-reveal:focus-within > :is(h3,p) {
+    translate:none; clip-path:none; opacity:1; transition:none;
+  }
+}
+</style>
 </head><body>
 <a class="school-skip" href="#school-main">Przejdź do treści</a>
 <div class="school-topbar"><div class="school-wrap school-topbar-inner"><a class="school-topbar-faq" href="/ZSP6/szkola/#faq"><b aria-hidden="true">?</b>FAQ<span>Najczęstsze pytania</span></a><nav aria-label="Profile społecznościowe szkoły"><a data-social="facebook" href="https://www.facebook.com/zsp6tom" aria-label="Facebook"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-facebook-4c4921b37c71c4dc.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Facebook</span></a><a data-social="instagram" href="https://www.instagram.com/zsp6tm/" aria-label="Instagram"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-instagram-ded01b15e137ba5f.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Instagram</span></a><a data-social="tiktok" href="https://www.tiktok.com/@zsp6tm_wyspianski" aria-label="TikTok"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-tiktok-color-7ddca2bde716ab0a.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">TikTok</span></a><a data-social="youtube" href="https://www.youtube.com/@wyspianskitomaszowmazowiec7700" aria-label="YouTube"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-youtube-color-d90023b84b743d5e.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">YouTube</span></a></nav></div></div>
@@ -316,7 +347,7 @@ window.addEventListener('resize',fit);
     ['#na-co-dzien', ':scope > a'],
     ['#motto-szkoly', '.eyebrow, h2, .lead, .home-actions, figure, .hero-art-credit'],
     ['#kierunki', ':scope > .wrap > .eyebrow, #courses-title, .home-courses > article, .home-enrollment'],
-    ['#pracownia', '.studio-content > .eyebrow, #life-title, .studio-content > p:not(.eyebrow), .studio-content li, .studio-credit, figure'],
+    ['#pracownia', '.studio-content > .eyebrow, #life-title, .studio-content > p:not(.eyebrow), .studio-content li, .studio-credit, figure, .studio-landscape img'],
     ['#rozmowa', 'h2, .talk-options li, .talk-hours, .talk-contact'],
     ['#faq', 'header > *, .school-help-question'],
     ['.school-funding', 'h2, li']
@@ -370,6 +401,9 @@ window.addEventListener('resize',fit);
           part.style.setProperty('--layer-delay', (380 + index * 400) + 'ms');
         }
       });
+      if (node.matches('.photo, .survey-services li, .survey-quick-links a, .survey-event, .talk-options li, .talk-contact, .school-help-question, .school-funding li, .home-courses article, #na-co-dzien a')) {
+        node.classList.add('assembly-frame');
+      }
       node.classList.add('section-reveal', 'section-awaiting');
       observer.observe(node);
     }
