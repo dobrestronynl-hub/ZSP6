@@ -210,12 +210,27 @@ def funding_links(url_for: URLFor, asset_url: URLFor) -> str:
             '<ul>' + ''.join(cards) + '</ul></div></section>')
 
 
-def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | None, *, bulletin: str = "", funding: str = "") -> str:
-    """Render compact footer with a collapsed complete sitemap and review links."""
+def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | None, *, logo_url: str, extra_pages=(), bulletin: str = "", funding: str = "") -> str:
+    """Render the school identity and the permanent page directory."""
     _check_key(key)
+    menu = {name: sections for name, _, sections in MENU_GROUPS}
+    gallery = ("galeria-prac",) if "galeria-prac" in extra_pages else ()
+    support = (SUPPORT,) if SUPPORT in extra_pages else ()
+    groups = (
+        ("Najważniejsze informacje", SITEMAP_GROUPS[0][1]),
+        ("Rekrutacja i kierunki", menu["kierunki"][0][1]),
+        ("Galerie prac uczniów", gallery + menu["kierunki"][1][1]),
+        ("Dla uczniów i rodziców", menu["uczen"][0][1]),
+        ("Pomoc i doradztwo", support + menu["uczen"][1][1]),
+        ("O szkole", SITEMAP_GROUPS[4][1]),
+        ("Życie szkoły", SITEMAP_GROUPS[3][1]),
+        ("Projekty i programy", SITEMAP_GROUPS[5][1]),
+    )
+    labels = {"galeria-prac": "Galeria prac uczniów", SUPPORT: HUB_TITLE,
+              "page-3467": "Plastyk, Liceum Sztuk Plastycznych", "page-503": "Historia Srebrnej Tarczy"}
     sitemap = []
-    for index, (label, destinations) in enumerate(SITEMAP_GROUPS):
-        links = "".join(f"<li>{_link(destination, key, url_for)}</li>" for destination in destinations)
+    for index, (label, destinations) in enumerate(groups):
+        links = "".join(f"<li>{_link(destination, key, url_for, labels.get(destination))}</li>" for destination in destinations)
         sitemap.append(f'<section aria-labelledby="school-map-{index}"><h3 id="school-map-{index}">{escape(label)}</h3><ul>{links}</ul></section>')
     review = []
     if review_url:
@@ -228,10 +243,10 @@ def footer(key: str, url_for: URLFor, review_url: str | None, issue_url: str | N
 {funding}
   <div class="school-wrap">
     <div class="school-footer-intro">
-      <div><p class="school-footer-name">ZSP nr 6 w Tomaszowie Mazowieckim</p><p class="school-footer-motto">Atmosfera Rozwój Pasja</p><address>ul. Strefowa 3 · 97-200 Tomaszów Mazowiecki</address></div>
+      <div><a class="footer-school-logo" href="{_relative_href(url_for('page-13211'))}" aria-label="Strona główna ZSP nr 6"><img src="{_relative_href(logo_url)}" width="440" height="94" alt="Zespół Szkół Ponadpodstawowych nr 6 w Tomaszowie Mazowieckim"></a><p class="school-footer-name">ZSP nr 6 w Tomaszowie Mazowieckim</p><p class="school-footer-motto">Atmosfera Rozwój Pasja</p><address>ul. Strefowa 3 · 97-200 Tomaszów Mazowiecki</address></div>
       <nav class="school-footer-quick" aria-label="Przydatne informacje">{_link('page-318', key, url_for)}{_link('page-226', key, url_for)}{_link('page-25858', key, url_for)}{bulletin}</nav>
     </div>
-    <details class="school-sitemap" id="school-sitemap"><summary>Mapa strony<span class="school-map-hint">Wszystkie działy</span><span class="school-disclosure-icon" aria-hidden="true">+</span></summary><nav class="school-map-grid" aria-label="Pełna mapa strony">{''.join(sitemap)}</nav></details>
+    <div class="footer-directory" id="school-sitemap" tabindex="-1"><h2 id="footer-directory-title">Mapa strony</h2><nav class="school-map-grid" aria-labelledby="footer-directory-title">{''.join(sitemap)}</nav></div>
     {review_markup}
   </div>
 </footer>'''

@@ -1,0 +1,10 @@
+.school-footer .footer-school-logo{display:inline-flex;max-width:100%;margin-bottom:1rem;background:#fff;padding:.65rem .85rem;border-radius:4px}
+.footer-school-logo img{display:block;width:clamp(155px,19vw,235px);max-width:100%;height:auto}
+.school-footer .footer-directory{border-top:1px solid #718076;padding-top:1.75rem;scroll-margin-top:1rem}
+.footer-directory h2{margin:0 0 1.25rem;font:normal clamp(1.7rem,3vw,2.4rem)/1.15 Georgia,serif;color:inherit}
+.footer-directory .school-map-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem 2rem;align-items:start}
+.footer-directory .school-map-grid h3{border-top:2px solid #e76415;padding-top:.7rem;font-size:1rem}
+.footer-directory .school-map-grid a{min-height:36px;padding-block:.3rem;overflow-wrap:anywhere;text-decoration:none}
+.footer-directory .school-map-grid a:is(:hover,:focus-visible,[aria-current="page"]){text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:60rem){.footer-directory .school-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:32rem){.footer-directory .school-map-grid{grid-template-columns:1fr;gap:1rem}.footer-directory .school-map-grid a{min-height:42px}}

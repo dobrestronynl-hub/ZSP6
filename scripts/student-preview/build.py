@@ -380,7 +380,7 @@ def build(root, output, only=None, prepare_review=False):
                              bulletin=bip_link(bulletin_url))
         review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"
         chrome_foot = footer(key, url_for, review_link, item["issue_url"], bulletin=bip_link(bulletin_url, placement="footer"),
-                             funding=funding_links(url_for, asset_url))
+                             funding=funding_links(url_for, asset_url), logo_url=asset_url("logo.webp"), extra_pages=routes)
         if key in {GALLERY, "post-23120"} and GALLERY in routes:
             chrome_head = chrome_head.replace(" — ", ", ")
             chrome_foot = chrome_foot.replace(" — ", ", ")
