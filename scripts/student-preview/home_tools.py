@@ -5,7 +5,7 @@ before the homepage school logo; place bip_link() beside the brand and in the
 footer's quick links. Give the existing footer map id="school-sitemap".
 
 Load BIP_CSS and PREFERENCE_CSS/PREFERENCE_JS on all school pages. HOME_CSS and
-HOME_JS are homepage-only. Defer scripts after navigation.js, preferences first.
+HOME_JS are shared by all pages. Defer scripts after navigation.js, preferences first.
 The caller supplies verified official image files; this module draws no symbols.
 """
 
@@ -40,7 +40,7 @@ def bip_link(image_url, destination="https://zsp6tomaszow.bip.wikom.pl/", *, pla
             + '" width="96" height="42" alt="Biuletyn Informacji Publicznej szkoły"></a>')
 
 
-def toolbar(url_for, items, *, sitemap_url="#school-sitemap", administrator_url=None, accessibility_url=None):
+def toolbar(url_for, items, *, mobile_bip=None, sitemap_url="#school-sitemap", administrator_url=None, accessibility_url=None):
     entries = list(items.values()) if isinstance(items, Mapping) else list(items)
     if len(entries) != 43 or len({item["key"] for item in entries}) != 43:
         raise ValueError("The homepage search must contain all 43 distinct records")
@@ -75,12 +75,13 @@ def toolbar(url_for, items, *, sitemap_url="#school-sitemap", administrator_url=
                        + escape(title) + '</span>' + description + '</a></li>')
     accessibility = _url(accessibility_url or url_for("page-226"), external=True)
     administrator = _url(administrator_url or url_for("page-25858"), external=True)
+    mobile_link = bip_link(mobile_bip).replace('class="home-bip-link" data-placement="header"', 'class="mobile-utility-bip"') if mobile_bip else ""
     return f'''<section class="home-tools" aria-label="Narzędzia i informacje">
   <div class="school-wrap home-tools-row">
     <nav class="home-utility-links" aria-label="Informacje o witrynie">
       <a href="{accessibility}">Deklaracja dostępności</a>
       <a href="{_url(sitemap_url)}" data-home-map>Mapa strony</a>
-      <a href="{administrator}">Informacja administratora</a>
+      <a href="{administrator}">Informacja administratora</a>{mobile_link}
     </nav>
     <div class="home-controls">
       <button type="button" class="home-contrast" data-home-contrast aria-pressed="false" hidden><span class="home-contrast-symbol" aria-hidden="true"></span>Kontrast</button>
@@ -309,6 +310,10 @@ PREFERENCE_JS = r"""
 })();
 """
 
+
+HOME_CSS += """
+.home-tools .home-utility-links .mobile-utility-bip{display:none}@media(max-width:52rem){.school-brand-row .home-bip-link[data-placement="header"]{display:none}.home-tools .home-tools-row{row-gap:0;padding-block:.15rem}.home-tools .home-utility-links{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.68fr) minmax(0,1.26fr) auto;gap:0 .3rem;width:100%;align-items:center}.home-tools .home-utility-links>a{min-height:44px;font-size:.8125rem;line-height:1.16;padding:0;min-width:0}.home-tools .home-utility-links .mobile-utility-bip{grid-column:auto;display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px}.mobile-utility-bip img{display:block;width:40px;height:auto;box-sizing:border-box;background:#fff;padding:3px;border-radius:3px}.home-tools .home-controls{gap:.15rem}.home-tools .home-controls button{padding-inline:.38rem}}
+"""
 
 HOME_JS = r"""
 (() => {

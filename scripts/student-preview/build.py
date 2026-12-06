@@ -375,7 +375,7 @@ def build(root, output, only=None, prepare_review=False):
             survey_resources += f'\n<script defer src="{asset_url(map_script)}"></script>'
         bulletin_url = asset_url("bip-mark.png")
         chrome_head = header(key, url_for, asset_url,
-                             tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k not in {GALLERY, SUPPORT}})) if is_home else "",
+                             tools=toolbar(url_for, search_items({k: v for k, v in items.items() if k not in {GALLERY, SUPPORT}}), mobile_bip=bulletin_url),
                              coat_of_arms=emblem(asset_url("gov-emblem.png")) if is_home else "",
                              bulletin=bip_link(bulletin_url))
         review_link = f"/ZSP6/projekt/wersje/{key}/{VERSION_TOKEN}/index.html"
@@ -385,7 +385,7 @@ def build(root, output, only=None, prepare_review=False):
             chrome_head = chrome_head.replace(" — ", ", ")
             chrome_foot = chrome_foot.replace(" — ", ", ")
         home_resources = (f'<link rel="stylesheet" href="{asset_url("home-tools.css")}">\n'
-                          f'<script defer src="{asset_url("home-tools.js")}"></script>') if is_home else ""
+                          f'<script defer src="{asset_url("home-tools.js")}"></script>')
         if survey_resources:
             home_resources += "\n" + survey_resources
         page = f'''<!doctype html>
