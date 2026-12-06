@@ -277,6 +277,21 @@
 .faculty-mount::after { bottom:.55rem;right:.55rem;border-width:0 1px 1px 0 }
 @media(max-width:48rem){.faculty-portraits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="faculty-slider">
+.faculty-slider-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.25rem,3vw,2.4rem)}
+#rada-pedagogiczna .faculty-slider-head h2{margin:0}
+.faculty-controls{display:flex;gap:.45rem;align-items:center;flex:none}
+.faculty-controls[hidden]{display:none}
+.faculty-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:transparent;color:#283b33;cursor:pointer}
+.faculty-controls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.faculty-controls button[aria-disabled=true]{opacity:.4;cursor:default}
+.faculty-controls button:not([aria-disabled=true]):hover{background:#ffb179}
+.faculty-controls button:focus-visible,.faculty-portraits:focus-visible{outline:3px solid #95400b;outline-offset:2px}
+#rada-pedagogiczna .faculty-portraits{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:.7rem}
+.faculty-portraits .faculty-portrait{flex:0 0 29%;min-width:0;scroll-snap-align:start}
+@media(max-width:48rem){.faculty-portraits .faculty-portrait{flex-basis:54%}}
+@media(max-width:32rem){.faculty-portraits .faculty-portrait{flex-basis:78%}.faculty-slider-head{align-items:flex-end}.faculty-controls{gap:.2rem}}
+</style>
 </head><body>
 <a class="school-skip" href="#school-main">Przejdź do treści</a>
 <div class="school-topbar"><div class="school-wrap school-topbar-inner"><a class="school-topbar-faq" href="/ZSP6/szkola/#faq"><b aria-hidden="true">?</b>FAQ<span>Najczęstsze pytania</span></a><nav aria-label="Profile społecznościowe szkoły"><a data-social="facebook" href="https://www.facebook.com/zsp6tom" aria-label="Facebook"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-facebook-4c4921b37c71c4dc.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Facebook</span></a><a data-social="instagram" href="https://www.instagram.com/zsp6tm/" aria-label="Instagram"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-instagram-ded01b15e137ba5f.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Instagram</span></a><a data-social="tiktok" href="https://www.tiktok.com/@zsp6tm_wyspianski" aria-label="TikTok"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-tiktok-color-7ddca2bde716ab0a.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">TikTok</span></a><a data-social="youtube" href="https://www.youtube.com/@wyspianskitomaszowmazowiec7700" aria-label="YouTube"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-youtube-color-d90023b84b743d5e.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">YouTube</span></a></nav></div></div>
@@ -362,13 +377,13 @@
 </div><div class="home-enrollment"><a class="button" href="/ZSP6/szkola/rekrutacja/">Informacje o rekrutacji</a><p>Opublikowana oferta dotyczy roku 2026/2027. Nabór na ten rok został zakończony.</p></div></div></section>
 
 <section id="rada-pedagogiczna" class="wrap section faculty-preview" aria-labelledby="faculty-title">
-  <h2 id="faculty-title">Rada pedagogiczna</h2>
+  <div class="faculty-slider-head"><h2 id="faculty-title">Rada pedagogiczna</h2><div class="faculty-controls" hidden><button type="button" aria-controls="faculty-track" aria-label="Poprzedni portret"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><button type="button" aria-controls="faculty-track" aria-label="Następny portret"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>
   <p class="home-tools-sr">Przygotowujemy portrety nauczycieli i krótkie opisy ich ról w szkole.</p>
-  <div class="faculty-portraits" aria-hidden="true">
-    <figure class="faculty-portrait"><span class="faculty-mount">?</span></figure>
-    <figure class="faculty-portrait"><span class="faculty-mount">?</span></figure>
-    <figure class="faculty-portrait"><span class="faculty-mount">?</span></figure>
-    <figure class="faculty-portrait"><span class="faculty-mount">?</span></figure>
+  <div class="faculty-portraits" id="faculty-track" tabindex="0" role="group" aria-label="Galeria portretów rady pedagogicznej">
+    <figure class="faculty-portrait"><span class="faculty-mount" aria-hidden="true">?</span></figure>
+    <figure class="faculty-portrait"><span class="faculty-mount" aria-hidden="true">?</span></figure>
+    <figure class="faculty-portrait"><span class="faculty-mount" aria-hidden="true">?</span></figure>
+    <figure class="faculty-portrait"><span class="faculty-mount" aria-hidden="true">?</span></figure>
   </div>
 </section>
 <section class="wrap section split home-life" id="pracownia" aria-labelledby="life-title"><figure class="photo"><figcaption><strong>Galeria codziennych pomysłów</strong><span>Do przygotowania: zestaw prac plastycznych, fotograficznych i graficznych zatwierdzonych do prezentacji</span><span>2400 × 1600 px · kadr poziomy</span></figcaption></figure><div class="studio-copy"><div class="studio-landscape" aria-hidden="true"><img src="/ZSP6/szkola/assets/pracownia-widok-mnw.svg" alt="" decoding="async"><svg viewBox="0 0 300 240" preserveAspectRatio="xMaxYMax meet" focusable="false"><g class="studio-trees" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" stroke-width="2.2" style="--delay:0s" d="M137 238 Q143 205 138 177 T146 116 Q149 97 146 74"/><path pathLength="1" stroke-width="1.35" style="--delay:0.6s" d="M139 183 Q123 164 112 139 Q105 123 90 114"/><path pathLength="1" stroke-width="1.35" style="--delay:0.9s" d="M138 166 Q157 151 173 132 L183 115"/><path pathLength="1" stroke-width="1.35" style="--delay:1s" d="M142 140 Q131 123 128 103 L118 88"/><path pathLength="1" stroke-width="1.35" style="--delay:1.3s" d="M146 115 Q159 99 161 78 L169 63"/><path pathLength="1" stroke-width="1.35" style="--delay:1.55s" d="M112 139 L93 132 L78 119 M103 126 L102 109"/><path pathLength="1" stroke-width="1.35" style="--delay:1.65s" d="M165 140 Q180 140 194 127 M128 104 L134 89"/><path pathLength="1" stroke-width="2.2" style="--delay:0.3s" d="M228 240 Q222 212 225 180 Q230 149 224 124 T230 81 Q231 64 227 48"/><path pathLength="1" stroke-width="1.35" style="--delay:1s" d="M225 182 Q208 168 203 147 Q201 135 191 124"/><path pathLength="1" stroke-width="1.35" style="--delay:1.2s" d="M227 153 Q246 136 254 109 L266 94"/><path pathLength="1" stroke-width="1.35" style="--delay:1.3s" d="M225 125 Q214 113 210 96 L198 83"/><path pathLength="1" stroke-width="1.35" style="--delay:1.65s" d="M228 94 Q245 77 247 61 L257 45"/><path pathLength="1" stroke-width="1.35" style="--delay:1.85s" d="M250 121 Q267 119 277 105 M203 147 L190 142 M210 97 L214 82"/><path pathLength="1" stroke-width="1.35" style="--delay:2s" d="M230 78 L218 64 M245 68 L238 57"/></g><g transform="translate(173 132)"><g class="studio-bird wrobel" fill="currentColor"><g transform="scale(1 1)"><path d="M-11 -7l6 1q2-6 7-5 4-4 7 0l3 2-4 1q-2 7-9 5z"/><path d="M1 -4L0 0m4-5L3 0" fill="none" stroke="currentColor"/><path class="studio-wing" d="M1 -6Q-3 -15 -10 -15Q-8 -8 1 -6Z"/></g></g></g><g transform="translate(210 96)"><g class="studio-bird jaskolka" fill="currentColor"><g transform="scale(-1 1)"><path d="M-15 -11l7 3-6 2 9-1q6-5 10-5 3-2 5 1l4 1-4 1Q4 -2 -1 -3z"/><path d="M1 -4L0 0m4-5L3 0" fill="none" stroke="currentColor"/><path class="studio-wing" d="M1 -7Q-5 -18 -14 -22Q-9 -10 1 -7Z"/></g></g></g><g transform="translate(93 132)"><g class="studio-bird kos" fill="currentColor"><g transform="scale(-1 1)"><path d="M-15 -10l11 3q4-4 7-6 1-4 5-4 4 0 4 4l5 2-6 1Q7 -2 0 -3z"/><path d="M1 -4L0 0m4-5L3 0" fill="none" stroke="currentColor"/><path class="studio-wing" d="M3 -7Q0 -18 -11 -21Q-9 -11 3 -7Z"/></g></g></g></svg></div><div class="studio-content"><p class="eyebrow">Wyspiański od środka</p><h2 id="life-title">Zajrzyj do pracowni</h2><p>Prace dyplomowe, ćwiczenia, plenery i konkursy pokazują, jak wygląda nauka w naszych szkołach.</p><ul class="list"><li><a href="/ZSP6/szkola/galerie/plastyk/">Galeria Liceum Sztuk Plastycznych</a></li><li><a href="/ZSP6/szkola/galerie/grafika/">Projekty grafików</a></li><li><a href="/ZSP6/szkola/galerie/fotografia/">Fotografie i multimedia</a></li><li><a href="/ZSP6/szkola/galerie/fryzjerstwo/">Prace i relacje fryzjerskie</a></li></ul><small class="studio-credit">Stanisław Wyspiański, <a href="https://cyfrowe.mnw.art.pl/pl/zbiory/903740">„Widok z okna pracowni artysty na Kopiec Kościuszki”</a>. Zbiory MNW, domena publiczna.</small></div></div></section>
@@ -487,6 +502,43 @@ window.addEventListener('resize',fit);
       waiting.clear();
     });
   }
+})();
+</script>
+<script>
+(() => {
+  const track = document.querySelector('#faculty-track');
+  if (!track) return;
+  const controls = document.querySelector('.faculty-controls');
+  const [back, next] = controls.querySelectorAll('button');
+  const cards = [...track.children];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function stops() {
+    const start = cards[0].getBoundingClientRect().left;
+    const end = track.scrollWidth - track.clientWidth;
+    return cards.map(card => Math.min(end, card.getBoundingClientRect().left - start));
+  }
+  function update() {
+    const x = track.scrollLeft;
+    back.setAttribute('aria-disabled', String(x <= 2));
+    next.setAttribute('aria-disabled', String(x >= track.scrollWidth - track.clientWidth - 2));
+  }
+  function move(direction) {
+    const x = track.scrollLeft;
+    const points = stops();
+    const target = direction > 0 ? points.find(p => p > x + 2) : points.reverse().find(p => p < x - 2);
+    if (target !== undefined) track.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'});
+  }
+  back.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  controls.hidden = false;
+  update();
 })();
 </script>
 </body></html>
