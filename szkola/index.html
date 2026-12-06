@@ -217,6 +217,33 @@
   }
 }
 </style>
+<style id="section-choreography">
+@media(max-width:750px) {
+  #pracownia .studio-landscape { order:0 }
+  #pracownia .studio-content { order:1 }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #pracownia figure.section-awaiting { translate:clamp(-64px,-5vw,-18px) 0 }
+  #pracownia .studio-landscape img.section-awaiting { clip-path:inset(0 0 0 100%) }
+  #pracownia .studio-content li.section-awaiting { translate:0 22px }
+  #pracownia .studio-content li .assembly-part { translate:none;transition:none;opacity:1 }
+  #sprawy-ucznia > h1.section-awaiting { translate:0 7px }
+  #sprawy-ucznia .pz-disclosure > summary.section-awaiting { translate:12px 0 }
+  #szkola-na-co-dzien .survey-event.section-awaiting { translate:0 12px }
+  #na-co-dzien a.section-awaiting { translate:-12px 0 }
+  #motto-szkoly #school-story-title.section-awaiting { translate:none }
+  #motto-szkoly #school-story-title.section-awaiting .assembly-part { translate:0 .32em }
+  #rozmowa .talk-options li:nth-child(odd).section-awaiting { translate:-22px 4px }
+  #rozmowa .talk-options li:nth-child(even).section-awaiting { translate:22px 4px }
+  #faq .school-help-question.section-reveal { transform-origin:top;transition:opacity 650ms,scale 850ms cubic-bezier(.22,.6,.28,1) }
+  #faq .school-help-question.section-awaiting { translate:none;scale:1 .8 }
+  .school-funding li.section-reveal { transition:opacity 620ms,scale 800ms ease-out }
+  .school-funding li.section-awaiting { translate:none;scale:.91 }
+  .school-funding li.section-awaiting img.assembly-part { clip-path:inset(0);opacity:0 }
+  .school-funding li.section-reveal img.assembly-part { transition:opacity 650ms ease-out 180ms }
+  #faq .school-help-question:focus-within,.school-funding li:focus-within { scale:1;transition:none }
+}
+</style>
 </head><body>
 <a class="school-skip" href="#school-main">Przejdź do treści</a>
 <div class="school-topbar"><div class="school-wrap school-topbar-inner"><a class="school-topbar-faq" href="/ZSP6/szkola/#faq"><b aria-hidden="true">?</b>FAQ<span>Najczęstsze pytania</span></a><nav aria-label="Profile społecznościowe szkoły"><a data-social="facebook" href="https://www.facebook.com/zsp6tom" aria-label="Facebook"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-facebook-4c4921b37c71c4dc.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Facebook</span></a><a data-social="instagram" href="https://www.instagram.com/zsp6tm/" aria-label="Instagram"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-instagram-ded01b15e137ba5f.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">Instagram</span></a><a data-social="tiktok" href="https://www.tiktok.com/@zsp6tm_wyspianski" aria-label="TikTok"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-tiktok-color-7ddca2bde716ab0a.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">TikTok</span></a><a data-social="youtube" href="https://www.youtube.com/@wyspianskitomaszowmazowiec7700" aria-label="YouTube"><img class="school-social-mark" src="/ZSP6/szkola/assets/social-youtube-color-d90023b84b743d5e.png" width="24" height="24" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">YouTube</span></a></nav></div></div>
@@ -369,7 +396,9 @@ window.addEventListener('resize',fit);
     const section = document.querySelector(id);
     if (!section) continue;
     const elements = [...section.querySelectorAll(selector)];
-    if (id === '#pracownia') elements.push(elements.shift());
+    const cadence = { '#sprawy-ucznia': 350, '#szkola-na-co-dzien': 320, '#na-co-dzien': 300,
+      '#motto-szkoly': 520, '#pracownia': 420, '#rozmowa': 400, '#faq': 310, '.school-funding': 280 };
+    const step = cadence[id] ?? 460;
     const waiting = new Set(elements.filter(Boolean));
     const visible = new Set();
     let timer;
@@ -384,7 +413,7 @@ window.addEventListener('resize',fit);
       const node = elements.find(item => visible.has(item));
       if (!node) return;
       reveal(node);
-      timer = setTimeout(next, 460);
+      timer = setTimeout(next, step);
     }
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
